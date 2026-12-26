@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yigithan Kanlıdere — Cross-Border B2B Revenue &amp; Honest Blog</title>
   <meta name="description" content="Commercial operator dossier and Honest Blog of Yigithan Kanlıdere. 7+ years building cross-border Turkey–EU B2B revenue across Bursa, Mersin, Warsaw, Italy, Kazakhstan, and MENA." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121210'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23B3421A'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -57,7 +58,7 @@
       background-color: var(--paper);
       color: var(--ink);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
       min-height: 100vh;
     }
 
@@ -396,7 +397,7 @@
 
     .dossier-row {
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 96px minmax(0, 1fr);
       gap: 0.75rem;
       padding: 0.78rem 0;
       border-bottom: 1px solid var(--rule);
@@ -1435,14 +1436,14 @@
        ===================================================================== */
     .toast {
       position: fixed;
-      bottom: 1.5rem;
+      bottom: 2.25rem;
       left: 50%;
       transform: translateX(-50%) translateY(16px);
       z-index: 120;
-      background-color: var(--ink);
+      background-color: #1A1916;
       color: var(--paper);
-      border: 1px solid #3A3833;
-      padding: 0.72rem 1.25rem;
+      border: 1px solid #57524A;
+      padding: 0.76rem 1.3rem;
       font-family: var(--font-mono);
       font-size: 0.75rem;
       opacity: 0;
@@ -1473,24 +1474,36 @@
     @media (max-width: 1024px) {
       .hero-main { grid-column: span 7; }
       .hero-dossier { grid-column: span 5; }
-      .section-meta { grid-column: span 12; }
-      .section-body { grid-column: span 12; }
+      .section-grid,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+      }
+      .section-meta,
+      .section-body,
+      .footer-statement,
+      .footer-contacts {
+        grid-column: auto;
+      }
       .section-note { max-width: 56ch; }
       .header-coords { display: none; }
       .ledger-detail-content {
         grid-template-columns: 1fr;
         padding-left: 1rem;
       }
-      .footer-statement { grid-column: span 12; }
-      .footer-contacts { grid-column: span 12; }
     }
 
     @media (max-width: 820px) {
+      .hero-grid,
+      .blog-hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        column-gap: 0;
+      }
       .hero-main,
       .hero-dossier,
       .blog-hero-left,
       .blog-hero-right {
-        grid-column: span 12;
+        grid-column: auto;
       }
       .blog-hero-right {
         justify-content: flex-start;
@@ -1505,6 +1518,9 @@
       }
       .route-cell:last-child {
         border-bottom: none;
+      }
+      .hero-headline {
+        max-width: 15ch;
       }
       .ledger-trigger {
         grid-template-columns: 36px minmax(0, 1fr) 24px;
@@ -1554,6 +1570,35 @@
       }
       .field-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .plate-svg-wrap {
+        display: none;
+      }
+      .plate-routes {
+        border-top: none;
+      }
+      .route-cell {
+        padding: 1.15rem 1.15rem 1.15rem 1.4rem;
+        border-left: 2px solid var(--ink);
+        margin-left: 0;
+      }
+      .route-cell:nth-child(2) {
+        border-left-color: var(--accent);
+      }
+      .esc-hint {
+        display: none;
+      }
+      .drawer-header {
+        padding: 0.9rem 1.15rem;
+      }
+      .drawer-scroll {
+        padding: 1.5rem 1.15rem;
+      }
+      .drawer-footer {
+        padding: 0.9rem 1.15rem;
       }
     }
 
@@ -1695,7 +1740,7 @@
           <div class="section-body">
             <div class="corridor-plate">
               <div class="plate-header">
-                <span>FIG. 01 — Cross-border route ledger (schematic, not to scale)</span>
+                <span>FIG. 01 — Cross-border route ledger</span>
                 <span>Origin nodes: Mersin · Bursa · Warsaw</span>
               </div>
 
@@ -2126,7 +2171,7 @@
           <span id="reader-status">Editable draft</span>
           <span id="reader-readtime">2 min read</span>
         </div>
-        <button type="button" class="close-btn" id="btn-close-reader" aria-label="Close reader">Close [Esc]</button>
+        <button type="button" class="close-btn" id="btn-close-reader" aria-label="Close reader">Close<span class="esc-hint"> [Esc]</span></button>
       </div>
 
       <div class="drawer-scroll">
@@ -2157,7 +2202,7 @@
           <span class="cat" id="composer-heading">Write new post</span>
           <span>Saved to localStorage</span>
         </div>
-        <button type="button" class="close-btn" id="btn-close-composer" aria-label="Close editor">Close [Esc]</button>
+        <button type="button" class="close-btn" id="btn-close-composer" aria-label="Close editor">Close<span class="esc-hint"> [Esc]</span></button>
       </div>
 
       <form class="composer-form" id="composer-form" novalidate>

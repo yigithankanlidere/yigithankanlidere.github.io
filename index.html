@@ -1,0 +1,2755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yigithan Kanlıdere — Cross-Border B2B Revenue &amp; Honest Blog</title>
+  <meta name="description" content="Commercial operator dossier and Honest Blog of Yigithan Kanlıdere. 7+ years building cross-border Turkey–EU B2B revenue across Bursa, Mersin, Warsaw, Italy, Kazakhstan, and MENA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       DESIGN SYSTEM — INDEPENDENT PRINT JOURNAL × COMMERCIAL DOSSIER
+       Palette: Warm archival paper, deep ink, quiet stone, hairline rule,
+                single restrained burnt sienna signal accent.
+       ===================================================================== */
+    :root {
+      --paper: #F7F4EE;
+      --paper-tint: #EFEBE2;
+      --paper-deep: #E8E2D6;
+      --ink: #121210;
+      --ink-soft: #2B2A26;
+      --stone: #6B655D;
+      --stone-dark: #A59E94;
+      --rule: #DED8CE;
+      --rule-dark: #2B2A26;
+      --accent: #B3421A;
+      --accent-hover: #933412;
+
+      --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --container-max: 1320px;
+      --gutter: clamp(1.25rem, 3.5vw, 3rem);
+      --header-h: 64px;
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    /* Accessible keyboard focus */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    img, svg {
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =====================================================================
+       MOTION — Restrained load reveal respecting prefers-reduced-motion
+       ===================================================================== */
+    @keyframes revealUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: revealUp 0.65s var(--ease-editorial) both;
+    }
+
+    .reveal-delay-1 { animation-delay: 0.08s; }
+    .reveal-delay-2 { animation-delay: 0.16s; }
+    .reveal-delay-3 { animation-delay: 0.24s; }
+
+    /* =====================================================================
+       STICKY HEADER
+       ===================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--header-h);
+      background-color: var(--paper);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .brand-edition {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--stone);
+      letter-spacing: 0.02em;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      height: 100%;
+    }
+
+    .nav-tab {
+      position: relative;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--stone);
+      transition: color 0.2s var(--ease-editorial);
+      white-space: nowrap;
+    }
+
+    .nav-tab:hover {
+      color: var(--ink);
+    }
+
+    .nav-tab[aria-current="page"] {
+      color: var(--ink);
+    }
+
+    .nav-tab[aria-current="page"]::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    .nav-count {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+    }
+
+    .nav-tab[aria-current="page"] .nav-count {
+      color: var(--accent);
+    }
+
+    .header-coords {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--rule);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .coord-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      height: 100%;
+    }
+
+    /* =====================================================================
+       VIEWS
+       ===================================================================== */
+    .view-panel[hidden] {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       HERO (12-column asymmetric Swiss grid)
+       ===================================================================== */
+    .hero {
+      padding-top: clamp(3rem, 7vw, 5.5rem);
+      padding-bottom: clamp(3rem, 6vw, 4.75rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2rem 2.5rem;
+      align-items: end;
+    }
+
+    .hero-main {
+      grid-column: span 8;
+    }
+
+    .index-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      color: var(--stone);
+      margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 0.75rem;
+    }
+
+    .index-tag-accent {
+      display: inline-block;
+      width: 14px;
+      height: 1px;
+      background-color: var(--accent);
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(3.15rem, 6.8vw, 5.75rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.022em;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+
+    .hero-period {
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      margin-top: clamp(1.75rem, 3vw, 2.5rem);
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      line-height: 1.62;
+      color: var(--ink-soft);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      margin-top: clamp(1.75rem, 3vw, 2.35rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.5rem 2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      background-color: var(--ink);
+      color: var(--paper);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.85rem 1.5rem;
+      letter-spacing: -0.005em;
+      transition: background-color 0.2s var(--ease-editorial);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.75rem 1.25rem;
+      transition: background-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--rule);
+      transition: border-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
+    }
+
+    .btn-quiet:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Right-hand dossier ledger strip in hero */
+    .hero-dossier {
+      grid-column: span 4;
+      border-top: 1px solid var(--ink);
+    }
+
+    .dossier-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 0.75rem;
+      padding: 0.78rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.8125rem;
+      align-items: baseline;
+    }
+
+    .dossier-key {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    .dossier-val {
+      color: var(--ink);
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .dossier-val-sub {
+      display: block;
+      font-weight: 400;
+      color: var(--stone);
+      font-size: 0.75rem;
+      margin-top: 0.15rem;
+    }
+
+    /* =====================================================================
+       SECTION SHELLS
+       ===================================================================== */
+    .editorial-section {
+      padding-block: clamp(3rem, 6vw, 5rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .section-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.75rem 2.5rem;
+      align-items: start;
+    }
+
+    .section-meta {
+      grid-column: span 3;
+    }
+
+    .section-body {
+      grid-column: span 9;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-weight: 400;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .section-note {
+      margin-top: 0.85rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--stone);
+      max-width: 28ch;
+    }
+
+    /* =====================================================================
+       CORRIDOR SCHEMATIC PLATE (Precision SVG + Ledger Table)
+       ===================================================================== */
+    .corridor-plate {
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+    }
+
+    .plate-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      padding: 0.75rem 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    .plate-svg-wrap {
+      padding: 1.25rem 1.25rem 0.75rem;
+      overflow-x: auto;
+    }
+
+    .corridor-svg {
+      width: 100%;
+      height: auto;
+      min-width: 560px;
+    }
+
+    .plate-routes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--rule);
+    }
+
+    .route-cell {
+      padding: 1rem 1.25rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .route-cell:last-child {
+      border-right: none;
+    }
+
+    .route-code {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .route-pair {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .route-detail {
+      margin-top: 0.35rem;
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      color: var(--stone);
+    }
+
+    /* =====================================================================
+       TRACK RECORD EDITORIAL LEDGER
+       ===================================================================== */
+    .ledger {
+      border-top: 1px solid var(--ink);
+    }
+
+    .ledger-entry {
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.2s var(--ease-editorial);
+    }
+
+    .ledger-entry.is-open {
+      background-color: var(--paper-tint);
+    }
+
+    .ledger-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1.5fr) minmax(0, 0.95fr) minmax(0, 0.85fr) 32px;
+      gap: 1rem 1.25rem;
+      align-items: center;
+      text-align: left;
+      padding: 1.45rem 1rem 1.45rem 0.5rem;
+      transition: background-color 0.2s var(--ease-editorial);
+    }
+
+    .ledger-trigger:hover {
+      background-color: var(--paper-tint);
+    }
+
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+      padding-left: 0.25rem;
+    }
+
+    .ledger-entry.is-open .ledger-num {
+      color: var(--accent);
+    }
+
+    .ledger-company {
+      font-family: var(--font-display);
+      font-size: clamp(1.55rem, 2.3vw, 2rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--ink);
+      letter-spacing: -0.012em;
+    }
+
+    .ledger-meta-inline {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      color: var(--stone);
+    }
+
+    .ledger-period {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+      line-height: 1.45;
+    }
+
+    .ledger-metric {
+      font-family: var(--font-mono);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+      text-align: right;
+      line-height: 1.2;
+    }
+
+    .ledger-metric-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 400;
+      color: var(--stone);
+      margin-top: 0.25rem;
+    }
+
+    .ledger-toggle {
+      width: 24px;
+      height: 24px;
+      position: relative;
+      justify-self: end;
+      color: var(--ink);
+    }
+
+    .ledger-toggle::before,
+    .ledger-toggle::after {
+      content: '';
+      position: absolute;
+      background-color: currentColor;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.28s var(--ease-editorial), opacity 0.28s var(--ease-editorial);
+    }
+
+    .ledger-toggle::before {
+      width: 14px;
+      height: 1px;
+    }
+
+    .ledger-toggle::after {
+      width: 1px;
+      height: 14px;
+    }
+
+    .ledger-entry.is-open .ledger-toggle::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+      opacity: 0;
+    }
+
+    .ledger-entry.is-open .ledger-toggle {
+      color: var(--accent);
+    }
+
+    /* Smooth accordion without JS height hacks */
+    .ledger-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s var(--ease-editorial);
+    }
+
+    .ledger-entry.is-open .ledger-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .ledger-panel-inner {
+      overflow: hidden;
+    }
+
+    .ledger-detail-content {
+      padding: 0 1.25rem 1.85rem calc(52px + 1.75rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: 1.5rem 2.5rem;
+      border-top: 1px solid var(--rule);
+      padding-top: 1.35rem;
+      margin-left: 0.5rem;
+      margin-right: 0.5rem;
+    }
+
+    .ledger-narrative {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      max-width: 58ch;
+    }
+
+    .ledger-status-tag {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+      border-left: 2px solid var(--accent);
+      padding-left: 0.65rem;
+    }
+
+    .ledger-facts {
+      border-top: 1px solid var(--rule);
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.8125rem;
+    }
+
+    .fact-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+      flex-shrink: 0;
+    }
+
+    .fact-value {
+      color: var(--ink);
+      font-weight: 500;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       CAPABILITIES & EDUCATION STRIP
+       ===================================================================== */
+    .caps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--ink);
+    }
+
+    .cap-col {
+      padding: 1.5rem 1.75rem 1.5rem 0;
+      border-right: 1px solid var(--rule);
+    }
+
+    .cap-col + .cap-col {
+      padding-left: 1.75rem;
+    }
+
+    .cap-col:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .cap-heading {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .cap-primary {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.18;
+      color: var(--ink);
+      margin-bottom: 0.45rem;
+    }
+
+    .cap-list {
+      list-style: none;
+      margin-top: 0.5rem;
+    }
+
+    .cap-list li {
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .cap-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cap-sub {
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--stone);
+    }
+
+    /* =====================================================================
+       HONEST BLOG — MAGAZINE INDEX VIEW
+       ===================================================================== */
+    .blog-hero {
+      padding-top: clamp(2.75rem, 6vw, 4.75rem);
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .blog-hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 1.75rem 2.5rem;
+      align-items: end;
+    }
+
+    .blog-hero-left {
+      grid-column: span 8;
+    }
+
+    .blog-hero-right {
+      grid-column: span 4;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .blog-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 5.5vw, 4.65rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .blog-intro {
+      margin-top: 1.15rem;
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--stone);
+      max-width: 56ch;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      padding-block: 1.1rem;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .filter-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem 1.5rem;
+    }
+
+    .filter-btn {
+      position: relative;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--stone);
+      padding: 0.3rem 0;
+      transition: color 0.2s var(--ease-editorial);
+    }
+
+    .filter-btn:hover {
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      color: var(--ink);
+    }
+
+    .filter-btn[aria-pressed="true"]::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--accent);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    .post-list {
+      padding-bottom: clamp(4rem, 7vw, 6rem);
+    }
+
+    .post-row {
+      display: grid;
+      grid-template-columns: 72px 140px minmax(0, 1fr) 120px;
+      gap: 1rem 2rem;
+      align-items: baseline;
+      padding: 2rem 0.5rem;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 0.2s var(--ease-editorial);
+    }
+
+    .post-row:hover {
+      background-color: var(--paper-tint);
+    }
+
+    .post-row-num {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+      padding-left: 0.25rem;
+    }
+
+    .post-row-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+    }
+
+    .post-row-status {
+      display: block;
+      color: var(--stone);
+      margin-top: 0.35rem;
+      font-size: 0.6875rem;
+    }
+
+    .post-row-main {
+      min-width: 0;
+    }
+
+    .post-row-title-btn {
+      text-align: left;
+      display: block;
+      width: 100%;
+    }
+
+    .post-row-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.014em;
+      color: var(--ink);
+      transition: color 0.2s var(--ease-editorial);
+    }
+
+    .post-row:hover .post-row-title {
+      color: var(--accent);
+    }
+
+    .post-row-excerpt {
+      margin-top: 0.65rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--stone);
+      max-width: 60ch;
+    }
+
+    .post-row-meta {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+      padding-right: 0.25rem;
+    }
+
+    .post-row-read-trigger {
+      display: inline-block;
+      margin-top: 0.65rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 2px;
+      transition: color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial);
+    }
+
+    .post-row:hover .post-row-read-trigger {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .empty-state {
+      padding: 4rem 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      max-width: 52ch;
+    }
+
+    .empty-state-title {
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+
+    .empty-state-text {
+      font-size: 0.9375rem;
+      color: var(--stone);
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-state-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       DARK FOOTER DOSSIER BLOCK
+       ===================================================================== */
+    .dossier-footer {
+      background-color: var(--ink);
+      color: var(--paper);
+      padding-top: clamp(3.5rem, 7vw, 5.5rem);
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 2.5rem;
+      padding-bottom: clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--rule-dark);
+      align-items: start;
+    }
+
+    .footer-statement {
+      grid-column: span 6;
+    }
+
+    .footer-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.018em;
+      color: var(--paper);
+      max-width: 16ch;
+    }
+
+    .footer-sub {
+      margin-top: 1.25rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--stone-dark);
+      max-width: 44ch;
+    }
+
+    .footer-contacts {
+      grid-column: span 6;
+      border-top: 1px solid var(--rule-dark);
+    }
+
+    .contact-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) auto;
+      gap: 1rem;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--rule-dark);
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone-dark);
+    }
+
+    .contact-value {
+      font-family: var(--font-mono);
+      font-size: clamp(0.875rem, 1.35vw, 1.05rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--paper);
+      word-break: break-word;
+    }
+
+    .contact-value:hover {
+      color: var(--paper-deep);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .copy-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--paper);
+      border: 1px solid #4A4640;
+      padding: 0.48rem 0.9rem;
+      transition: border-color 0.2s var(--ease-editorial), background-color 0.2s var(--ease-editorial);
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent);
+    }
+
+    .copy-btn.is-copied {
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: var(--paper);
+    }
+
+    .footer-colophon {
+      padding-top: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone-dark);
+    }
+
+    .colophon-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .colophon-links a,
+    .colophon-links button {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone-dark);
+      transition: color 0.2s var(--ease-editorial);
+    }
+
+    .colophon-links a:hover,
+    .colophon-links button:hover {
+      color: var(--paper);
+    }
+
+    /* =====================================================================
+       READING DRAWER / MODAL
+       ===================================================================== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background-color: rgba(18, 18, 16, 0.56);
+      display: flex;
+      justify-content: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-editorial);
+    }
+
+    .overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .overlay--center {
+      justify-content: center;
+      align-items: center;
+      padding: 1.25rem;
+    }
+
+    .drawer {
+      width: min(760px, 100%);
+      height: 100%;
+      background-color: var(--paper);
+      border-left: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(28px);
+      transition: transform 0.32s var(--ease-editorial);
+    }
+
+    .overlay.is-open .drawer {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem clamp(1.25rem, 3.5vw, 2.5rem);
+      border-bottom: 1px solid var(--rule);
+      flex-shrink: 0;
+    }
+
+    .drawer-meta-top {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--stone);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .drawer-meta-top .cat {
+      color: var(--accent);
+    }
+
+    .close-btn {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      padding: 0.4rem 0.8rem;
+      transition: border-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
+      flex-shrink: 0;
+    }
+
+    .close-btn:hover {
+      border-color: var(--ink);
+      color: var(--accent);
+    }
+
+    .drawer-scroll {
+      overflow-y: auto;
+      padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+      flex: 1;
+    }
+
+    .reader-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4vw, 3.25rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      max-width: 18ch;
+    }
+
+    .reader-deck {
+      margin-top: 1.15rem;
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--stone);
+      max-width: 58ch;
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .reader-body {
+      margin-top: 2rem;
+      max-width: 62ch;
+      font-size: 1.03125rem;
+      line-height: 1.78;
+      color: var(--ink-soft);
+    }
+
+    .reader-body p + p {
+      margin-top: 1.35rem;
+    }
+
+    .drawer-footer {
+      padding: 1rem clamp(1.25rem, 3.5vw, 2.5rem);
+      border-top: 1px solid var(--rule);
+      background-color: var(--paper-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem 1rem;
+      flex-shrink: 0;
+    }
+
+    .drawer-actions-left,
+    .drawer-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .action-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      background-color: var(--paper);
+      padding: 0.55rem 0.95rem;
+      transition: border-color 0.2s var(--ease-editorial), background-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
+    }
+
+    .action-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .action-btn--accent {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .action-btn--accent:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--paper);
+    }
+
+    .action-btn--danger {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .action-btn--danger:hover {
+      background-color: var(--accent);
+      color: var(--paper);
+    }
+
+    /* =====================================================================
+       COMPOSER MODAL
+       ===================================================================== */
+    .composer-dialog {
+      width: min(680px, 100%);
+      max-height: 92vh;
+      background-color: var(--paper);
+      border: 1px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      transform: translateY(12px);
+      transition: transform 0.28s var(--ease-editorial);
+    }
+
+    .overlay.is-open .composer-dialog {
+      transform: translateY(0);
+    }
+
+    .composer-form {
+      overflow-y: auto;
+      padding: 1.5rem clamp(1.25rem, 3.5vw, 2.25rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--stone);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      color: var(--ink);
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.72rem 0.85rem;
+      border-radius: 0;
+      transition: border-color 0.2s var(--ease-editorial);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--ink);
+    }
+
+    .field textarea {
+      resize: vertical;
+      line-height: 1.6;
+      min-height: 220px;
+    }
+
+    .field input.input-title {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      padding: 0.55rem 0.85rem;
+    }
+
+    .field-error {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      display: none;
+    }
+
+    .field-error.is-visible {
+      display: block;
+    }
+
+    .composer-footer {
+      padding: 1rem clamp(1.25rem, 3.5vw, 2.25rem);
+      border-top: 1px solid var(--rule);
+      background-color: var(--paper-tint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .storage-note {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--stone);
+    }
+
+    /* =====================================================================
+       TOAST
+       ===================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 120;
+      background-color: var(--ink);
+      color: var(--paper);
+      border: 1px solid #3A3833;
+      padding: 0.72rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease-editorial), transform 0.22s var(--ease-editorial);
+      max-width: calc(100vw - 2rem);
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background-color: var(--accent);
+      margin-right: 0.6rem;
+      vertical-align: middle;
+    }
+
+    /* =====================================================================
+       RESPONSIVE BREAKPOINTS
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .hero-main { grid-column: span 7; }
+      .hero-dossier { grid-column: span 5; }
+      .section-meta { grid-column: span 12; }
+      .section-body { grid-column: span 12; }
+      .section-note { max-width: 56ch; }
+      .header-coords { display: none; }
+      .ledger-detail-content {
+        grid-template-columns: 1fr;
+        padding-left: 1rem;
+      }
+      .footer-statement { grid-column: span 12; }
+      .footer-contacts { grid-column: span 12; }
+    }
+
+    @media (max-width: 820px) {
+      .hero-main,
+      .hero-dossier,
+      .blog-hero-left,
+      .blog-hero-right {
+        grid-column: span 12;
+      }
+      .blog-hero-right {
+        justify-content: flex-start;
+      }
+      .brand-edition { display: none; }
+      .plate-routes {
+        grid-template-columns: 1fr;
+      }
+      .route-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+      }
+      .route-cell:last-child {
+        border-bottom: none;
+      }
+      .ledger-trigger {
+        grid-template-columns: 36px minmax(0, 1fr) 24px;
+        grid-template-areas:
+          "num company toggle"
+          "num metric toggle"
+          "num period toggle";
+        gap: 0.35rem 0.75rem;
+        padding: 1.25rem 0.5rem 1.25rem 0.25rem;
+      }
+      .ledger-num { grid-area: num; align-self: start; padding-top: 0.3rem; }
+      .ledger-company-wrap { grid-area: company; }
+      .ledger-metric { grid-area: metric; text-align: left; margin-top: 0.35rem; }
+      .ledger-period { grid-area: period; }
+      .ledger-toggle { grid-area: toggle; align-self: start; margin-top: 0.2rem; }
+      .ledger-detail-content {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 1.15rem 0.5rem 1.45rem 0.5rem;
+      }
+      .caps-grid {
+        grid-template-columns: 1fr;
+      }
+      .cap-col,
+      .cap-col + .cap-col {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 1.4rem 0;
+      }
+      .cap-col:last-child {
+        border-bottom: none;
+      }
+      .post-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+        padding: 1.65rem 0.25rem;
+      }
+      .post-row-meta {
+        text-align: left;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-top: 0.4rem;
+      }
+      .post-row-read-trigger {
+        margin-top: 0;
+      }
+      .field-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      :root {
+        --header-h: 58px;
+      }
+      .header-inner {
+        gap: 0.75rem;
+      }
+      .brand-name {
+        font-size: 0.875rem;
+      }
+      .site-nav {
+        gap: 1.1rem;
+      }
+      .nav-tab {
+        font-size: 0.8125rem;
+      }
+      .contact-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "label btn"
+          "value value";
+        gap: 0.35rem 0.75rem;
+      }
+      .contact-label { grid-area: label; }
+      .contact-value { grid-area: value; }
+      .copy-btn { grid-area: btn; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       STICKY HEADER
+       =================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-name">Yigithan Kanlıdere</span>
+        <span class="brand-edition">Commercial Dossier</span>
+      </a>
+
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Primary">
+          <button type="button" class="nav-tab" id="tab-home" data-nav="home" aria-current="page">
+            Home
+          </button>
+          <button type="button" class="nav-tab" id="tab-blog" data-nav="blog">
+            Honest Blog
+            <span class="nav-count" id="nav-post-count">02</span>
+          </button>
+        </nav>
+
+        <div class="header-coords" aria-hidden="true">
+          <span class="coord-dot"></span>
+          <span>40.18°N / 52.23°N</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         VIEW 1: HOME
+         ================================================================= -->
+    <div id="view-home" class="view-panel">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-main">
+            <div class="index-tag reveal">
+              <span class="index-tag-accent" aria-hidden="true"></span>
+              <span>BURSA, TÜRKİYE · 40.18°N / WARSAW, PL · 52.23°N</span>
+            </div>
+
+            <h1 class="hero-headline reveal reveal-delay-1">
+              Building cross-border revenue, without the hype<span class="hero-period">.</span>
+            </h1>
+
+            <p class="hero-bio reveal reveal-delay-2">
+              Seven-plus years running Turkey–EU B2B sales, wholesale distribution, and customs-backed export corridors from first shipment to multi-million-euro scale. Fluent in Turkish, English, and Greek, working proficiency in Polish (B1).
+            </p>
+
+            <div class="hero-actions reveal reveal-delay-3">
+              <a href="#contact-dossier" class="btn-primary">Direct contact dossier</a>
+              <button type="button" class="btn-quiet" data-nav="blog">Read Honest Blog</button>
+              <a href="https://www.linkedin.com/search/results/people/?keywords=Yigithan%20Kanl%C4%B1dere" target="_blank" rel="noopener noreferrer" class="btn-quiet">LinkedIn</a>
+            </div>
+          </div>
+
+          <aside class="hero-dossier reveal reveal-delay-2" aria-label="Operator summary">
+            <div class="dossier-row">
+              <span class="dossier-key">Corridor</span>
+              <span class="dossier-val">Turkey–EU / CEE</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key">Experience</span>
+              <span class="dossier-val">7+ years B2B</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key">Languages</span>
+              <span class="dossier-val">TR / EN / GR fluent<span class="dossier-val-sub">Polish B1</span></span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key">Regimes</span>
+              <span class="dossier-val">T1 · EX1 · EUR.1 · ATA</span>
+            </div>
+            <div class="dossier-row">
+              <span class="dossier-key">Education</span>
+              <span class="dossier-val">HKU BA, 2021<span class="dossier-val-sub">YÖK recognized</span></span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- CORRIDOR SCHEMATIC PLATE -->
+      <section class="editorial-section" aria-labelledby="corridor-heading">
+        <div class="container section-grid">
+          <div class="section-meta">
+            <div class="section-index">01 / Corridor plate</div>
+            <h2 id="corridor-heading" class="section-title">Active trade lanes</h2>
+            <p class="section-note">
+              Schematic ledger of the commercial routes built and operated across Türkiye, Poland, Central &amp; Eastern Europe, Italy, Kazakhstan, and MENA.
+            </p>
+          </div>
+
+          <div class="section-body">
+            <div class="corridor-plate">
+              <div class="plate-header">
+                <span>FIG. 01 — Cross-border route ledger (schematic, not to scale)</span>
+                <span>Origin nodes: Mersin · Bursa · Warsaw</span>
+              </div>
+
+              <div class="plate-svg-wrap">
+                <svg class="corridor-svg" viewBox="0 0 820 278" role="img" aria-label="Geometric schematic of trade corridors: Mersin to Warsaw, Bursa to EU and CEE, and Warsaw to Italy, Kazakhstan, and MENA.">
+                  <defs>
+                    <marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#121210" stroke-width="1.2"/>
+                    </marker>
+                    <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#B3421A" stroke-width="1.35"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Architectural hairline grid -->
+                  <line x1="120" y1="20" x2="120" y2="252" stroke="#DED8CE" stroke-width="1" stroke-dasharray="2 4"/>
+                  <line x1="410" y1="20" x2="410" y2="252" stroke="#DED8CE" stroke-width="1" stroke-dasharray="2 4"/>
+                  <line x1="700" y1="20" x2="700" y2="252" stroke="#DED8CE" stroke-width="1" stroke-dasharray="2 4"/>
+
+                  <!-- Column headers -->
+                  <text x="120" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">ORIGIN</text>
+                  <text x="410" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">TRANSIT / HUB</text>
+                  <text x="700" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">DESTINATION MARKET</text>
+
+                  <!-- Baseline dividers -->
+                  <line x1="20" y1="32" x2="800" y2="32" stroke="#DED8CE" stroke-width="1"/>
+                  <line x1="20" y1="108" x2="800" y2="108" stroke="#EAE4DA" stroke-width="1"/>
+                  <line x1="20" y1="184" x2="800" y2="184" stroke="#EAE4DA" stroke-width="1"/>
+
+                  <!-- LANE 01: Mersin -> Warsaw -->
+                  <text x="20" y="64" font-family="JetBrains Mono, monospace" font-size="10" fill="#B3421A">L-01</text>
+                  <rect x="114" y="65" width="12" height="12" fill="#121210"/>
+                  <text x="120" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Mersin</text>
+
+                  <line x1="126" y1="71" x2="404" y2="71" stroke="#121210" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
+                  <rect x="204" y="54" width="124" height="15" fill="#F7F4EE"/>
+                  <text x="266" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">T1 · EX1 · EUR.1</text>
+
+                  <rect x="405" y="66" width="10" height="10" fill="#F7F4EE" stroke="#121210" stroke-width="1.25"/>
+                  <text x="410" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">EU Customs Gate</text>
+
+                  <line x1="416" y1="71" x2="692" y2="71" stroke="#121210" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
+                  <rect x="498" y="54" width="114" height="15" fill="#F7F4EE"/>
+                  <text x="555" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">50+ shipments</text>
+
+                  <rect x="694" y="65" width="12" height="12" fill="#B3421A"/>
+                  <text x="700" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Warsaw</text>
+
+                  <!-- LANE 02: Bursa -> EU / CEE -->
+                  <text x="20" y="140" font-family="JetBrains Mono, monospace" font-size="10" fill="#B3421A">L-02</text>
+                  <rect x="114" y="141" width="12" height="12" fill="#121210"/>
+                  <text x="120" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Bursa · 40.18°N</text>
+
+                  <line x1="126" y1="147" x2="404" y2="147" stroke="#B3421A" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+                  <rect x="196" y="130" width="140" height="15" fill="#F7F4EE"/>
+                  <text x="266" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B3421A">Direct &amp; Commission</text>
+
+                  <rect x="405" y="142" width="10" height="10" fill="#B3421A"/>
+                  <text x="410" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">Warsaw · 52.23°N</text>
+
+                  <line x1="416" y1="147" x2="692" y2="147" stroke="#B3421A" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+                  <rect x="492" y="130" width="126" height="15" fill="#F7F4EE"/>
+                  <text x="555" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">15–45 day terms</text>
+
+                  <rect x="694" y="141" width="12" height="12" fill="#121210"/>
+                  <text x="700" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">EU / CEE</text>
+
+                  <!-- LANE 03: Warsaw -> Italy / Kazakhstan / MENA -->
+                  <text x="20" y="216" font-family="JetBrains Mono, monospace" font-size="10" fill="#B3421A">L-03</text>
+                  <rect x="114" y="217" width="12" height="12" fill="#121210"/>
+                  <text x="120" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Warsaw</text>
+
+                  <line x1="126" y1="223" x2="404" y2="223" stroke="#121210" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
+                  <rect x="198" y="206" width="136" height="15" fill="#F7F4EE"/>
+                  <text x="266" y="217" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">HoReCa &amp; RTD Coffee</text>
+
+                  <rect x="405" y="218" width="10" height="10" fill="#F7F4EE" stroke="#121210" stroke-width="1.25"/>
+                  <text x="410" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">Outbound + Expos</text>
+
+                  <!-- Three orthogonal branches to Italy, Kazakhstan, MENA -->
+                  <path d="M 416 223 L 520 223 L 520 202 L 692 202" fill="none" stroke="#121210" stroke-width="1.15" marker-end="url(#arrow-ink)"/>
+                  <line x1="520" y1="223" x2="692" y2="223" stroke="#121210" stroke-width="1.15" marker-end="url(#arrow-ink)"/>
+                  <path d="M 520 223 L 520 244 L 692 244" fill="none" stroke="#121210" stroke-width="1.15" marker-end="url(#arrow-ink)"/>
+
+                  <text x="704" y="205" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121210">Italy</text>
+                  <text x="704" y="226" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121210">Kazakhstan</text>
+                  <text x="704" y="247" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121210">MENA / Turkey</text>
+                </svg>
+              </div>
+
+              <div class="plate-routes">
+                <div class="route-cell">
+                  <div class="route-code">L-01 · 2019–2021</div>
+                  <div class="route-pair">Mersin → Warsaw</div>
+                  <p class="route-detail">Poland corridor launch via Anemos Ltd., T1/EX1/EUR.1 customs flow, and MENA Free Zone entity setup.</p>
+                </div>
+                <div class="route-cell">
+                  <div class="route-code">L-02 · 2022–wound down</div>
+                  <div class="route-pair">Bursa → EU / CEE</div>
+                  <p class="route-detail">Wholesale and commission distribution scaling through Estella Sp. z o.o. with 15–45 day buyer credit terms.</p>
+                </div>
+                <div class="route-cell">
+                  <div class="route-code">L-03 · Feb–May 2026</div>
+                  <div class="route-pair">Warsaw → IT / KZ / MENA</div>
+                  <p class="route-detail">Full-time B2B export contract with Hardtank across HoReCa and RTD coffee segments, outbound pipeline, and expos.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRACK RECORD LEDGER -->
+      <section class="editorial-section" id="track-record" aria-labelledby="track-record-heading">
+        <div class="container section-grid">
+          <div class="section-meta">
+            <div class="section-index">02 / Track record</div>
+            <h2 id="track-record-heading" class="section-title">Commercial ledger</h2>
+            <p class="section-note">
+              Three operating chapters with real revenue figures, margin structure, and candid status notes. Select any row to expand operating detail.
+            </p>
+          </div>
+
+          <div class="section-body">
+            <div class="ledger" id="track-record-ledger">
+
+              <!-- ROW 01 -->
+              <article class="ledger-entry is-open" data-ledger-entry>
+                <button type="button" class="ledger-trigger" aria-expanded="true" aria-controls="ledger-panel-01" id="ledger-btn-01">
+                  <span class="ledger-num">01</span>
+                  <span class="ledger-company-wrap">
+                    <span class="ledger-company">Estella Sp. z o.o.</span>
+                    <span class="ledger-meta-inline">Warsaw · Wholesale &amp; commission distribution</span>
+                  </span>
+                  <span class="ledger-period">Mar 2022 – Inactive<br/>(wound down)</span>
+                  <span class="ledger-metric">
+                    €0 → €3M
+                    <span class="ledger-metric-label">annual revenue</span>
+                  </span>
+                  <span class="ledger-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="ledger-panel" id="ledger-panel-01" role="region" aria-labelledby="ledger-btn-01">
+                  <div class="ledger-panel-inner">
+                    <div class="ledger-detail-content">
+                      <div>
+                        <p class="ledger-narrative">
+                          Built the Polish wholesale operation from zero to €3M in annual revenue on a 15% margin model, operating 3–4 major and roughly 30 smaller commission points including Targban and Adra. Closed approximately 30% of volume directly on 15–45 day credit terms, while absorbing and resolving 20+ supply-chain and cross-border disruptions to protect €200K–€300K per year.
+                        </p>
+                        <span class="ledger-status-tag">Entity status: Inactive / wound down — lessons documented in Honest Blog.</span>
+                      </div>
+                      <div class="ledger-facts">
+                        <div class="fact-row">
+                          <span class="fact-label">Revenue</span>
+                          <span class="fact-value">€0 → €3M / year</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Gross margin</span>
+                          <span class="fact-value">15%</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Distribution</span>
+                          <span class="fact-value">3–4 major / ~30 smaller points</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Key partners</span>
+                          <span class="fact-value">Targban &amp; Adra</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Direct close</span>
+                          <span class="fact-value">~30% · 15–45 day terms</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Risk mitigation</span>
+                          <span class="fact-value">20+ disruptions · €200K–€300K/yr saved</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ROW 02 -->
+              <article class="ledger-entry" data-ledger-entry>
+                <button type="button" class="ledger-trigger" aria-expanded="false" aria-controls="ledger-panel-02" id="ledger-btn-02">
+                  <span class="ledger-num">02</span>
+                  <span class="ledger-company-wrap">
+                    <span class="ledger-company">Hardtank</span>
+                    <span class="ledger-meta-inline">Warsaw · Full-Time B2B Contract</span>
+                  </span>
+                  <span class="ledger-period">Feb – May 2026</span>
+                  <span class="ledger-metric">
+                    €20K+
+                    <span class="ledger-metric-label">paid sales month 1</span>
+                  </span>
+                  <span class="ledger-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="ledger-panel" id="ledger-panel-02" role="region" aria-labelledby="ledger-btn-02">
+                  <div class="ledger-panel-inner">
+                    <div class="ledger-detail-content">
+                      <div>
+                        <p class="ledger-narrative">
+                          Full-time B2B export contract covering Italy, Kazakhstan, Turkey, and MENA in the HoReCa and RTD coffee segments. Built structured outbound workflows and expo pipelines using Apollo, Clay, Sales Navigator, and Pipedrive, converting €20K+ in paid sales during the first month.
+                        </p>
+                      </div>
+                      <div class="ledger-facts">
+                        <div class="fact-row">
+                          <span class="fact-label">Engagement</span>
+                          <span class="fact-value">Full-Time B2B Contract</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Markets</span>
+                          <span class="fact-value">Italy, Kazakhstan, Turkey, MENA</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Segments</span>
+                          <span class="fact-value">HoReCa &amp; RTD coffee</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Stack &amp; channels</span>
+                          <span class="fact-value">Apollo, Clay, Sales Navigator, Pipedrive, expos</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Month 1 result</span>
+                          <span class="fact-value">€20K+ paid sales</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- ROW 03 -->
+              <article class="ledger-entry" data-ledger-entry>
+                <button type="button" class="ledger-trigger" aria-expanded="false" aria-controls="ledger-panel-03" id="ledger-btn-03">
+                  <span class="ledger-num">03</span>
+                  <span class="ledger-company-wrap">
+                    <span class="ledger-company">Anemos Ltd.</span>
+                    <span class="ledger-meta-inline">Mersin · Poland corridor launch</span>
+                  </span>
+                  <span class="ledger-period">Jan 2019 – Feb 2021</span>
+                  <span class="ledger-metric">
+                    €1M
+                    <span class="ledger-metric-label">Year 1 revenue</span>
+                  </span>
+                  <span class="ledger-toggle" aria-hidden="true"></span>
+                </button>
+                <div class="ledger-panel" id="ledger-panel-03" role="region" aria-labelledby="ledger-btn-03">
+                  <div class="ledger-panel-inner">
+                    <div class="ledger-detail-content">
+                      <div>
+                        <p class="ledger-narrative">
+                          Launched the Poland corridor from Mersin, moving 50+ shipments and delivering €1M in Year 1 revenue. Managed T1, EX1, and EUR.1 customs documentation end to end and established a MENA Free Zone entity to support regional trade structure.
+                        </p>
+                      </div>
+                      <div class="ledger-facts">
+                        <div class="fact-row">
+                          <span class="fact-label">Corridor</span>
+                          <span class="fact-value">Mersin → Poland launch</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Volume</span>
+                          <span class="fact-value">50+ shipments</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Year 1 revenue</span>
+                          <span class="fact-value">€1M</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Customs</span>
+                          <span class="fact-value">T1 / EX1 / EUR.1</span>
+                        </div>
+                        <div class="fact-row">
+                          <span class="fact-label">Entity setup</span>
+                          <span class="fact-value">MENA Free Zone entity</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAPABILITIES & EDUCATION -->
+      <section class="editorial-section" aria-labelledby="caps-heading">
+        <div class="container section-grid">
+          <div class="section-meta">
+            <div class="section-index">03 / Foundations</div>
+            <h2 id="caps-heading" class="section-title">Capabilities &amp; education</h2>
+            <p class="section-note">
+              Operational stack, customs fluency, and academic background supporting cross-border execution.
+            </p>
+          </div>
+
+          <div class="section-body">
+            <div class="caps-grid">
+              <div class="cap-col">
+                <div class="cap-heading">Education</div>
+                <div class="cap-primary">University of Hong Kong</div>
+                <p class="cap-sub">Bachelor of Arts (BA), 2021<br/>YÖK recognized</p>
+              </div>
+
+              <div class="cap-col">
+                <div class="cap-heading">Commercial &amp; systems</div>
+                <ul class="cap-list">
+                  <li>Pipedrive CRM &amp; outbound ops</li>
+                  <li>Comarch ERP XT</li>
+                  <li>Excel (margin &amp; credit modeling)</li>
+                  <li>AI workflow automation</li>
+                </ul>
+              </div>
+
+              <div class="cap-col">
+                <div class="cap-heading">Trade &amp; customs</div>
+                <ul class="cap-list">
+                  <li>T1 / EX1 / EUR.1 / ATA Carnet</li>
+                  <li>Incoterms execution</li>
+                  <li>TR / EN / GR fluent · PL B1</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /#view-home -->
+
+    <!-- =================================================================
+         VIEW 2: HONEST BLOG
+         ================================================================= -->
+    <div id="view-blog" class="view-panel" hidden>
+
+      <section class="blog-hero">
+        <div class="container blog-hero-grid">
+          <div class="blog-hero-left">
+            <div class="index-tag">
+              <span class="index-tag-accent" aria-hidden="true"></span>
+              <span>HONEST BLOG · FIELD NOTES &amp; EDITABLE DRAFTS</span>
+            </div>
+            <h1 class="blog-title">Honest Blog<span class="hero-period">.</span></h1>
+            <p class="blog-intro">
+              Unvarnished notes on Turkey–EU wholesale margins, winding down an entity after scaling to €3M, rebuilding commercial pipelines, and where practical AI helps without the LinkedIn noise.
+            </p>
+          </div>
+
+          <div class="blog-hero-right">
+            <button type="button" class="btn-primary" id="btn-new-post">+ Write New Post</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" aria-label="Blog index">
+        <div class="filter-bar">
+          <div class="filter-list" role="group" aria-label="Filter posts by category">
+            <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="Sales & Export" aria-pressed="false">Sales &amp; Export</button>
+            <button type="button" class="filter-btn" data-filter="Rebuilding" aria-pressed="false">Rebuilding</button>
+            <button type="button" class="filter-btn" data-filter="AI Without Hype" aria-pressed="false">AI Without Hype</button>
+          </div>
+          <span class="filter-count" id="filter-count-label">Showing 2 posts</span>
+        </div>
+
+        <div class="post-list" id="post-list" aria-live="polite">
+          <!-- Populated dynamically via JS from localStorage -->
+        </div>
+      </section>
+
+    </div><!-- /#view-blog -->
+  </main>
+
+  <!-- ===================================================================
+       DARK FOOTER DOSSIER BLOCK
+       =================================================================== -->
+  <footer class="dossier-footer" id="contact-dossier">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-statement">
+          <div class="footer-index">04 / Contact dossier</div>
+          <h2 class="footer-headline">Direct line for export mandates &amp; commercial roles.</h2>
+          <p class="footer-sub">
+            No contact forms or automated funnels. Copy either direct channel below, or read the field notes in the Honest Blog first.
+          </p>
+        </div>
+
+        <div class="footer-contacts">
+          <div class="contact-row">
+            <span class="contact-label">Email</span>
+            <a href="mailto:yigithankanlidere@gmail.com" class="contact-value">yigithankanlidere@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="yigithankanlidere@gmail.com" data-copy-label="Email">Copy</button>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">Phone</span>
+            <a href="tel:+905469339700" class="contact-value">+90 546 933 97 00</a>
+            <button type="button" class="copy-btn" data-copy="+90 546 933 97 00" data-copy-label="Phone">Copy</button>
+          </div>
+
+          <div class="contact-row">
+            <span class="contact-label">LinkedIn</span>
+            <a href="https://www.linkedin.com/search/results/people/?keywords=Yigithan%20Kanl%C4%B1dere" target="_blank" rel="noopener noreferrer" class="contact-value">Yigithan Kanlıdere</a>
+            <a href="https://www.linkedin.com/search/results/people/?keywords=Yigithan%20Kanl%C4%B1dere" target="_blank" rel="noopener noreferrer" class="copy-btn">Open</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-colophon">
+        <span>Yigithan Kanlıdere · Bursa, Türkiye (40.18°N) / Warsaw, PL (52.23°N)</span>
+        <div class="colophon-links">
+          <button type="button" data-nav="home">Home</button>
+          <button type="button" data-nav="blog">Honest Blog</button>
+          <span>Posts stored locally in browser</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================
+       READING DRAWER
+       =================================================================== -->
+  <div class="overlay" id="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-hidden="true">
+    <div class="drawer">
+      <div class="drawer-header">
+        <div class="drawer-meta-top">
+          <span class="cat" id="reader-category">Category</span>
+          <span id="reader-status">Editable draft</span>
+          <span id="reader-readtime">2 min read</span>
+        </div>
+        <button type="button" class="close-btn" id="btn-close-reader" aria-label="Close reader">Close [Esc]</button>
+      </div>
+
+      <div class="drawer-scroll">
+        <h2 class="reader-title" id="reader-title"></h2>
+        <p class="reader-deck" id="reader-deck"></p>
+        <div class="reader-body" id="reader-body"></div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-actions-left">
+          <button type="button" class="action-btn action-btn--accent" id="btn-copy-linkedin">Copy for LinkedIn</button>
+          <button type="button" class="action-btn" id="btn-edit-post">Edit</button>
+        </div>
+        <div class="drawer-actions-right">
+          <button type="button" class="action-btn action-btn--danger" id="btn-delete-post">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       WRITE / EDIT POST MODAL
+       =================================================================== -->
+  <div class="overlay overlay--center" id="composer-overlay" role="dialog" aria-modal="true" aria-labelledby="composer-heading" aria-hidden="true">
+    <div class="composer-dialog">
+      <div class="drawer-header">
+        <div class="drawer-meta-top">
+          <span class="cat" id="composer-heading">Write new post</span>
+          <span>Saved to localStorage</span>
+        </div>
+        <button type="button" class="close-btn" id="btn-close-composer" aria-label="Close editor">Close [Esc]</button>
+      </div>
+
+      <form class="composer-form" id="composer-form" novalidate>
+        <input type="hidden" id="post-id-input" />
+
+        <div class="field">
+          <label for="post-title-input">Headline</label>
+          <input type="text" id="post-title-input" class="input-title" placeholder="Write a direct headline..." required />
+          <span class="field-error" id="err-title">Enter a headline before saving.</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="post-category-input">Category</label>
+            <select id="post-category-input">
+              <option value="Sales & Export">Sales &amp; Export</option>
+              <option value="Rebuilding">Rebuilding</option>
+              <option value="AI Without Hype">AI Without Hype</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="post-status-input">Status</label>
+            <select id="post-status-input">
+              <option value="Editable draft">Editable draft</option>
+              <option value="Published note">Published note</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="post-deck-input">Short summary (shown in index)</label>
+          <input type="text" id="post-deck-input" placeholder="One or two plain sentences summarizing the takeaway." />
+        </div>
+
+        <div class="field">
+          <label for="post-body-input">Body (separate paragraphs with a blank line)</label>
+          <textarea id="post-body-input" placeholder="Write plainly. Numbers, trade-offs, and what actually happened..." required></textarea>
+          <span class="field-error" id="err-body">Add body copy before saving.</span>
+        </div>
+      </form>
+
+      <div class="composer-footer">
+        <span class="storage-note">Stored locally in this browser.</span>
+        <div class="drawer-actions-right">
+          <button type="button" class="action-btn" id="btn-cancel-composer">Cancel</button>
+          <button type="submit" form="composer-form" class="action-btn action-btn--accent" id="btn-save-post">Save post</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'yk_honest_blog_posts_v1';
+
+      const STARTER_POSTS = [
+        {
+          id: 'draft-estella-margin-risk',
+          title: '€0 to €3M sounds clean on a slide. On a 15% margin, it is not.',
+          category: 'Sales & Export',
+          status: 'Editable draft',
+          deck: 'What building and eventually winding down Estella Sp. z o.o. taught me about wholesale top-line revenue, 15–45 day credit exposure, and disruption costs.',
+          updatedAt: 'Starter draft',
+          body: [
+            'Most sales summaries stop at the headline number: €0 to €3M in annual revenue. That number is real, and I am proud of the work behind it across 3–4 major and roughly 30 smaller commission points including Targban and Adra.',
+            'What the headline leaves out is how thin the cushion is at a 15% gross margin. When roughly 30% of business closes directly on 15–45 day credit terms, cash timing stops being a back-office detail and becomes the entire game. One late payment or one stuck shipment moves from annoying to existential.',
+            'Between March 2022 and winding down Estella Sp. z o.o., I handled more than 20 supply-chain and cross-border disruptions that would have cost €200K–€300K a year if left unchecked. Fixing those issues kept the wheels turning, yet it also made a blunt truth impossible to ignore: revenue growth without margin protection and disciplined risk limits creates fragility, not safety.',
+            'Today, when I evaluate a cross-border mandate or wholesale deal, I ask about payment terms, return clauses, customs liability (T1, EX1, EUR.1), and downside concentration before I ask about target volume. Top-line revenue is easy to admire. Profitable, collectible revenue is what keeps a business open.'
+          ].join('\n\n')
+        },
+        {
+          id: 'draft-practical-ai-vs-hype',
+          title: 'Practical AI in B2B export, minus the LinkedIn hype.',
+          category: 'AI Without Hype',
+          status: 'Editable draft',
+          deck: 'Where workflow automation genuinely saves hours across Apollo, Clay, Sales Navigator, Pipedrive, and Excel — and where human trade judgment still carries the deal.',
+          updatedAt: 'Starter draft',
+          body: [
+            'Open LinkedIn on any weekday and you would think an autonomous prompt chain can build a cross-border distributor network while you sleep. In real B2B export, especially in HoReCa, RTD coffee, and wholesale trade, that has not been my experience.',
+            'Where AI workflow automation genuinely earns its keep is preparation and hygiene. Pairing Apollo, Clay, Sales Navigator, and Pipedrive with lightweight automation clears out hours of repetitive enrichment, account sorting, follow-up tracking, and spreadsheet cleanup in Excel. That frees time to focus on actual buyer conversations instead of copy-pasting rows.',
+            'Where hype breaks down is everywhere trust, compliance, or timing matters. An automated email sequence does not close a skeptical Italian or Kazakhstani distributor at a trade expo. It does not negotiate 15–45 day credit terms, fix a delayed shipment, or take responsibility when a T1 or EUR.1 document is missing at a border.',
+            'My rule is simple: automate the clerical friction so a sharp operator can cover more ground. Keep judgment, pricing, relationship follow-through, and customs accountability firmly in human hands.'
+          ].join('\n\n')
+        }
+      ];
+
+      /* ----- State ----- */
+      let posts = loadPosts();
+      let activeCategory = 'All';
+      let activePostId = null;
+      let deleteArmedForId = null;
+      let toastTimer = null;
+
+      /* ----- DOM refs ----- */
+      const viewHome = document.getElementById('view-home');
+      const viewBlog = document.getElementById('view-blog');
+      const tabHome = document.getElementById('tab-home');
+      const tabBlog = document.getElementById('tab-blog');
+      const navPostCount = document.getElementById('nav-post-count');
+
+      const postListEl = document.getElementById('post-list');
+      const filterCountLabel = document.getElementById('filter-count-label');
+      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+
+      const readerOverlay = document.getElementById('reader-overlay');
+      const readerTitle = document.getElementById('reader-title');
+      const readerDeck = document.getElementById('reader-deck');
+      const readerBody = document.getElementById('reader-body');
+      const readerCategory = document.getElementById('reader-category');
+      const readerStatus = document.getElementById('reader-status');
+      const readerReadtime = document.getElementById('reader-readtime');
+      const btnCloseReader = document.getElementById('btn-close-reader');
+      const btnCopyLinkedin = document.getElementById('btn-copy-linkedin');
+      const btnEditPost = document.getElementById('btn-edit-post');
+      const btnDeletePost = document.getElementById('btn-delete-post');
+
+      const composerOverlay = document.getElementById('composer-overlay');
+      const composerHeading = document.getElementById('composer-heading');
+      const composerForm = document.getElementById('composer-form');
+      const postIdInput = document.getElementById('post-id-input');
+      const postTitleInput = document.getElementById('post-title-input');
+      const postCategoryInput = document.getElementById('post-category-input');
+      const postStatusInput = document.getElementById('post-status-input');
+      const postDeckInput = document.getElementById('post-deck-input');
+      const postBodyInput = document.getElementById('post-body-input');
+      const errTitle = document.getElementById('err-title');
+      const errBody = document.getElementById('err-body');
+      const btnNewPost = document.getElementById('btn-new-post');
+      const btnCloseComposer = document.getElementById('btn-close-composer');
+      const btnCancelComposer = document.getElementById('btn-cancel-composer');
+
+      const toastEl = document.getElementById('toast');
+
+      /* ----- Storage helpers ----- */
+      function loadPosts() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(STARTER_POSTS));
+            return STARTER_POSTS.map(p => ({ ...p }));
+          }
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        } catch (err) {
+          // Graceful fallback when storage is unavailable
+        }
+        return STARTER_POSTS.map(p => ({ ...p }));
+      }
+
+      function savePosts() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+        } catch (err) {
+          showToast('Browser storage unavailable — changes apply for this session.');
+        }
+        updateNavCount();
+      }
+
+      function updateNavCount() {
+        navPostCount.textContent = String(posts.length).padStart(2, '0');
+      }
+
+      /* ----- Utility ----- */
+      function calcReadingTime(text) {
+        const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+        const mins = Math.max(1, Math.round(words / 200));
+        return `${mins} min read`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2600);
+      }
+
+      async function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch (_) {
+            // Fall through to execCommand fallback
+          }
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand('copy');
+        } catch (_) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      /* ----- Navigation / Views ----- */
+      function setView(viewName, pushHash) {
+        const isBlog = viewName === 'blog';
+        viewHome.hidden = isBlog;
+        viewBlog.hidden = !isBlog;
+
+        if (isBlog) {
+          tabBlog.setAttribute('aria-current', 'page');
+          tabHome.removeAttribute('aria-current');
+          renderPosts();
+        } else {
+          tabHome.setAttribute('aria-current', 'page');
+          tabBlog.removeAttribute('aria-current');
+        }
+
+        if (pushHash) {
+          const targetHash = isBlog ? '#blog' : '#home';
+          if (window.location.hash !== targetHash) {
+            history.pushState(null, '', targetHash);
+          }
+        }
+
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach(el => {
+        el.addEventListener('click', event => {
+          const target = el.getAttribute('data-nav');
+          event.preventDefault();
+          setView(target, true);
+        });
+      });
+
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash;
+        if (h === '#blog') {
+          setView('blog', false);
+        } else if (h === '#home' || h === '') {
+          setView('home', false);
+        }
+      });
+
+      /* ----- Track Record Accordion ----- */
+      document.querySelectorAll('[data-ledger-entry]').forEach(entry => {
+        const btn = entry.querySelector('.ledger-trigger');
+        btn.addEventListener('click', () => {
+          const isOpen = entry.classList.contains('is-open');
+          entry.classList.toggle('is-open', !isOpen);
+          btn.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      /* ----- Copy Buttons (Footer Dossier) ----- */
+      document.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const value = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-copy-label') || 'Value';
+          const ok = await copyText(value);
+          if (ok) {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied';
+            btn.classList.add('is-copied');
+            showToast(`${label} copied: ${value}`);
+            setTimeout(() => {
+              btn.textContent = orig;
+              btn.classList.remove('is-copied');
+            }, 1800);
+          } else {
+            showToast(`Could not copy ${label.toLowerCase()} automatically.`);
+          }
+        });
+      });
+
+      /* ----- Honest Blog Rendering & Filtering ----- */
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+          renderPosts();
+        });
+      });
+
+      function getFilteredPosts() {
+        if (activeCategory === 'All') return posts;
+        return posts.filter(p => p.category === activeCategory);
+      }
+
+      function renderPosts() {
+        const filtered = getFilteredPosts();
+        const noun = filtered.length === 1 ? 'post' : 'posts';
+        filterCountLabel.textContent = activeCategory === 'All'
+          ? `Showing ${filtered.length} ${noun}`
+          : `Showing ${filtered.length} ${noun} in ${activeCategory}`;
+
+        if (filtered.length === 0) {
+          const isCompletelyEmpty = posts.length === 0;
+          postListEl.innerHTML = `
+            <div class="empty-state">
+              <h2 class="empty-state-title">${isCompletelyEmpty ? 'No drafts yet.' : 'No entries in this category yet.'}</h2>
+              <p class="empty-state-text">
+                ${isCompletelyEmpty
+                  ? 'Start a new note from scratch, or restore the two editable starter drafts.'
+                  : `Nothing filed under "${escapeHtml(activeCategory)}" yet. Write a new note or switch back to All.`}
+              </p>
+              <div class="empty-state-actions">
+                <button type="button" class="btn-primary" id="empty-new-post">+ Write New Post</button>
+                ${isCompletelyEmpty
+                  ? '<button type="button" class="btn-secondary" id="btn-restore-starters">Restore starter drafts</button>'
+                  : '<button type="button" class="btn-secondary" id="btn-reset-filter">Show all categories</button>'}
+              </div>
+            </div>
+          `;
+
+          const emptyNewBtn = document.getElementById('empty-new-post');
+          if (emptyNewBtn) emptyNewBtn.addEventListener('click', () => openComposer(null));
+
+          const restoreBtn = document.getElementById('btn-restore-starters');
+          if (restoreBtn) {
+            restoreBtn.addEventListener('click', () => {
+              posts = STARTER_POSTS.map(p => ({ ...p }));
+              savePosts();
+              renderPosts();
+              showToast('Starter drafts restored.');
+            });
+          }
+
+          const resetFilterBtn = document.getElementById('btn-reset-filter');
+          if (resetFilterBtn) {
+            resetFilterBtn.addEventListener('click', () => {
+              activeCategory = 'All';
+              filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === 'All')));
+              renderPosts();
+            });
+          }
+          return;
+        }
+
+        postListEl.innerHTML = filtered.map((post, idx) => {
+          const num = String(idx + 1).padStart(2, '0');
+          const readTime = calcReadingTime(post.body);
+          const excerpt = post.deck || post.body.split('\n\n')[0].slice(0, 170) + (post.body.length > 170 ? '…' : '');
+          return `
+            <article class="post-row">
+              <span class="post-row-num">${num}</span>
+              <div>
+                <span class="post-row-cat">${escapeHtml(post.category)}</span>
+                <span class="post-row-status">${escapeHtml(post.status || 'Editable draft')}</span>
+              </div>
+              <div class="post-row-main">
+                <button type="button" class="post-row-title-btn" data-open-post="${escapeHtml(post.id)}">
+                  <h2 class="post-row-title">${escapeHtml(post.title)}</h2>
+                </button>
+                <p class="post-row-excerpt">${escapeHtml(excerpt)}</p>
+              </div>
+              <div class="post-row-meta">
+                <span>${readTime}</span>
+                <button type="button" class="post-row-read-trigger" data-open-post="${escapeHtml(post.id)}">Read note</button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        postListEl.querySelectorAll('[data-open-post]').forEach(trigger => {
+          trigger.addEventListener('click', () => {
+            openReader(trigger.getAttribute('data-open-post'));
+          });
+        });
+      }
+
+      /* ----- Reading Drawer ----- */
+      function openReader(id) {
+        const post = posts.find(p => p.id === id);
+        if (!post) return;
+        activePostId = post.id;
+        deleteArmedForId = null;
+        btnDeletePost.textContent = 'Delete';
+
+        readerCategory.textContent = post.category;
+        readerStatus.textContent = post.status || 'Editable draft';
+        readerReadtime.textContent = calcReadingTime(post.body);
+        readerTitle.textContent = post.title;
+        readerDeck.textContent = post.deck || '';
+        readerDeck.style.display = post.deck ? 'block' : 'none';
+
+        const paragraphs = post.body
+          .split(/\n{2,}/)
+          .map(p => p.trim())
+          .filter(Boolean);
+        readerBody.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br/>')}</p>`).join('');
+
+        readerOverlay.classList.add('is-open');
+        readerOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        btnCloseReader.focus();
+      }
+
+      function closeReader() {
+        readerOverlay.classList.remove('is-open');
+        readerOverlay.setAttribute('aria-hidden', 'true');
+        deleteArmedForId = null;
+        btnDeletePost.textContent = 'Delete';
+        if (!composerOverlay.classList.contains('is-open')) {
+          document.body.classList.remove('modal-open');
+        }
+      }
+
+      btnCloseReader.addEventListener('click', closeReader);
+      readerOverlay.addEventListener('click', e => {
+        if (e.target === readerOverlay) closeReader();
+      });
+
+      btnCopyLinkedin.addEventListener('click', async () => {
+        const post = posts.find(p => p.id === activePostId);
+        if (!post) return;
+        const formatted = [post.title, '', post.body.trim()].join('\n');
+        const ok = await copyText(formatted);
+        showToast(ok ? 'Formatted post copied for LinkedIn.' : 'Could not copy post automatically.');
+      });
+
+      btnEditPost.addEventListener('click', () => {
+        const post = posts.find(p => p.id === activePostId);
+        if (!post) return;
+        closeReader();
+        openComposer(post);
+      });
+
+      btnDeletePost.addEventListener('click', () => {
+        if (!activePostId) return;
+        if (deleteArmedForId !== activePostId) {
+          deleteArmedForId = activePostId;
+          btnDeletePost.textContent = 'Confirm delete';
+          showToast('Click "Confirm delete" again to remove this post.');
+          return;
+        }
+        posts = posts.filter(p => p.id !== activePostId);
+        savePosts();
+        activePostId = null;
+        deleteArmedForId = null;
+        closeReader();
+        renderPosts();
+        showToast('Post deleted from local storage.');
+      });
+
+      /* ----- Composer Modal ----- */
+      function openComposer(post) {
+        errTitle.classList.remove('is-visible');
+        errBody.classList.remove('is-visible');
+
+        if (post) {
+          composerHeading.textContent = 'Edit post';
+          postIdInput.value = post.id;
+          postTitleInput.value = post.title;
+          postCategoryInput.value = post.category;
+          postStatusInput.value = post.status || 'Editable draft';
+          postDeckInput.value = post.deck || '';
+          postBodyInput.value = post.body;
+        } else {
+          composerHeading.textContent = 'Write new post';
+          postIdInput.value = '';
+          postTitleInput.value = '';
+          postCategoryInput.value = activeCategory !== 'All' ? activeCategory : 'Sales & Export';
+          postStatusInput.value = 'Editable draft';
+          postDeckInput.value = '';
+          postBodyInput.value = '';
+        }
+
+        composerOverlay.classList.add('is-open');
+        composerOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        postTitleInput.focus();
+      }
+
+      function closeComposer() {
+        composerOverlay.classList.remove('is-open');
+        composerOverlay.setAttribute('aria-hidden', 'true');
+        if (!readerOverlay.classList.contains('is-open')) {
+          document.body.classList.remove('modal-open');
+        }
+      }
+
+      btnNewPost.addEventListener('click', () => openComposer(null));
+      btnCloseComposer.addEventListener('click', closeComposer);
+      btnCancelComposer.addEventListener('click', closeComposer);
+      composerOverlay.addEventListener('click', e => {
+        if (e.target === composerOverlay) closeComposer();
+      });
+
+      composerForm.addEventListener('submit', event => {
+        event.preventDefault();
+        const title = postTitleInput.value.trim();
+        const body = postBodyInput.value.trim();
+        const deck = postDeckInput.value.trim();
+        const category = postCategoryInput.value;
+        const status = postStatusInput.value;
+        const existingId = postIdInput.value;
+
+        let valid = true;
+        if (!title) {
+          errTitle.classList.add('is-visible');
+          valid = false;
+        } else {
+          errTitle.classList.remove('is-visible');
+        }
+
+        if (!body) {
+          errBody.classList.add('is-visible');
+          valid = false;
+        } else {
+          errBody.classList.remove('is-visible');
+        }
+
+        if (!valid) return;
+
+        const nowLabel = new Date().toLocaleDateString('en-GB', {
+          day: '2-digit',
+          month: 'short',
+          year: 'numeric'
+        });
+
+        if (existingId) {
+          posts = posts.map(p => p.id === existingId
+            ? { ...p, title, body, deck, category, status, updatedAt: nowLabel }
+            : p
+          );
+          savePosts();
+          closeComposer();
+          renderPosts();
+          showToast('Post updated in local storage.');
+          openReader(existingId);
+        } else {
+          const newId = 'post-' + Date.now();
+          posts.unshift({
+            id: newId,
+            title,
+            body,
+            deck,
+            category,
+            status,
+            updatedAt: nowLabel
+          });
+          savePosts();
+          closeComposer();
+          if (activeCategory !== 'All' && activeCategory !== category) {
+            activeCategory = 'All';
+            filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === 'All')));
+          }
+          renderPosts();
+          showToast('New post saved to local storage.');
+          openReader(newId);
+        }
+      });
+
+      /* ----- Keyboard Escape ----- */
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') {
+          if (composerOverlay.classList.contains('is-open')) {
+            closeComposer();
+          } else if (readerOverlay.classList.contains('is-open')) {
+            closeReader();
+          }
+        }
+      });
+
+      /* ----- Init ----- */
+      updateNavCount();
+      if (window.location.hash === '#blog') {
+        setView('blog', false);
+      } else {
+        setView('home', false);
+      }
+      renderPosts();
+    })();
+  </script>
+</body>
+</html>

@@ -3,2798 +3,1342 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yigithan Kanlıdere — Cross-Border B2B Revenue &amp; Honest Blog</title>
-  <meta name="description" content="Commercial operator dossier and Honest Blog of Yigithan Kanlıdere. 7+ years building cross-border Turkey–EU B2B revenue across Bursa, Mersin, Warsaw, Italy, Kazakhstan, and MENA." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121210'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23B3421A'/%3E%3C/svg%3E" />
+  <title>Yigithan Kanlıdere — Cross-Border BizDev, Operations &amp; Story</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141413'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23B45309'/%3E%3C/svg%3E" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: '#FAFAF8',
+            ink: '#141413',
+            muted: '#57534E',
+            line: '#E7E5E4',
+            accent: '#B45309',
+            accentDark: '#92400E',
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    /* =====================================================================
-       DESIGN SYSTEM — INDEPENDENT PRINT JOURNAL × COMMERCIAL DOSSIER
-       Palette: Warm archival paper, deep ink, quiet stone, hairline rule,
-                single restrained burnt sienna signal accent.
-       ===================================================================== */
-    :root {
-      --paper: #F7F4EE;
-      --paper-tint: #EFEBE2;
-      --paper-deep: #E8E2D6;
-      --ink: #121210;
-      --ink-soft: #2B2A26;
-      --stone: #6B655D;
-      --stone-dark: #A59E94;
-      --rule: #DED8CE;
-      --rule-dark: #2B2A26;
-      --accent: #B3421A;
-      --accent-hover: #933412;
-
-      --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-
-      --container-max: 1320px;
-      --gutter: clamp(1.25rem, 3.5vw, 3rem);
-      --header-h: 64px;
-      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--paper);
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 16px;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
-    body {
-      background-color: var(--paper);
-      color: var(--ink);
-      line-height: 1.6;
-      overflow-x: clip;
-      min-height: 100vh;
-    }
-
-    body.modal-open {
-      overflow: hidden;
-    }
-
-    /* Accessible keyboard focus */
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    ::selection {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button {
-      font-family: inherit;
-      color: inherit;
-      background: none;
-      border: none;
-      cursor: pointer;
-    }
-
-    img, svg {
-      display: block;
-    }
-
-    .container {
-      width: 100%;
-      max-width: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-    }
-
-    .mono {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    /* =====================================================================
-       MOTION — Restrained load reveal respecting prefers-reduced-motion
-       ===================================================================== */
-    @keyframes revealUp {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .reveal {
-      animation: revealUp 0.65s var(--ease-editorial) both;
-    }
-
-    .reveal-delay-1 { animation-delay: 0.08s; }
-    .reveal-delay-2 { animation-delay: 0.16s; }
-    .reveal-delay-3 { animation-delay: 0.24s; }
-
-    /* =====================================================================
-       STICKY HEADER
-       ===================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      height: var(--header-h);
-      background-color: var(--paper);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .header-inner {
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-      white-space: nowrap;
-    }
-
-    .brand-name {
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .brand-edition {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--stone);
-      letter-spacing: 0.02em;
-    }
-
-    .site-nav {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      height: 100%;
-    }
-
-    .nav-tab {
-      position: relative;
-      height: 100%;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--stone);
-      transition: color 0.2s var(--ease-editorial);
-      white-space: nowrap;
-    }
-
-    .nav-tab:hover {
-      color: var(--ink);
-    }
-
-    .nav-tab[aria-current="page"] {
-      color: var(--ink);
-    }
-
-    .nav-tab[aria-current="page"]::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: -1px;
-      height: 2px;
-      background-color: var(--accent);
-    }
-
-    .nav-count {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-    }
-
-    .nav-tab[aria-current="page"] .nav-count {
-      color: var(--accent);
-    }
-
-    .header-coords {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-      padding-left: 1.5rem;
-      border-left: 1px solid var(--rule);
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .coord-dot {
-      width: 6px;
-      height: 6px;
-      background-color: var(--accent);
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 1.5rem;
-      height: 100%;
-    }
-
-    /* =====================================================================
-       VIEWS
-       ===================================================================== */
-    .view-panel[hidden] {
-      display: none !important;
-    }
-
-    /* =====================================================================
-       HERO (12-column asymmetric Swiss grid)
-       ===================================================================== */
-    .hero {
-      padding-top: clamp(3rem, 7vw, 5.5rem);
-      padding-bottom: clamp(3rem, 6vw, 4.75rem);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 2rem 2.5rem;
-      align-items: end;
-    }
-
-    .hero-main {
-      grid-column: span 8;
-    }
-
-    .index-tag {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.04em;
-      color: var(--stone);
-      margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 0.75rem;
-    }
-
-    .index-tag-accent {
-      display: inline-block;
-      width: 14px;
-      height: 1px;
-      background-color: var(--accent);
-    }
-
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(3.15rem, 6.8vw, 5.75rem);
-      font-weight: 400;
-      line-height: 0.96;
-      letter-spacing: -0.022em;
-      color: var(--ink);
-      max-width: 14ch;
-    }
-
-    .hero-period {
-      color: var(--accent);
-    }
-
-    .hero-bio {
-      margin-top: clamp(1.75rem, 3vw, 2.5rem);
-      font-size: clamp(1rem, 1.35vw, 1.125rem);
-      line-height: 1.62;
-      color: var(--ink-soft);
-      max-width: 54ch;
-    }
-
-    .hero-actions {
-      margin-top: clamp(1.75rem, 3vw, 2.35rem);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.5rem 2rem;
-    }
-
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.6rem;
-      background-color: var(--ink);
-      color: var(--paper);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.85rem 1.5rem;
-      letter-spacing: -0.005em;
-      transition: background-color 0.2s var(--ease-editorial);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      font-size: 0.875rem;
-      font-weight: 500;
-      padding: 0.75rem 1.25rem;
-      transition: background-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
-    }
-
-    .btn-secondary:hover {
-      background-color: var(--ink);
-      color: var(--paper);
-    }
-
-    .btn-quiet {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--ink);
-      padding-bottom: 3px;
-      border-bottom: 1px solid var(--rule);
-      transition: border-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
-    }
-
-    .btn-quiet:hover {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    /* Right-hand dossier ledger strip in hero */
-    .hero-dossier {
-      grid-column: span 4;
-      border-top: 1px solid var(--ink);
-    }
-
-    .dossier-row {
-      display: grid;
-      grid-template-columns: 96px minmax(0, 1fr);
-      gap: 0.75rem;
-      padding: 0.78rem 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.8125rem;
-      align-items: baseline;
-    }
-
-    .dossier-key {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone);
-    }
-
-    .dossier-val {
-      color: var(--ink);
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      text-align: right;
-    }
-
-    .dossier-val-sub {
-      display: block;
-      font-weight: 400;
-      color: var(--stone);
-      font-size: 0.75rem;
-      margin-top: 0.15rem;
-    }
-
-    /* =====================================================================
-       SECTION SHELLS
-       ===================================================================== */
-    .editorial-section {
-      padding-block: clamp(3rem, 6vw, 5rem);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .section-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.75rem 2.5rem;
-      align-items: start;
-    }
-
-    .section-meta {
-      grid-column: span 3;
-    }
-
-    .section-body {
-      grid-column: span 9;
-    }
-
-    .section-index {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
-      font-weight: 400;
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-      color: var(--ink);
-    }
-
-    .section-note {
-      margin-top: 0.85rem;
-      font-size: 0.875rem;
-      line-height: 1.55;
-      color: var(--stone);
-      max-width: 28ch;
-    }
-
-    /* =====================================================================
-       CORRIDOR SCHEMATIC PLATE (Precision SVG + Ledger Table)
-       ===================================================================== */
-    .corridor-plate {
-      background-color: var(--paper);
-      border: 1px solid var(--rule);
-    }
-
-    .plate-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      padding: 0.75rem 1.25rem;
-      border-bottom: 1px solid var(--rule);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone);
-    }
-
-    .plate-svg-wrap {
-      padding: 1.25rem 1.25rem 0.75rem;
-      overflow-x: auto;
-    }
-
-    .corridor-svg {
-      width: 100%;
-      height: auto;
-      min-width: 560px;
-    }
-
-    .plate-routes {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--rule);
-    }
-
-    .route-cell {
-      padding: 1rem 1.25rem;
-      border-right: 1px solid var(--rule);
-    }
-
-    .route-cell:last-child {
-      border-right: none;
-    }
-
-    .route-code {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      color: var(--accent);
-      margin-bottom: 0.35rem;
-    }
-
-    .route-pair {
-      font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-    }
-
-    .route-detail {
-      margin-top: 0.35rem;
-      font-size: 0.8125rem;
-      line-height: 1.5;
-      color: var(--stone);
-    }
-
-    /* =====================================================================
-       TRACK RECORD EDITORIAL LEDGER
-       ===================================================================== */
-    .ledger {
-      border-top: 1px solid var(--ink);
-    }
-
-    .ledger-entry {
-      border-bottom: 1px solid var(--rule);
-      transition: background-color 0.2s var(--ease-editorial);
-    }
-
-    .ledger-entry.is-open {
-      background-color: var(--paper-tint);
-    }
-
-    .ledger-trigger {
-      width: 100%;
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1.5fr) minmax(0, 0.95fr) minmax(0, 0.85fr) 32px;
-      gap: 1rem 1.25rem;
-      align-items: center;
-      text-align: left;
-      padding: 1.45rem 1rem 1.45rem 0.5rem;
-      transition: background-color 0.2s var(--ease-editorial);
-    }
-
-    .ledger-trigger:hover {
-      background-color: var(--paper-tint);
-    }
-
-    .ledger-num {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-      padding-left: 0.25rem;
-    }
-
-    .ledger-entry.is-open .ledger-num {
-      color: var(--accent);
-    }
-
-    .ledger-company {
-      font-family: var(--font-display);
-      font-size: clamp(1.55rem, 2.3vw, 2rem);
-      font-weight: 400;
-      line-height: 1.1;
-      color: var(--ink);
-      letter-spacing: -0.012em;
-    }
-
-    .ledger-meta-inline {
-      display: block;
-      margin-top: 0.25rem;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      color: var(--stone);
-    }
-
-    .ledger-period {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-      line-height: 1.45;
-    }
-
-    .ledger-metric {
-      font-family: var(--font-mono);
-      font-size: 1.0625rem;
-      font-weight: 500;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-      text-align: right;
-      line-height: 1.2;
-    }
-
-    .ledger-metric-label {
-      display: block;
-      font-size: 0.6875rem;
-      font-weight: 400;
-      color: var(--stone);
-      margin-top: 0.25rem;
-    }
-
-    .ledger-toggle {
-      width: 24px;
-      height: 24px;
-      position: relative;
-      justify-self: end;
-      color: var(--ink);
-    }
-
-    .ledger-toggle::before,
-    .ledger-toggle::after {
-      content: '';
-      position: absolute;
-      background-color: currentColor;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      transition: transform 0.28s var(--ease-editorial), opacity 0.28s var(--ease-editorial);
-    }
-
-    .ledger-toggle::before {
-      width: 14px;
-      height: 1px;
-    }
-
-    .ledger-toggle::after {
-      width: 1px;
-      height: 14px;
-    }
-
-    .ledger-entry.is-open .ledger-toggle::after {
-      transform: translate(-50%, -50%) rotate(90deg);
-      opacity: 0;
-    }
-
-    .ledger-entry.is-open .ledger-toggle {
-      color: var(--accent);
-    }
-
-    /* Smooth accordion without JS height hacks */
-    .ledger-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.35s var(--ease-editorial);
-    }
-
-    .ledger-entry.is-open .ledger-panel {
-      grid-template-rows: 1fr;
-    }
-
-    .ledger-panel-inner {
-      overflow: hidden;
-    }
-
-    .ledger-detail-content {
-      padding: 0 1.25rem 1.85rem calc(52px + 1.75rem);
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      gap: 1.5rem 2.5rem;
-      border-top: 1px solid var(--rule);
-      padding-top: 1.35rem;
-      margin-left: 0.5rem;
-      margin-right: 0.5rem;
-    }
-
-    .ledger-narrative {
-      font-size: 0.9375rem;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      max-width: 58ch;
-    }
-
-    .ledger-status-tag {
-      display: inline-block;
-      margin-top: 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone);
-      border-left: 2px solid var(--accent);
-      padding-left: 0.65rem;
-    }
-
-    .ledger-facts {
-      border-top: 1px solid var(--rule);
-    }
-
-    .fact-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 1rem;
-      padding: 0.55rem 0;
-      border-bottom: 1px solid var(--rule);
-      font-size: 0.8125rem;
-    }
-
-    .fact-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone);
-      flex-shrink: 0;
-    }
-
-    .fact-value {
-      color: var(--ink);
-      font-weight: 500;
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* =====================================================================
-       CAPABILITIES & EDUCATION STRIP
-       ===================================================================== */
-    .caps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--ink);
-    }
-
-    .cap-col {
-      padding: 1.5rem 1.75rem 1.5rem 0;
-      border-right: 1px solid var(--rule);
-    }
-
-    .cap-col + .cap-col {
-      padding-left: 1.75rem;
-    }
-
-    .cap-col:last-child {
-      border-right: none;
-      padding-right: 0;
-    }
-
-    .cap-heading {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      margin-bottom: 0.85rem;
-    }
-
-    .cap-primary {
-      font-family: var(--font-display);
-      font-size: 1.45rem;
-      font-weight: 400;
-      line-height: 1.18;
-      color: var(--ink);
-      margin-bottom: 0.45rem;
-    }
-
-    .cap-list {
-      list-style: none;
-      margin-top: 0.5rem;
-    }
-
-    .cap-list li {
-      font-size: 0.875rem;
-      line-height: 1.55;
-      color: var(--ink-soft);
-      padding: 0.35rem 0;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .cap-list li:last-child {
-      border-bottom: none;
-    }
-
-    .cap-sub {
-      font-size: 0.84rem;
-      line-height: 1.55;
-      color: var(--stone);
-    }
-
-    /* =====================================================================
-       HONEST BLOG — MAGAZINE INDEX VIEW
-       ===================================================================== */
-    .blog-hero {
-      padding-top: clamp(2.75rem, 6vw, 4.75rem);
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .blog-hero-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 1.75rem 2.5rem;
-      align-items: end;
-    }
-
-    .blog-hero-left {
-      grid-column: span 8;
-    }
-
-    .blog-hero-right {
-      grid-column: span 4;
-      display: flex;
-      justify-content: flex-end;
-      align-items: flex-end;
-      gap: 1rem;
-    }
-
-    .blog-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.75rem, 5.5vw, 4.65rem);
-      font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .blog-intro {
-      margin-top: 1.15rem;
-      font-size: 1rem;
-      line-height: 1.62;
-      color: var(--stone);
-      max-width: 56ch;
-    }
-
-    .filter-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem 1.5rem;
-      padding-block: 1.1rem;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .filter-list {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem 1.5rem;
-    }
-
-    .filter-btn {
-      position: relative;
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: var(--stone);
-      padding: 0.3rem 0;
-      transition: color 0.2s var(--ease-editorial);
-    }
-
-    .filter-btn:hover {
-      color: var(--ink);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      color: var(--ink);
-    }
-
-    .filter-btn[aria-pressed="true"]::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 2px;
-      background-color: var(--accent);
-    }
-
-    .filter-count {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone);
-    }
-
-    .post-list {
-      padding-bottom: clamp(4rem, 7vw, 6rem);
-    }
-
-    .post-row {
-      display: grid;
-      grid-template-columns: 72px 140px minmax(0, 1fr) 120px;
-      gap: 1rem 2rem;
-      align-items: baseline;
-      padding: 2rem 0.5rem;
-      border-bottom: 1px solid var(--rule);
-      transition: background-color 0.2s var(--ease-editorial);
-    }
-
-    .post-row:hover {
-      background-color: var(--paper-tint);
-    }
-
-    .post-row-num {
-      font-family: var(--font-mono);
-      font-size: 0.8125rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-      padding-left: 0.25rem;
-    }
-
-    .post-row-cat {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-    }
-
-    .post-row-status {
-      display: block;
-      color: var(--stone);
-      margin-top: 0.35rem;
-      font-size: 0.6875rem;
-    }
-
-    .post-row-main {
-      min-width: 0;
-    }
-
-    .post-row-title-btn {
-      text-align: left;
-      display: block;
-      width: 100%;
-    }
-
-    .post-row-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.65rem, 2.7vw, 2.35rem);
-      font-weight: 400;
-      line-height: 1.1;
-      letter-spacing: -0.014em;
-      color: var(--ink);
-      transition: color 0.2s var(--ease-editorial);
-    }
-
-    .post-row:hover .post-row-title {
-      color: var(--accent);
-    }
-
-    .post-row-excerpt {
-      margin-top: 0.65rem;
-      font-size: 0.9375rem;
-      line-height: 1.6;
-      color: var(--stone);
-      max-width: 60ch;
-    }
-
-    .post-row-meta {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-      padding-right: 0.25rem;
-    }
-
-    .post-row-read-trigger {
-      display: inline-block;
-      margin-top: 0.65rem;
-      font-family: var(--font-body);
-      font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--ink);
-      border-bottom: 1px solid var(--rule);
-      padding-bottom: 2px;
-      transition: color 0.2s var(--ease-editorial), border-color 0.2s var(--ease-editorial);
-    }
-
-    .post-row:hover .post-row-read-trigger {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .empty-state {
-      padding: 4rem 1.5rem;
-      border-bottom: 1px solid var(--rule);
-      max-width: 52ch;
-    }
-
-    .empty-state-title {
-      font-family: var(--font-display);
-      font-size: 1.9rem;
-      color: var(--ink);
-      margin-bottom: 0.5rem;
-    }
-
-    .empty-state-text {
-      font-size: 0.9375rem;
-      color: var(--stone);
-      margin-bottom: 1.5rem;
-    }
-
-    .empty-state-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      align-items: center;
-    }
-
-    /* =====================================================================
-       DARK FOOTER DOSSIER BLOCK
-       ===================================================================== */
-    .dossier-footer {
-      background-color: var(--ink);
-      color: var(--paper);
-      padding-top: clamp(3.5rem, 7vw, 5.5rem);
-      padding-bottom: 2.5rem;
-    }
-
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 2.5rem;
-      padding-bottom: clamp(2.5rem, 5vw, 4rem);
-      border-bottom: 1px solid var(--rule-dark);
-      align-items: start;
-    }
-
-    .footer-statement {
-      grid-column: span 6;
-    }
-
-    .footer-index {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      margin-bottom: 0.9rem;
-    }
-
-    .footer-headline {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 4.2vw, 3.6rem);
-      font-weight: 400;
-      line-height: 1.04;
-      letter-spacing: -0.018em;
-      color: var(--paper);
-      max-width: 16ch;
-    }
-
-    .footer-sub {
-      margin-top: 1.25rem;
-      font-size: 0.9375rem;
-      line-height: 1.6;
-      color: var(--stone-dark);
-      max-width: 44ch;
-    }
-
-    .footer-contacts {
-      grid-column: span 6;
-      border-top: 1px solid var(--rule-dark);
-    }
-
-    .contact-row {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr) auto;
-      gap: 1rem;
-      align-items: center;
-      padding: 1.2rem 0;
-      border-bottom: 1px solid var(--rule-dark);
-    }
-
-    .contact-label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone-dark);
-    }
-
-    .contact-value {
-      font-family: var(--font-mono);
-      font-size: clamp(0.875rem, 1.35vw, 1.05rem);
-      font-variant-numeric: tabular-nums;
-      color: var(--paper);
-      word-break: break-word;
-    }
-
-    .contact-value:hover {
-      color: var(--paper-deep);
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .copy-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--paper);
-      border: 1px solid #4A4640;
-      padding: 0.48rem 0.9rem;
-      transition: border-color 0.2s var(--ease-editorial), background-color 0.2s var(--ease-editorial);
-      white-space: nowrap;
-    }
-
-    .copy-btn:hover {
-      border-color: var(--accent);
-      background-color: var(--accent);
-    }
-
-    .copy-btn.is-copied {
-      border-color: var(--accent);
-      background-color: var(--accent);
-      color: var(--paper);
-    }
-
-    .footer-colophon {
-      padding-top: 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem 2rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone-dark);
-    }
-
-    .colophon-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-    }
-
-    .colophon-links a,
-    .colophon-links button {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone-dark);
-      transition: color 0.2s var(--ease-editorial);
-    }
-
-    .colophon-links a:hover,
-    .colophon-links button:hover {
-      color: var(--paper);
-    }
-
-    /* =====================================================================
-       READING DRAWER / MODAL
-       ===================================================================== */
-    .overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background-color: rgba(18, 18, 16, 0.56);
-      display: flex;
-      justify-content: flex-end;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s var(--ease-editorial);
-    }
-
-    .overlay.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .overlay--center {
-      justify-content: center;
-      align-items: center;
-      padding: 1.25rem;
-    }
-
-    .drawer {
-      width: min(760px, 100%);
-      height: 100%;
-      background-color: var(--paper);
-      border-left: 1px solid var(--ink);
-      display: flex;
-      flex-direction: column;
-      transform: translateX(28px);
-      transition: transform 0.32s var(--ease-editorial);
-    }
-
-    .overlay.is-open .drawer {
-      transform: translateX(0);
-    }
-
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding: 1rem clamp(1.25rem, 3.5vw, 2.5rem);
-      border-bottom: 1px solid var(--rule);
-      flex-shrink: 0;
-    }
-
-    .drawer-meta-top {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--stone);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.25rem;
-    }
-
-    .drawer-meta-top .cat {
-      color: var(--accent);
-    }
-
-    .close-btn {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      padding: 0.4rem 0.8rem;
-      transition: border-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
-      flex-shrink: 0;
-    }
-
-    .close-btn:hover {
-      border-color: var(--ink);
-      color: var(--accent);
-    }
-
-    .drawer-scroll {
-      overflow-y: auto;
-      padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
-      flex: 1;
-    }
-
-    .reader-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.15rem, 4vw, 3.25rem);
-      font-weight: 400;
-      line-height: 1.05;
-      letter-spacing: -0.018em;
-      color: var(--ink);
-      max-width: 18ch;
-    }
-
-    .reader-deck {
-      margin-top: 1.15rem;
-      font-size: 1.0625rem;
-      line-height: 1.55;
-      color: var(--stone);
-      max-width: 58ch;
-      padding-bottom: 1.75rem;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .reader-body {
-      margin-top: 2rem;
-      max-width: 62ch;
-      font-size: 1.03125rem;
-      line-height: 1.78;
-      color: var(--ink-soft);
-    }
-
-    .reader-body p + p {
-      margin-top: 1.35rem;
-    }
-
-    .drawer-footer {
-      padding: 1rem clamp(1.25rem, 3.5vw, 2.5rem);
-      border-top: 1px solid var(--rule);
-      background-color: var(--paper-tint);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem 1rem;
-      flex-shrink: 0;
-    }
-
-    .drawer-actions-left,
-    .drawer-actions-right {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .action-btn {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink);
-      border: 1px solid var(--rule);
-      background-color: var(--paper);
-      padding: 0.55rem 0.95rem;
-      transition: border-color 0.2s var(--ease-editorial), background-color 0.2s var(--ease-editorial), color 0.2s var(--ease-editorial);
-    }
-
-    .action-btn:hover {
-      border-color: var(--ink);
-    }
-
-    .action-btn--accent {
-      background-color: var(--ink);
-      border-color: var(--ink);
-      color: var(--paper);
-    }
-
-    .action-btn--accent:hover {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: var(--paper);
-    }
-
-    .action-btn--danger {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .action-btn--danger:hover {
-      background-color: var(--accent);
-      color: var(--paper);
-    }
-
-    /* =====================================================================
-       COMPOSER MODAL
-       ===================================================================== */
-    .composer-dialog {
-      width: min(680px, 100%);
-      max-height: 92vh;
-      background-color: var(--paper);
-      border: 1px solid var(--ink);
-      display: flex;
-      flex-direction: column;
-      transform: translateY(12px);
-      transition: transform 0.28s var(--ease-editorial);
-    }
-
-    .overlay.is-open .composer-dialog {
-      transform: translateY(0);
-    }
-
-    .composer-form {
-      overflow-y: auto;
-      padding: 1.5rem clamp(1.25rem, 3.5vw, 2.25rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .field-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .field label {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--stone);
-    }
-
-    .field input,
-    .field select,
-    .field textarea {
-      width: 100%;
-      font-family: var(--font-body);
-      font-size: 0.9375rem;
-      color: var(--ink);
-      background-color: var(--paper);
-      border: 1px solid var(--rule);
-      padding: 0.72rem 0.85rem;
-      border-radius: 0;
-      transition: border-color 0.2s var(--ease-editorial);
-    }
-
-    .field input:focus,
-    .field select:focus,
-    .field textarea:focus {
-      outline: none;
-      border-color: var(--ink);
-    }
-
-    .field textarea {
-      resize: vertical;
-      line-height: 1.6;
-      min-height: 220px;
-    }
-
-    .field input.input-title {
-      font-family: var(--font-display);
-      font-size: 1.55rem;
-      padding: 0.55rem 0.85rem;
-    }
-
-    .field-error {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--accent);
-      display: none;
-    }
-
-    .field-error.is-visible {
-      display: block;
-    }
-
-    .composer-footer {
-      padding: 1rem clamp(1.25rem, 3.5vw, 2.25rem);
-      border-top: 1px solid var(--rule);
-      background-color: var(--paper-tint);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.75rem;
-      flex-shrink: 0;
-    }
-
-    .storage-note {
-      font-family: var(--font-mono);
-      font-size: 0.6875rem;
-      color: var(--stone);
-    }
-
-    /* =====================================================================
-       TOAST
-       ===================================================================== */
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body { background-color: #FAFAF8; color: #141413; font-family: 'Inter', system-ui, sans-serif; overflow-x: clip; }
+    :focus-visible { outline: 2px solid #B45309; outline-offset: 2px; border-radius: 4px; }
+    .tab-active { color: #141413; font-weight: 600; border-bottom: 2px solid #B45309; }
+    .tab-idle { color: #57534E; font-weight: 500; border-bottom: 2px solid transparent; }
+    .tab-idle:hover { color: #141413; }
     .toast {
       position: fixed;
-      bottom: 6.5rem;
+      bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(12px);
-      z-index: 120;
-      background-color: #1A1916;
-      color: var(--paper);
-      border: 1px solid #57524A;
-      padding: 0.76rem 1.3rem;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
+      transform: translateX(-50%) translateY(16px);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s var(--ease-editorial), transform 0.22s var(--ease-editorial);
-      max-width: calc(100vw - 2rem);
-      text-align: center;
+      transition: all 0.22s ease;
+      z-index: 60;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .prose-blog p { margin-bottom: 1.15rem; line-height: 1.75; color: #292524; }
 
-    .toast.is-visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    /* Embedded Story Map styles */
+    .country { fill: #1F242B; stroke: #343C47; stroke-width: 0.55px; transition: fill 0.45s ease; }
+    .country.highlight { fill: #2B322C; stroke: #B45309; stroke-width: 0.9px; }
+    .route-ghost { fill: none; stroke-linecap: round; pointer-events: none; }
+    .route-ghost.ghost-car { stroke: #34D399; stroke-width: 1.1px; stroke-dasharray: 3 4; opacity: 0.28; }
+    .route-ghost.ghost-truck { stroke: #F59E0B; stroke-width: 1.25px; stroke-dasharray: 3 3; opacity: 0.30; }
+    .route-ghost.ghost-flight { stroke: #E7E5E4; stroke-width: 1.0px; stroke-dasharray: 4 5; opacity: 0.26; }
+    .route-ghost.ghost-sea { stroke: #38BDF8; stroke-width: 1.25px; stroke-dasharray: 2 4; opacity: 0.30; }
+    .route-car { fill: none; stroke: #34D399; stroke-width: 1.75px; stroke-dasharray: 4 3; stroke-linecap: round; }
+    .route-truck { fill: none; stroke: #F59E0B; stroke-width: 2.2px; stroke-linecap: round; }
+    .route-flight { fill: none; stroke: #E7E5E4; stroke-width: 1.5px; stroke-dasharray: 5 5; stroke-linecap: round; }
+    .route-sea { fill: none; stroke: #38BDF8; stroke-width: 2.0px; stroke-dasharray: 2 4; stroke-linecap: round; }
+    .city-label {
+      font-family: 'JetBrains Mono', monospace; font-size: 8.6px; fill: #F5F2EB;
+      paint-order: stroke; stroke: #0F1114; stroke-width: 3.4px; stroke-linejoin: round; pointer-events: none;
     }
-
-    .toast::before {
-      content: '';
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      background-color: var(--accent);
-      margin-right: 0.6rem;
-      vertical-align: middle;
+    .city-label--compact { font-size: 7.8px; stroke-width: 3px; }
+    .cargo-pill-bg {
+      fill: rgba(15, 17, 20, 0.94); stroke: rgba(245, 158, 11, 0.55); stroke-width: 0.75px;
     }
-
-    /* =====================================================================
-       RESPONSIVE BREAKPOINTS
-       ===================================================================== */
-    @media (max-width: 1024px) {
-      .hero-main { grid-column: span 7; }
-      .hero-dossier { grid-column: span 5; }
-      .section-grid,
-      .footer-grid {
-        grid-template-columns: minmax(0, 1fr);
-        column-gap: 0;
-      }
-      .section-meta,
-      .section-body,
-      .footer-statement,
-      .footer-contacts {
-        grid-column: auto;
-      }
-      .section-note { max-width: 56ch; }
-      .header-coords { display: none; }
-      .ledger-detail-content {
-        grid-template-columns: 1fr;
-        padding-left: 1rem;
-      }
+    .cargo-pill-bg--sea { stroke: rgba(56, 189, 248, 0.6); }
+    .cargo-pill-text {
+      font-family: 'JetBrains Mono', monospace; font-size: 8px; font-weight: 500; fill: #FDE68A; pointer-events: none;
     }
-
-    @media (max-width: 820px) {
-      .hero-grid,
-      .blog-hero-grid {
-        grid-template-columns: minmax(0, 1fr);
-        column-gap: 0;
-      }
-      .hero-main,
-      .hero-dossier,
-      .blog-hero-left,
-      .blog-hero-right {
-        grid-column: auto;
-      }
-      .blog-hero-right {
-        justify-content: flex-start;
-      }
-      .brand-edition { display: none; }
-      .plate-routes {
-        grid-template-columns: 1fr;
-      }
-      .route-cell {
-        border-right: none;
-        border-bottom: 1px solid var(--rule);
-      }
-      .route-cell:last-child {
-        border-bottom: none;
-      }
-      .hero-headline {
-        max-width: 15ch;
-      }
-      .ledger-trigger {
-        grid-template-columns: 36px minmax(0, 1fr) 24px;
-        grid-template-areas:
-          "num company toggle"
-          "num metric toggle"
-          "num period toggle";
-        gap: 0.35rem 0.75rem;
-        padding: 1.25rem 0.5rem 1.25rem 0.25rem;
-      }
-      .ledger-num { grid-area: num; align-self: start; padding-top: 0.3rem; }
-      .ledger-company-wrap { grid-area: company; }
-      .ledger-metric { grid-area: metric; text-align: left; margin-top: 0.35rem; }
-      .ledger-period { grid-area: period; }
-      .ledger-toggle { grid-area: toggle; align-self: start; margin-top: 0.2rem; }
-      .ledger-detail-content {
-        margin-left: 0;
-        margin-right: 0;
-        padding: 1.15rem 0.5rem 1.45rem 0.5rem;
-      }
-      .caps-grid {
-        grid-template-columns: 1fr;
-      }
-      .cap-col,
-      .cap-col + .cap-col {
-        border-right: none;
-        border-bottom: 1px solid var(--rule);
-        padding: 1.4rem 0;
-      }
-      .cap-col:last-child {
-        border-bottom: none;
-      }
-      .post-row {
-        grid-template-columns: 1fr;
-        gap: 0.5rem;
-        padding: 1.65rem 0.25rem;
-      }
-      .post-row-meta {
-        text-align: left;
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        margin-top: 0.4rem;
-      }
-      .post-row-read-trigger {
-        margin-top: 0;
-      }
-      .field-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .plate-svg-wrap {
-        display: none;
-      }
-      .plate-routes {
-        border-top: none;
-      }
-      .route-cell {
-        padding: 1.15rem 1.15rem 1.15rem 1.4rem;
-        border-left: 2px solid var(--ink);
-        margin-left: 0;
-      }
-      .route-cell:nth-child(2) {
-        border-left-color: var(--accent);
-      }
-      .esc-hint {
-        display: none;
-      }
-      .drawer-header {
-        padding: 0.9rem 1.15rem;
-      }
-      .drawer-scroll {
-        padding: 1.5rem 1.15rem;
-      }
-      .drawer-footer {
-        padding: 0.9rem 1.15rem;
-      }
-    }
-
-    @media (max-width: 480px) {
-      :root {
-        --header-h: 58px;
-      }
-      .header-inner {
-        gap: 0.75rem;
-      }
-      .brand-name {
-        font-size: 0.875rem;
-      }
-      .site-nav {
-        gap: 1.1rem;
-      }
-      .nav-tab {
-        font-size: 0.8125rem;
-      }
-      .contact-row {
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-areas:
-          "label btn"
-          "value value";
-        gap: 0.35rem 0.75rem;
-      }
-      .contact-label { grid-area: label; }
-      .contact-value { grid-area: value; }
-      .copy-btn { grid-area: btn; }
-    }
-
+    .cargo-pill-text--sea { fill: #BAE6FD; }
+    @keyframes pulseRing { 0% { r: 3.5; opacity: 0.95; } 100% { r: 12; opacity: 0; } }
+    .pulse-ring { fill: none; stroke: #F59E0B; stroke-width: 1.2px; animation: pulseRing 1.8s ease-out infinite; }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+      html { scroll-behavior: auto; }
+      .pulse-ring { animation: none; opacity: 0.45; }
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-amber-100 selection:text-stone-900">
 
-  <!-- ===================================================================
-       STICKY HEADER
-       =================================================================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="#home" class="brand" data-nav="home">
-        <span class="brand-name">Yigithan Kanlıdere</span>
-        <span class="brand-edition">Commercial Dossier</span>
-      </a>
+  <!-- Sticky Single-Line Navigation -->
+  <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <button id="brandBtn" type="button" class="text-left font-semibold tracking-tight text-ink text-sm sm:text-base whitespace-nowrap shrink-0 hover:text-accent transition-colors py-1">
+        Yigithan Kanlıdere
+      </button>
 
-      <div class="header-right">
-        <nav class="site-nav" aria-label="Primary">
-          <button type="button" class="nav-tab" id="tab-home" data-nav="home" aria-current="page">
-            Home
-          </button>
-          <button type="button" class="nav-tab" id="tab-blog" data-nav="blog">
-            Honest Blog
-            <span class="nav-count" id="nav-post-count">02</span>
-          </button>
-        </nav>
-
-        <div class="header-coords" aria-hidden="true">
-          <span class="coord-dot"></span>
-          <span>40.18°N / 52.23°N</span>
-        </div>
-      </div>
+      <nav class="flex items-center gap-3 sm:gap-7 shrink-0" aria-label="Primary">
+        <button id="navHomeBtn" type="button" class="tab-active h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors">
+          Home
+        </button>
+        <button id="navStoryBtn" type="button" class="tab-idle h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors">
+          <span class="sm:hidden">Map</span>
+          <span class="hidden sm:inline">Story Map</span>
+        </button>
+        <button id="navBlogBtn" type="button" class="tab-idle h-14 sm:h-16 inline-flex items-center gap-1 sm:gap-1.5 text-[13px] sm:text-sm whitespace-nowrap transition-colors">
+          <span class="sm:hidden">Notes</span>
+          <span class="hidden sm:inline">Honest Notes</span>
+          <span id="postCountBadge" class="text-[10px] sm:text-[11px] font-medium px-1.5 py-0.5 rounded-full bg-stone-200/80 text-stone-700 leading-none">2</span>
+        </button>
+        <button id="navContactBtn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-ink text-paper text-sm font-medium hover:bg-stone-800 transition-colors whitespace-nowrap">
+          Talk Business
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <!-- =================================================================
-         VIEW 1: HOME
-         ================================================================= -->
-    <div id="view-home" class="view-panel">
+  <main class="max-w-5xl mx-auto px-5 sm:px-8">
 
-      <!-- HERO -->
-      <section class="hero">
-        <div class="container hero-grid">
-          <div class="hero-main">
-            <div class="index-tag reveal">
-              <span class="index-tag-accent" aria-hidden="true"></span>
-              <span>BURSA, TÜRKİYE · 40.18°N / WARSAW, PL · 52.23°N</span>
-            </div>
+    <!-- ==================== VIEW 1: STORY-FIRST BIZDEV HOME ==================== -->
+    <section id="viewHome" class="py-12 sm:py-20">
 
-            <h1 class="hero-headline reveal reveal-delay-1">
-              Building cross-border revenue, without the hype<span class="hero-period">.</span>
-            </h1>
+      <!-- Hero -->
+      <div class="max-w-3xl">
+        <p class="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-accent mb-5">
+          <span class="w-2 h-2 rounded-full bg-accent"></span>
+          Turkey &harr; EU · BizDev · Operations · P&amp;L
+        </p>
 
-            <p class="hero-bio reveal reveal-delay-2">
-              Seven-plus years running Turkey–EU B2B sales, wholesale distribution, and customs-backed export corridors from first shipment to multi-million-euro scale. Fluent in Turkish, English, and Greek, working proficiency in Polish (B1).
-            </p>
+        <h1 class="font-serif text-4xl sm:text-6xl font-normal tracking-tight text-ink leading-[1.07] mb-6">
+          I build revenue from zero—and hold the line <span class="italic text-stone-600">when times get rough.</span>
+        </h1>
 
-            <div class="hero-actions reveal reveal-delay-3">
-              <a href="#contact-dossier" class="btn-primary">Direct contact dossier</a>
-              <button type="button" class="btn-quiet" data-nav="blog">Read Honest Blog</button>
-              <a href="https://www.linkedin.com/search/results/people/?keywords=Yigithan%20Kanl%C4%B1dere" target="_blank" rel="noopener noreferrer" class="btn-quiet">LinkedIn</a>
-            </div>
-          </div>
+        <p class="text-lg sm:text-xl text-muted leading-relaxed max-w-2xl mb-8">
+          No CV bullet list here. If you bring me into your business, you get someone who opens new markets, sets up the operation on the ground, handles customs and trucks himself, and protects the margin like it’s his own cash.
+        </p>
 
-          <aside class="hero-dossier reveal reveal-delay-2" aria-label="Operator summary">
-            <div class="dossier-row">
-              <span class="dossier-key">Corridor</span>
-              <span class="dossier-val">Turkey–EU / CEE</span>
-            </div>
-            <div class="dossier-row">
-              <span class="dossier-key">Experience</span>
-              <span class="dossier-val">7+ years B2B</span>
-            </div>
-            <div class="dossier-row">
-              <span class="dossier-key">Languages</span>
-              <span class="dossier-val">TR / EN / GR fluent<span class="dossier-val-sub">Polish B1</span></span>
-            </div>
-            <div class="dossier-row">
-              <span class="dossier-key">Regimes</span>
-              <span class="dossier-val">T1 · EX1 · EUR.1 · ATA</span>
-            </div>
-            <div class="dossier-row">
-              <span class="dossier-key">Education</span>
-              <span class="dossier-val">HKU BA, 2021<span class="dossier-val-sub">YÖK recognized</span></span>
-            </div>
-          </aside>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="heroMapBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-ink text-paper text-sm font-medium hover:bg-stone-800 transition-colors">
+            <i data-lucide="map" class="w-4 h-4"></i>
+            Walk the Story Map
+          </button>
+          <button id="heroContactBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-stone-300 bg-white text-ink text-sm font-medium hover:border-ink transition-colors">
+            Email Me Directly
+          </button>
+          <a href="https://www.linkedin.com/in/yigithan-kanlidere" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 text-sm font-medium text-muted hover:text-ink transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+            LinkedIn
+          </a>
         </div>
-      </section>
+      </div>
 
-      <!-- CORRIDOR SCHEMATIC PLATE -->
-      <section class="editorial-section" aria-labelledby="corridor-heading">
-        <div class="container section-grid">
-          <div class="section-meta">
-            <div class="section-index">01 / Corridor plate</div>
-            <h2 id="corridor-heading" class="section-title">Active trade lanes</h2>
-            <p class="section-note">
-              Schematic ledger of the commercial routes built and operated across Türkiye, Poland, Central &amp; Eastern Europe, Italy, Kazakhstan, and MENA.
+      <!-- Proof Strip -->
+      <div class="mt-14 sm:mt-16 pt-10 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-8">
+        <div>
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">€0 &rarr; €3M</div>
+          <div class="text-sm text-muted mt-1">Built from zero at 15% margin</div>
+        </div>
+        <div>
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">100+</div>
+          <div class="text-sm text-muted mt-1">Cross-border trucks across TR &amp; EU</div>
+        </div>
+        <div>
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">€200K+</div>
+          <div class="text-sm text-muted mt-1">Saved yearly across 20+ disruptions</div>
+        </div>
+        <div>
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">4</div>
+          <div class="text-sm text-muted mt-1">Languages: TR · EN · GR · PL (B1)</div>
+        </div>
+      </div>
+
+      <!-- What You Actually Get (4 Pillars — replaces CV) -->
+      <div class="mt-20 sm:mt-24 pt-12 border-t border-line">
+        <div class="max-w-2xl mb-10">
+          <p class="text-xs font-medium uppercase tracking-widest text-accent mb-2">What Working With Me Looks Like</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">Four jobs under one roof—built on the ground, not in slides.</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+            <div class="text-xs font-mono text-accent mb-3">01 · BIZ DEV</div>
+            <h3 class="font-serif text-2xl text-ink mb-2">Opening markets that don’t exist yet</h3>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+              Cold outreach, trade fairs, distributor networks, and closing in person across Turkey, Poland, Greece, Spain, Italy, Kazakhstan, and MENA—paired with modern outbound tooling (Apollo, Clay, Sales Navigator, Pipedrive).
             </p>
+          </article>
+
+          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+            <div class="text-xs font-mono text-accent mb-3">02 · GROUND-UP OPS</div>
+            <h3 class="font-serif text-2xl text-ink mb-2">Blank sheet to working company</h3>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+              Warehouse scoping, entity setup, local suppliers, pricing, contracts, Free Zone licensing, and commission-based sales channels—done end-to-end from scratch, not delegated to someone else.
+            </p>
+          </article>
+
+          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+            <div class="text-xs font-mono text-accent mb-3">03 · CUSTOMS &amp; LOGISTICS</div>
+            <h3 class="font-serif text-2xl text-ink mb-2">Moving physical cargo without losing margin</h3>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+              HS codes (GTİP), Incoterms, T1 / EX1 / EUR.1, and <strong>EU Procedure 42</strong> via Bulgaria—shaving a full day and €100 off every truck across 100+ international shipments.
+            </p>
+          </article>
+
+          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+            <div class="text-xs font-mono text-accent mb-3">04 · FULL P&amp;L &amp; OWNERSHIP</div>
+            <h3 class="font-serif text-2xl text-ink mb-2">Rock solid when conditions turn</h3>
+            <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+              15–45 day supplier and buyer credit terms, landed-cost math before committing capital, and calm rerouting through 20+ supply chain disruptions—saving €200K–€300K a year when freight or borders break.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Interactive Story Map Section -->
+      <div id="storyMapSection" class="mt-20 sm:mt-24 pt-12 border-t border-line">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-accent mb-2">The Story Instead of a CV</p>
+            <h2 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">Five chapters, real routes, hard lessons.</h2>
           </div>
+          <p class="text-sm text-muted max-w-xs sm:text-right">Step through at your own pace. Never skips while you read.</p>
+        </div>
 
-          <div class="section-body">
-            <div class="corridor-plate">
-              <div class="plate-header">
-                <span>FIG. 01 — Cross-border route ledger</span>
-                <span>Origin nodes: Mersin · Bursa · Warsaw</span>
-              </div>
-
-              <div class="plate-svg-wrap">
-                <svg class="corridor-svg" viewBox="0 0 820 278" role="img" aria-label="Geometric schematic of trade corridors: Mersin to Warsaw, Bursa to EU and CEE, and Warsaw to Italy, Kazakhstan, and MENA.">
-                  <defs>
-                    <marker id="arrow-ink" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#121210" stroke-width="1.2"/>
-                    </marker>
-                    <marker id="arrow-accent" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                      <path d="M 1 1 L 7 4 L 1 7" fill="none" stroke="#B3421A" stroke-width="1.35"/>
-                    </marker>
-                  </defs>
-
-                  <!-- Architectural hairline grid -->
-                  <line x1="120" y1="20" x2="120" y2="252" stroke="#DED8CE" stroke-width="1" stroke-dasharray="2 4"/>
-                  <line x1="410" y1="20" x2="410" y2="252" stroke="#DED8CE" stroke-width="1" stroke-dasharray="2 4"/>
-                  <line x1="700" y1="20" x2="700" y2="252" stroke="#DED8CE" stroke-width="1" stroke-dasharray="2 4"/>
-
-                  <!-- Column headers -->
-                  <text x="120" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">ORIGIN</text>
-                  <text x="410" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">TRANSIT / HUB</text>
-                  <text x="700" y="18" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">DESTINATION MARKET</text>
-
-                  <!-- Baseline dividers -->
-                  <line x1="20" y1="32" x2="800" y2="32" stroke="#DED8CE" stroke-width="1"/>
-                  <line x1="20" y1="108" x2="800" y2="108" stroke="#EAE4DA" stroke-width="1"/>
-                  <line x1="20" y1="184" x2="800" y2="184" stroke="#EAE4DA" stroke-width="1"/>
-
-                  <!-- LANE 01: Mersin -> Warsaw -->
-                  <text x="20" y="64" font-family="JetBrains Mono, monospace" font-size="10" fill="#B3421A">L-01</text>
-                  <rect x="114" y="65" width="12" height="12" fill="#121210"/>
-                  <text x="120" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Mersin</text>
-
-                  <line x1="126" y1="71" x2="404" y2="71" stroke="#121210" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
-                  <rect x="204" y="54" width="124" height="15" fill="#F7F4EE"/>
-                  <text x="266" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">T1 · EX1 · EUR.1</text>
-
-                  <rect x="405" y="66" width="10" height="10" fill="#F7F4EE" stroke="#121210" stroke-width="1.25"/>
-                  <text x="410" y="94" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">EU Customs Gate</text>
-
-                  <line x1="416" y1="71" x2="692" y2="71" stroke="#121210" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
-                  <rect x="498" y="54" width="114" height="15" fill="#F7F4EE"/>
-                  <text x="555" y="65" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">50+ shipments</text>
-
-                  <rect x="694" y="65" width="12" height="12" fill="#B3421A"/>
-                  <text x="700" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Warsaw</text>
-
-                  <!-- LANE 02: Bursa -> EU / CEE -->
-                  <text x="20" y="140" font-family="JetBrains Mono, monospace" font-size="10" fill="#B3421A">L-02</text>
-                  <rect x="114" y="141" width="12" height="12" fill="#121210"/>
-                  <text x="120" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Bursa · 40.18°N</text>
-
-                  <line x1="126" y1="147" x2="404" y2="147" stroke="#B3421A" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-                  <rect x="196" y="130" width="140" height="15" fill="#F7F4EE"/>
-                  <text x="266" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#B3421A">Direct &amp; Commission</text>
-
-                  <rect x="405" y="142" width="10" height="10" fill="#B3421A"/>
-                  <text x="410" y="170" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">Warsaw · 52.23°N</text>
-
-                  <line x1="416" y1="147" x2="692" y2="147" stroke="#B3421A" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
-                  <rect x="492" y="130" width="126" height="15" fill="#F7F4EE"/>
-                  <text x="555" y="141" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">15–45 day terms</text>
-
-                  <rect x="694" y="141" width="12" height="12" fill="#121210"/>
-                  <text x="700" y="170" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">EU / CEE</text>
-
-                  <!-- LANE 03: Warsaw -> Italy / Kazakhstan / MENA -->
-                  <text x="20" y="216" font-family="JetBrains Mono, monospace" font-size="10" fill="#B3421A">L-03</text>
-                  <rect x="114" y="217" width="12" height="12" fill="#121210"/>
-                  <text x="120" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#121210">Warsaw</text>
-
-                  <line x1="126" y1="223" x2="404" y2="223" stroke="#121210" stroke-width="1.25" marker-end="url(#arrow-ink)"/>
-                  <rect x="198" y="206" width="136" height="15" fill="#F7F4EE"/>
-                  <text x="266" y="217" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#6B655D">HoReCa &amp; RTD Coffee</text>
-
-                  <rect x="405" y="218" width="10" height="10" fill="#F7F4EE" stroke="#121210" stroke-width="1.25"/>
-                  <text x="410" y="246" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#6B655D">Outbound + Expos</text>
-
-                  <!-- Three orthogonal branches to Italy, Kazakhstan, MENA -->
-                  <path d="M 416 223 L 520 223 L 520 202 L 692 202" fill="none" stroke="#121210" stroke-width="1.15" marker-end="url(#arrow-ink)"/>
-                  <line x1="520" y1="223" x2="692" y2="223" stroke="#121210" stroke-width="1.15" marker-end="url(#arrow-ink)"/>
-                  <path d="M 520 223 L 520 244 L 692 244" fill="none" stroke="#121210" stroke-width="1.15" marker-end="url(#arrow-ink)"/>
-
-                  <text x="704" y="205" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121210">Italy</text>
-                  <text x="704" y="226" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121210">Kazakhstan</text>
-                  <text x="704" y="247" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="#121210">MENA / Turkey</text>
-                </svg>
-              </div>
-
-              <div class="plate-routes">
-                <div class="route-cell">
-                  <div class="route-code">L-01 · 2019–2021</div>
-                  <div class="route-pair">Mersin → Warsaw</div>
-                  <p class="route-detail">Poland corridor launch via Anemos Ltd., T1/EX1/EUR.1 customs flow, and MENA Free Zone entity setup.</p>
-                </div>
-                <div class="route-cell">
-                  <div class="route-code">L-02 · 2022–wound down</div>
-                  <div class="route-pair">Bursa → EU / CEE</div>
-                  <p class="route-detail">Wholesale and commission distribution scaling through Estella Sp. z o.o. with 15–45 day buyer credit terms.</p>
-                </div>
-                <div class="route-cell">
-                  <div class="route-code">L-03 · Feb–May 2026</div>
-                  <div class="route-pair">Warsaw → IT / KZ / MENA</div>
-                  <p class="route-detail">Full-time B2B export contract with Hardtank across HoReCa and RTD coffee segments, outbound pipeline, and expos.</p>
-                </div>
-              </div>
+        <!-- Dark Archival Map Plate -->
+        <div class="rounded-3xl overflow-hidden border border-stone-800 bg-[#0F1114] text-[#F5F2EB] shadow-xl">
+          <!-- Plate Header -->
+          <div class="border-b border-white/10 px-3.5 sm:px-6 min-h-[52px] py-2 flex items-center justify-between gap-2 sm:gap-3">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+              <span class="text-[11px] font-mono text-stone-300 whitespace-nowrap sm:hidden">Story Map</span>
+              <span class="text-xs font-mono text-stone-300 truncate hidden sm:inline">Cross-Border Field &amp; Freight Map (2018–2026)</span>
+            </div>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button id="replayBtn" type="button" class="min-h-[38px] sm:min-h-[32px] px-3 rounded border border-white/15 text-[11px] text-stone-200 hover:border-white/40 hover:text-white transition-colors inline-flex items-center">Replay</button>
+              <button id="autoToggleBtn" type="button" class="min-h-[38px] sm:min-h-[32px] px-3 rounded border border-white/15 text-[11px] font-mono text-stone-200 hover:border-amber-500 hover:text-white transition-colors inline-flex items-center whitespace-nowrap">Auto: Off</button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- TRACK RECORD LEDGER -->
-      <section class="editorial-section" id="track-record" aria-labelledby="track-record-heading">
-        <div class="container section-grid">
-          <div class="section-meta">
-            <div class="section-index">02 / Track record</div>
-            <h2 id="track-record-heading" class="section-title">Commercial ledger</h2>
-            <p class="section-note">
-              Three operating chapters with real revenue figures, margin structure, and candid status notes. Select any row to expand operating detail.
-            </p>
-          </div>
+          <div class="flex flex-col lg:grid lg:grid-cols-12">
+            <!-- Map Canvas -->
+            <div class="relative lg:col-span-7 bg-[#12151A] flex flex-col">
+              <!-- Docked Legend Strip (never collides with map geography) -->
+              <div class="border-b border-white/10 bg-[#0F1114]/90 px-3.5 sm:px-5 py-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-mono text-stone-300 shrink-0">
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-3.5 border-t-2 border-dashed border-emerald-400"></span>Car</span>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-3.5 border-t-2 border-amber-500"></span>Truck</span>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-3.5 border-t-2 border-dashed border-stone-200"></span>Flight</span>
+                <span class="inline-flex items-center gap-1.5 whitespace-nowrap"><span class="w-3.5 border-t-2 border-dotted border-sky-400"></span>Sea Vessel</span>
+              </div>
 
-          <div class="section-body">
-            <div class="ledger" id="track-record-ledger">
+              <div id="mapWrap" class="relative w-full h-[300px] sm:h-[380px] lg:h-[430px] overflow-hidden">
+                <div id="mapStatus" class="hidden absolute inset-0 z-20 flex items-center justify-center text-xs text-stone-400 bg-[#12151A]/85 px-6 text-center">
+                  Loading Natural Earth world map…
+                </div>
+                <svg id="mapSvg" class="w-full h-full block" role="img" aria-label="Animated story map showing real export and field routes"></svg>
+              </div>
 
-              <!-- ROW 01 -->
-              <article class="ledger-entry is-open" data-ledger-entry>
-                <button type="button" class="ledger-trigger" aria-expanded="true" aria-controls="ledger-panel-01" id="ledger-btn-01">
-                  <span class="ledger-num">01</span>
-                  <span class="ledger-company-wrap">
-                    <span class="ledger-company">Estella Sp. z o.o.</span>
-                    <span class="ledger-meta-inline">Warsaw · Wholesale &amp; commission distribution</span>
-                  </span>
-                  <span class="ledger-period">Mar 2022 – Inactive<br/>(wound down)</span>
-                  <span class="ledger-metric">
-                    €0 → €3M
-                    <span class="ledger-metric-label">annual revenue</span>
-                  </span>
-                  <span class="ledger-toggle" aria-hidden="true"></span>
-                </button>
-                <div class="ledger-panel" id="ledger-panel-01" role="region" aria-labelledby="ledger-btn-01">
-                  <div class="ledger-panel-inner">
-                    <div class="ledger-detail-content">
-                      <div>
-                        <p class="ledger-narrative">
-                          Built the Polish wholesale operation from zero to €3M in annual revenue on a 15% margin model, operating 3–4 major and roughly 30 smaller commission points including Targban and Adra. Closed approximately 30% of volume directly on 15–45 day credit terms, while absorbing and resolving 20+ supply-chain and cross-border disruptions to protect €200K–€300K per year.
-                        </p>
-                        <span class="ledger-status-tag">Entity status: Inactive / wound down — lessons documented in Honest Blog.</span>
-                      </div>
-                      <div class="ledger-facts">
-                        <div class="fact-row">
-                          <span class="fact-label">Revenue</span>
-                          <span class="fact-value">€0 → €3M / year</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Gross margin</span>
-                          <span class="fact-value">15%</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Distribution</span>
-                          <span class="fact-value">3–4 major / ~30 smaller points</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Key partners</span>
-                          <span class="fact-value">Targban &amp; Adra</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Direct close</span>
-                          <span class="fact-value">~30% · 15–45 day terms</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Risk mitigation</span>
-                          <span class="fact-value">20+ disruptions · €200K–€300K/yr saved</span>
-                        </div>
-                      </div>
-                    </div>
+              <!-- Calm Playback Bar with >=40px mobile touch targets -->
+              <div class="border-t border-white/10 bg-[#0F1114]/95 px-3.5 sm:px-4 py-2.5 flex flex-col gap-2 shrink-0">
+                <div class="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+                  <div id="progressBar" class="h-full bg-amber-500 transition-all duration-300" style="width: 20%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <button id="prevBtn" type="button" class="min-h-[42px] sm:min-h-[34px] px-4 sm:px-3.5 rounded-full border border-white/20 text-xs sm:text-[11px] font-medium text-stone-100 hover:bg-white/10 transition-colors inline-flex items-center">&larr; Prev</button>
+                    <button id="nextBtn" type="button" class="min-h-[42px] sm:min-h-[34px] px-4 sm:px-4 rounded-full bg-amber-500 text-stone-950 text-xs sm:text-[11px] font-semibold hover:bg-amber-400 transition-colors inline-flex items-center">Next &rarr;</button>
+                  </div>
+                  <div class="flex items-center gap-3 text-right">
+                    <span id="statusHint" class="text-[10px] font-mono text-stone-400 hidden sm:inline">Manual reading mode</span>
+                    <span id="chapterCounter" class="text-[11px] font-mono text-stone-300 tabular-nums">01 / 05</span>
                   </div>
                 </div>
-              </article>
+              </div>
+            </div>
 
-              <!-- ROW 02 -->
-              <article class="ledger-entry" data-ledger-entry>
-                <button type="button" class="ledger-trigger" aria-expanded="false" aria-controls="ledger-panel-02" id="ledger-btn-02">
-                  <span class="ledger-num">02</span>
-                  <span class="ledger-company-wrap">
-                    <span class="ledger-company">Hardtank</span>
-                    <span class="ledger-meta-inline">Warsaw · Full-Time B2B Contract</span>
-                  </span>
-                  <span class="ledger-period">Feb – May 2026</span>
-                  <span class="ledger-metric">
-                    €20K+
-                    <span class="ledger-metric-label">paid sales month 1</span>
-                  </span>
-                  <span class="ledger-toggle" aria-hidden="true"></span>
-                </button>
-                <div class="ledger-panel" id="ledger-panel-02" role="region" aria-labelledby="ledger-btn-02">
-                  <div class="ledger-panel-inner">
-                    <div class="ledger-detail-content">
-                      <div>
-                        <p class="ledger-narrative">
-                          Full-time B2B export contract covering Italy, Kazakhstan, Turkey, and MENA in the HoReCa and RTD coffee segments. Built structured outbound workflows and expo pipelines using Apollo, Clay, Sales Navigator, and Pipedrive, converting €20K+ in paid sales during the first month.
-                        </p>
-                      </div>
-                      <div class="ledger-facts">
-                        <div class="fact-row">
-                          <span class="fact-label">Engagement</span>
-                          <span class="fact-value">Full-Time B2B Contract</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Markets</span>
-                          <span class="fact-value">Italy, Kazakhstan, Turkey, MENA</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Segments</span>
-                          <span class="fact-value">HoReCa &amp; RTD coffee</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Stack &amp; channels</span>
-                          <span class="fact-value">Apollo, Clay, Sales Navigator, Pipedrive, expos</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Month 1 result</span>
-                          <span class="fact-value">€20K+ paid sales</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+            <!-- Story Panel -->
+            <aside class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-white/10 bg-[#14161A] p-4 sm:p-5 flex flex-col justify-between">
+              <div>
+                <div id="chapterTabs" class="flex flex-wrap lg:flex-nowrap gap-1.5 lg:gap-1 mb-4"></div>
+                <div id="storyYears" class="mb-1.5 text-[10px] font-mono uppercase tracking-widest text-amber-400"></div>
+                <h3 id="storyTitle" class="font-serif text-2xl leading-tight text-white mb-3"></h3>
+                <p id="storyBody" class="text-sm leading-relaxed text-stone-200 mb-4"></p>
+
+                <div class="border-l-2 border-amber-500/70 pl-3 py-0.5 mb-4">
+                  <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-0.5">What It Taught Me</div>
+                  <p id="storyLearned" class="text-xs leading-relaxed text-stone-300"></p>
                 </div>
-              </article>
 
-              <!-- ROW 03 -->
-              <article class="ledger-entry" data-ledger-entry>
-                <button type="button" class="ledger-trigger" aria-expanded="false" aria-controls="ledger-panel-03" id="ledger-btn-03">
-                  <span class="ledger-num">03</span>
-                  <span class="ledger-company-wrap">
-                    <span class="ledger-company">Anemos Ltd.</span>
-                    <span class="ledger-meta-inline">Mersin · Poland corridor launch</span>
-                  </span>
-                  <span class="ledger-period">Jan 2019 – Feb 2021</span>
-                  <span class="ledger-metric">
-                    €1M
-                    <span class="ledger-metric-label">Year 1 revenue</span>
-                  </span>
-                  <span class="ledger-toggle" aria-hidden="true"></span>
-                </button>
-                <div class="ledger-panel" id="ledger-panel-03" role="region" aria-labelledby="ledger-btn-03">
-                  <div class="ledger-panel-inner">
-                    <div class="ledger-detail-content">
-                      <div>
-                        <p class="ledger-narrative">
-                          Launched the Poland corridor from Mersin, moving 50+ shipments and delivering €1M in Year 1 revenue. Managed T1, EX1, and EUR.1 customs documentation end to end and established a MENA Free Zone entity to support regional trade structure.
-                        </p>
-                      </div>
-                      <div class="ledger-facts">
-                        <div class="fact-row">
-                          <span class="fact-label">Corridor</span>
-                          <span class="fact-value">Mersin → Poland launch</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Volume</span>
-                          <span class="fact-value">50+ shipments</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Year 1 revenue</span>
-                          <span class="fact-value">€1M</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Customs</span>
-                          <span class="fact-value">T1 / EX1 / EUR.1</span>
-                        </div>
-                        <div class="fact-row">
-                          <span class="fact-label">Entity setup</span>
-                          <span class="fact-value">MENA Free Zone entity</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                <div class="mb-4">
+                  <div id="skillsList" class="flex flex-wrap gap-1.5"></div>
                 </div>
-              </article>
 
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- CAPABILITIES & EDUCATION -->
-      <section class="editorial-section" aria-labelledby="caps-heading">
-        <div class="container section-grid">
-          <div class="section-meta">
-            <div class="section-index">03 / Foundations</div>
-            <h2 id="caps-heading" class="section-title">Capabilities &amp; education</h2>
-            <p class="section-note">
-              Operational stack, customs fluency, and academic background supporting cross-border execution.
-            </p>
-          </div>
-
-          <div class="section-body">
-            <div class="caps-grid">
-              <div class="cap-col">
-                <div class="cap-heading">Education</div>
-                <div class="cap-primary">University of Hong Kong</div>
-                <p class="cap-sub">Bachelor of Arts (BA), 2021<br/>YÖK recognized</p>
+                <div class="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3">
+                  <div class="text-[10px] font-mono uppercase tracking-widest text-amber-400 mb-0.5">Outcome</div>
+                  <div id="storyMetric" class="text-xs font-medium text-stone-100 leading-snug"></div>
+                </div>
               </div>
 
-              <div class="cap-col">
-                <div class="cap-heading">Commercial &amp; systems</div>
-                <ul class="cap-list">
-                  <li>Pipedrive CRM &amp; outbound ops</li>
-                  <li>Comarch ERP XT</li>
-                  <li>Excel (margin &amp; credit modeling)</li>
-                  <li>AI workflow automation</li>
-                </ul>
+              <div class="mt-4 pt-2.5 border-t border-white/10 text-[10px] font-mono text-stone-500 flex items-center justify-between gap-2">
+                <span>&larr; / &rarr; arrow keys</span>
+                <span>5 real chapters</span>
               </div>
-
-              <div class="cap-col">
-                <div class="cap-heading">Trade &amp; customs</div>
-                <ul class="cap-list">
-                  <li>T1 / EX1 / EUR.1 / ATA Carnet</li>
-                  <li>Incoterms execution</li>
-                  <li>TR / EN / GR fluent · PL B1</li>
-                </ul>
-              </div>
-            </div>
+            </aside>
           </div>
         </div>
-      </section>
+      </div>
 
-    </div><!-- /#view-home -->
-
-    <!-- =================================================================
-         VIEW 2: HONEST BLOG
-         ================================================================= -->
-    <div id="view-blog" class="view-panel" hidden>
-
-      <section class="blog-hero">
-        <div class="container blog-hero-grid">
-          <div class="blog-hero-left">
-            <div class="index-tag">
-              <span class="index-tag-accent" aria-hidden="true"></span>
-              <span>HONEST BLOG · FIELD NOTES &amp; EDITABLE DRAFTS</span>
-            </div>
-            <h1 class="blog-title">Honest Blog<span class="hero-period">.</span></h1>
-            <p class="blog-intro">
-              Unvarnished notes on Turkey–EU wholesale margins, winding down an entity after scaling to €3M, rebuilding commercial pipelines, and where practical AI helps without the LinkedIn noise.
-            </p>
-          </div>
-
-          <div class="blog-hero-right">
-            <button type="button" class="btn-primary" id="btn-new-post">+ Write New Post</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="container" aria-label="Blog index">
-        <div class="filter-bar">
-          <div class="filter-list" role="group" aria-label="Filter posts by category">
-            <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All</button>
-            <button type="button" class="filter-btn" data-filter="Sales & Export" aria-pressed="false">Sales &amp; Export</button>
-            <button type="button" class="filter-btn" data-filter="Rebuilding" aria-pressed="false">Rebuilding</button>
-            <button type="button" class="filter-btn" data-filter="AI Without Hype" aria-pressed="false">AI Without Hype</button>
-          </div>
-          <span class="filter-count" id="filter-count-label">Showing 2 posts</span>
-        </div>
-
-        <div class="post-list" id="post-list" aria-live="polite">
-          <!-- Populated dynamically via JS from localStorage -->
-        </div>
-      </section>
-
-    </div><!-- /#view-blog -->
-  </main>
-
-  <!-- ===================================================================
-       DARK FOOTER DOSSIER BLOCK
-       =================================================================== -->
-  <footer class="dossier-footer" id="contact-dossier">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-statement">
-          <div class="footer-index">04 / Contact dossier</div>
-          <h2 class="footer-headline">Direct line for export mandates &amp; commercial roles.</h2>
-          <p class="footer-sub">
-            No contact forms or automated funnels. Copy either direct channel below, or read the field notes in the Honest Blog first.
+      <!-- How I Help When Times Are Rough -->
+      <div class="mt-20 pt-12 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">If You’re Growing</p>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Entering a new country or stuck waiting on distributors? I’ll map the real market, call the buyers myself, structure the terms, and build a repeatable outbound pipeline.
           </p>
         </div>
-
-        <div class="footer-contacts">
-          <div class="contact-row">
-            <span class="contact-label">Email</span>
-            <a href="mailto:yigithankanlidere@gmail.com" class="contact-value">yigithankanlidere@gmail.com</a>
-            <button type="button" class="copy-btn" data-copy="yigithankanlidere@gmail.com" data-copy-label="Email">Copy</button>
-          </div>
-
-          <div class="contact-row">
-            <span class="contact-label">Phone</span>
-            <a href="tel:+905469339700" class="contact-value">+90 546 933 97 00</a>
-            <button type="button" class="copy-btn" data-copy="+90 546 933 97 00" data-copy-label="Phone">Copy</button>
-          </div>
-
-          <div class="contact-row">
-            <span class="contact-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/search/results/people/?keywords=Yigithan%20Kanl%C4%B1dere" target="_blank" rel="noopener noreferrer" class="contact-value">Yigithan Kanlıdere</a>
-            <a href="https://www.linkedin.com/search/results/people/?keywords=Yigithan%20Kanl%C4%B1dere" target="_blank" rel="noopener noreferrer" class="copy-btn">Open</a>
-          </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">If Margins Are Leaking</p>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Freight, customs delays, or loose credit quietly eat 5–10% of revenue. I look at the whole chain—supplier pricing, customs routing, and cash collection—and cut the bleed.
+          </p>
+        </div>
+        <div>
+          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">Where I’m Based</p>
+          <p class="text-sm text-stone-700 leading-relaxed">
+            Back in Turkey after 6 years abroad. Open to full-time leadership, international BizDev, Export, or turnaround roles in major Turkish cities (Istanbul, Bursa, Ankara) or remote global teams.
+          </p>
         </div>
       </div>
 
-      <div class="footer-colophon">
-        <span>Yigithan Kanlıdere · Bursa, Türkiye (40.18°N) / Warsaw, PL (52.23°N)</span>
-        <div class="colophon-links">
-          <button type="button" data-nav="home">Home</button>
-          <button type="button" data-nav="blog">Honest Blog</button>
-          <span>Posts stored locally in browser</span>
+      <!-- Latest Honest Notes Teaser -->
+      <div class="mt-20 pt-12 border-t border-line">
+        <div class="flex items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">Honest Notes</p>
+            <h2 class="font-serif text-3xl text-ink">Unfiltered notes on sales, trade, and hard lessons</h2>
+          </div>
+          <button id="homeViewAllPostsBtn" type="button" class="text-sm font-medium text-accent hover:text-accentDark whitespace-nowrap flex items-center gap-1">
+            View all
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div id="homeBlogPreview" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <!-- Contact Section -->
+      <div id="contactSection" class="mt-20 pt-12 border-t border-line">
+        <div class="bg-ink text-paper rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <h2 class="font-serif text-3xl sm:text-4xl mb-3">Bring me the real bottleneck.</h2>
+            <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+              Need someone to open a corridor, tighten an export operation, or own B2B revenue with founder-level accountability? Send a short email with what you’re trying to fix.
+            </p>
+          </div>
+          <div class="flex flex-col gap-3 shrink-0">
+            <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-paper text-ink text-sm font-semibold hover:bg-stone-200 transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              yigithankanlidere@gmail.com
+            </button>
+            <button id="copyPhoneBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-stone-600 text-stone-200 text-sm font-medium hover:border-paper hover:text-paper transition-colors">
+              <i data-lucide="phone" class="w-4 h-4"></i>
+              +90 546 933 97 00
+            </button>
+          </div>
         </div>
       </div>
+    </section>
+
+    <!-- ==================== VIEW 2: HONEST NOTES ==================== -->
+    <section id="viewBlog" class="hidden py-12 sm:py-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <p class="text-xs font-medium uppercase tracking-widest text-accent mb-2">Honest Notes</p>
+          <h1 class="font-serif text-4xl sm:text-5xl text-ink mb-3">No hustle porn. No fake wins.</h1>
+          <p class="text-base text-muted leading-relaxed">
+            Notes from building cross-border revenue, losing momentum, fixing mistakes, and using practical tools strictly where they save real time or margin.
+          </p>
+        </div>
+        <button id="openNewPostBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-ink text-paper text-sm font-medium hover:bg-stone-800 transition-colors whitespace-nowrap shrink-0">
+          <i data-lucide="pen-line" class="w-4 h-4"></i>
+          Write New Post
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 pb-8 mb-8 border-b border-line" id="categoryFilterBar"></div>
+      <div id="blogListContainer" class="grid grid-cols-1 gap-6"></div>
+      <p class="mt-10 text-xs text-muted">
+        Posts you write or edit are saved automatically in your browser. Click any post to read, edit, or copy as plain text for LinkedIn.
+      </p>
+    </section>
+
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-5 sm:px-8 py-10 mt-10 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
+    <span>© 2026 Yigithan Kanlıdere · Türkiye</span>
+    <div class="flex items-center gap-5">
+      <a href="https://www.linkedin.com/in/yigithan-kanlidere" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+      <a href="mailto:yigithankanlidere@gmail.com" class="hover:text-ink transition-colors">Email</a>
     </div>
   </footer>
 
-  <!-- ===================================================================
-       READING DRAWER
-       =================================================================== -->
-  <div class="overlay" id="reader-overlay" role="dialog" aria-modal="true" aria-labelledby="reader-title" aria-hidden="true">
-    <div class="drawer">
-      <div class="drawer-header">
-        <div class="drawer-meta-top">
-          <span class="cat" id="reader-category">Category</span>
-          <span id="reader-status">Editable draft</span>
-          <span id="reader-readtime">2 min read</span>
+  <!-- ==================== ARTICLE READER MODAL ==================== -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
+    <div class="bg-paper border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between gap-4 bg-white">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="readerCategory" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-accentDark border border-amber-200/70 whitespace-nowrap"></span>
+          <span id="readerMeta" class="text-xs text-muted truncate"></span>
         </div>
-        <button type="button" class="close-btn" id="btn-close-reader" aria-label="Close reader">Close<span class="esc-hint"> [Esc]</span></button>
+        <button id="closeReaderBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-stone-100 transition-colors" aria-label="Close reader">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
-
-      <div class="drawer-scroll">
-        <h2 class="reader-title" id="reader-title"></h2>
-        <p class="reader-deck" id="reader-deck"></p>
-        <div class="reader-body" id="reader-body"></div>
+      <div class="px-6 sm:px-10 py-8 overflow-y-auto flex-1">
+        <h2 id="readerTitle" class="font-serif text-3xl sm:text-4xl text-ink leading-tight mb-6"></h2>
+        <div id="readerBody" class="prose-blog text-base"></div>
       </div>
-
-      <div class="drawer-footer">
-        <div class="drawer-actions-left">
-          <button type="button" class="action-btn action-btn--accent" id="btn-copy-linkedin">Copy for LinkedIn</button>
-          <button type="button" class="action-btn" id="btn-edit-post">Edit</button>
+      <div class="px-6 py-4 border-t border-line bg-white flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <button id="readerCopyLinkedInBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 text-xs font-medium text-ink hover:border-ink transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            Copy for LinkedIn
+          </button>
+          <button id="readerEditBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-300 text-xs font-medium text-ink hover:border-ink transition-colors">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            Edit
+          </button>
         </div>
-        <div class="drawer-actions-right">
-          <button type="button" class="action-btn action-btn--danger" id="btn-delete-post">Delete</button>
-        </div>
+        <button id="readerDeleteBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-red-700 hover:bg-red-50 transition-colors">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          Delete
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================
-       WRITE / EDIT POST MODAL
-       =================================================================== -->
-  <div class="overlay overlay--center" id="composer-overlay" role="dialog" aria-modal="true" aria-labelledby="composer-heading" aria-hidden="true">
-    <div class="composer-dialog">
-      <div class="drawer-header">
-        <div class="drawer-meta-top">
-          <span class="cat" id="composer-heading">Write new post</span>
-          <span>Saved to localStorage</span>
-        </div>
-        <button type="button" class="close-btn" id="btn-close-composer" aria-label="Close editor">Close<span class="esc-hint"> [Esc]</span></button>
+  <!-- ==================== POST COMPOSER MODAL ==================== -->
+  <div id="editorModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
+    <form id="postForm" class="bg-paper border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-white">
+        <h3 id="editorHeading" class="font-semibold text-base text-ink">Write a New Honest Post</h3>
+        <button id="closeEditorBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-stone-100 transition-colors" aria-label="Close editor">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
-
-      <form class="composer-form" id="composer-form" novalidate>
-        <input type="hidden" id="post-id-input" />
-
-        <div class="field">
-          <label for="post-title-input">Headline</label>
-          <input type="text" id="post-title-input" class="input-title" placeholder="Write a direct headline..." required />
-          <span class="field-error" id="err-title">Enter a headline before saving.</span>
+      <div class="p-6 overflow-y-auto space-y-4 flex-1">
+        <div>
+          <label for="postTitleInput" class="block text-xs font-medium text-muted mb-1.5">Title</label>
+          <input id="postTitleInput" type="text" required placeholder="e.g., Why I stopped doing 40-day feasibility work without a deposit" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-ink text-sm focus:outline-none focus:border-ink" />
         </div>
-
-        <div class="field-grid">
-          <div class="field">
-            <label for="post-category-input">Category</label>
-            <select id="post-category-input">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="postCategoryInput" class="block text-xs font-medium text-muted mb-1.5">Category</label>
+            <select id="postCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-ink text-sm focus:outline-none focus:border-ink">
               <option value="Sales & Export">Sales &amp; Export</option>
               <option value="Rebuilding">Rebuilding</option>
               <option value="AI Without Hype">AI Without Hype</option>
             </select>
           </div>
-          <div class="field">
-            <label for="post-status-input">Status</label>
-            <select id="post-status-input">
-              <option value="Editable draft">Editable draft</option>
-              <option value="Published note">Published note</option>
-            </select>
+          <div>
+            <label for="postDateInput" class="block text-xs font-medium text-muted mb-1.5">Date</label>
+            <input id="postDateInput" type="text" required placeholder="Dec 26, 2026" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-ink text-sm focus:outline-none focus:border-ink" />
           </div>
         </div>
-
-        <div class="field">
-          <label for="post-deck-input">Short summary (shown in index)</label>
-          <input type="text" id="post-deck-input" placeholder="One or two plain sentences summarizing the takeaway." />
-        </div>
-
-        <div class="field">
-          <label for="post-body-input">Body (separate paragraphs with a blank line)</label>
-          <textarea id="post-body-input" placeholder="Write plainly. Numbers, trade-offs, and what actually happened..." required></textarea>
-          <span class="field-error" id="err-body">Add body copy before saving.</span>
-        </div>
-      </form>
-
-      <div class="composer-footer">
-        <span class="storage-note">Stored locally in this browser.</span>
-        <div class="drawer-actions-right">
-          <button type="button" class="action-btn" id="btn-cancel-composer">Cancel</button>
-          <button type="submit" form="composer-form" class="action-btn action-btn--accent" id="btn-save-post">Save post</button>
+        <div>
+          <label for="postBodyInput" class="block text-xs font-medium text-muted mb-1.5">Body (separate paragraphs with a blank line)</label>
+          <textarea id="postBodyInput" required rows="10" placeholder="Write it straight. No buzzwords, no pretending..." class="w-full px-3.5 py-3 rounded-xl border border-stone-300 bg-white text-ink text-sm leading-relaxed focus:outline-none focus:border-ink"></textarea>
         </div>
       </div>
-    </div>
+      <div class="px-6 py-4 border-t border-line bg-white flex items-center justify-end gap-3">
+        <button id="cancelEditorBtn" type="button" class="px-4 py-2 rounded-full text-sm font-medium text-muted hover:text-ink transition-colors">Cancel</button>
+        <button type="submit" class="px-5 py-2 rounded-full bg-ink text-paper text-sm font-medium hover:bg-stone-800 transition-colors">Publish Post</button>
+      </div>
+    </form>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <!-- Toast -->
+  <div id="toast" class="toast px-4 py-2.5 rounded-full bg-ink text-paper text-xs font-medium shadow-lg"></div>
 
   <script>
-    (function () {
-      'use strict';
+    // ==================== EMBEDDED STORY MAP ====================
+    const PTS = {
+      bursa:        { name: 'Bursa',              coords: [29.0601, 40.1956] },
+      istanbul:     { name: 'Istanbul',           coords: [28.9497, 41.0138] },
+      yalova:       { name: 'Yalova',             coords: [29.2769, 40.6550] },
+      ankara:       { name: 'Ankara',             coords: [32.8543, 39.9199] },
+      konya:        { name: 'Konya',              coords: [32.4846, 37.8713] },
+      antalya:      { name: 'Antalya',            coords: [30.6956, 36.9081] },
+      mersin:       { name: 'Mersin',             coords: [34.6389, 36.8120] },
+      tehran:       { name: 'Tehran',             coords: [51.3890, 35.6892] },
+      shiraz:       { name: 'Shiraz',             coords: [52.5311, 29.5918] },
+      mashhad:      { name: 'Mashhad',            coords: [59.6067, 36.2605] },
+      tabriz:       { name: 'Tabriz',             coords: [46.2919, 38.0800] },
+      cuiaba:       { name: 'Mato Grosso',        coords: [-56.0850, -15.5696] },
+      campoGrande:  { name: 'Mato Grosso do Sul', coords: [-54.6464, -20.4428] },
+      palmas:       { name: 'Tocantins',          coords: [-48.3277, -10.1674] },
+      warsaw:       { name: 'Warsaw',             coords: [21.0122, 52.2297] },
+      katowice:     { name: 'Katowice',           coords: [19.0238, 50.2649] },
+      wroclaw:      { name: 'Wrocław',            coords: [17.0385, 51.1079] },
+      sofia:        { name: 'Bulgaria',           coords: [23.3242, 42.6975] },
+      thessaloniki: { name: 'Greece',             coords: [22.9446, 40.6394] },
+      valencia:     { name: 'Spain',              coords: [-0.3774, 39.4698] },
+      paris:        { name: 'France',             coords: [2.3522, 48.8566] },
+      berlin:       { name: 'Germany',            coords: [13.4100, 52.5200] },
+      bratislava:   { name: 'Slovakia',           coords: [17.1100, 48.1500] },
+      kyiv:         { name: 'Kyiv',               coords: [30.5238, 50.4547] },
+      odesa:        { name: 'Odesa',              coords: [30.7438, 46.4857] },
+      mykolaiv:     { name: 'Mykolaiv',           coords: [31.9930, 46.9763] },
+      izmail:       { name: 'Izmail Port (UA/RO)',coords: [28.8364, 45.3517] },
+      wpBlackSea:   { name: '', coords: [29.60, 43.20] },
+      wpBosphorus:  { name: '', coords: [29.05, 41.15] },
+      wpAegean:     { name: '', coords: [25.60, 38.00] },
+      wpEastMed:    { name: '', coords: [30.20, 33.40] },
+      wpSuez:       { name: 'Suez Canal', coords: [32.3342, 31.2353] },
+      wpRedSeaN:    { name: '', coords: [33.90, 28.00] },
+      aqaba:        { name: 'Aqaba Port (JO)', coords: [35.0078, 29.5267] },
+      baghdad:      { name: 'Iraq', coords: [44.3615, 33.3128] }
+    };
 
-      const STORAGE_KEY = 'yk_honest_blog_posts_v1';
+    // Per-chapter framing, tuned timings, and explicit label offsets to prevent collisions on desktop & mobile.
+    const LABEL_DEFAULTS = {
+      bursa:        { dx: -6,  dy: 12,  anchor: 'end' },
+      istanbul:     { dx: -5,  dy: -9,  anchor: 'end' },
+      ankara:       { dx: 7,   dy: 4,   anchor: 'start' },
+      antalya:      { dx: -6,  dy: 12,  anchor: 'end' },
+      mersin:       { dx: 6,   dy: 13,  anchor: 'start' },
+      tehran:       { dx: -6,  dy: -8,  anchor: 'end' },
+      shiraz:       { dx: 6,   dy: 11,  anchor: 'start' },
+      mashhad:      { dx: 6,   dy: -6,  anchor: 'start' },
+      tabriz:       { dx: -6,  dy: -7,  anchor: 'end' },
+      cuiaba:       { dx: -6,  dy: -8,  anchor: 'end' },
+      campoGrande:  { dx: 0,   dy: 14,  anchor: 'middle' },
+      palmas:       { dx: 7,   dy: -6,  anchor: 'start' },
+      warsaw:       { dx: 7,   dy: -7,  anchor: 'start' },
+      katowice:     { dx: 6,   dy: 12,  anchor: 'start' },
+      wroclaw:      { dx: -8,  dy: -6,  anchor: 'end' },
+      sofia:        { dx: -7,  dy: 12,  anchor: 'end' },
+      thessaloniki: { dx: -7,  dy: 12,  anchor: 'end' },
+      valencia:     { dx: -6,  dy: 12,  anchor: 'end' },
+      kyiv:         { dx: 6,   dy: -8,  anchor: 'start' },
+      odesa:        { dx: 7,   dy: 3,   anchor: 'start' },
+      mykolaiv:     { dx: 7,   dy: -8,  anchor: 'start' },
+      izmail:       { dx: -8,  dy: 11,  anchor: 'end' },
+      wpSuez:       { dx: -8,  dy: 4,   anchor: 'end' },
+      aqaba:        { dx: 8,   dy: 12,  anchor: 'start' },
+      baghdad:      { dx: 6,   dy: -8,  anchor: 'start' }
+    };
 
-      const STARTER_POSTS = [
-        {
-          id: 'draft-estella-margin-risk',
-          title: '€0 to €3M sounds clean on a slide. On a 15% margin, it is not.',
-          category: 'Sales & Export',
-          status: 'Editable draft',
-          deck: 'What building and eventually winding down Estella Sp. z o.o. taught me about wholesale top-line revenue, 15–45 day credit exposure, and disruption costs.',
-          updatedAt: 'Starter draft',
-          body: [
-            'Most sales summaries stop at the headline number: €0 to €3M in annual revenue. That number is real, and I am proud of the work behind it across 3–4 major and roughly 30 smaller commission points including Targban and Adra.',
-            'What the headline leaves out is how thin the cushion is at a 15% gross margin. When roughly 30% of business closes directly on 15–45 day credit terms, cash timing stops being a back-office detail and becomes the entire game. One late payment or one stuck shipment moves from annoying to existential.',
-            'Between March 2022 and winding down Estella Sp. z o.o., I handled more than 20 supply-chain and cross-border disruptions that would have cost €200K–€300K a year if left unchecked. Fixing those issues kept the wheels turning, yet it also made a blunt truth impossible to ignore: revenue growth without margin protection and disciplined risk limits creates fragility, not safety.',
-            'Today, when I evaluate a cross-border mandate or wholesale deal, I ask about payment terms, return clauses, customs liability (T1, EX1, EUR.1), and downside concentration before I ask about target volume. Top-line revenue is easy to admire. Profitable, collectible revenue is what keeps a business open.'
-          ].join('\n\n')
+    const CHAPTERS = [
+      {
+        id: '01',
+        short: 'Brazil',
+        years: '2018 · Flight + Car',
+        title: 'Offals sourcing & Brazil plan',
+        body: 'My family owned a 40-person offals factory in Brazil, so I went to source directly—driving across Mato Grosso, Mato Grosso do Sul, and Tocantins to meet slaughterhouse owners, negotiate prices and contracts, and navigate Brazil’s complex trade rules as a foreigner.',
+        learned: 'Map the full reality on the ground first: warehouse location, entity setup, suppliers, customs costs, and total capital required.',
+        skills: ['Ground-Up Plan', 'Brazil Trade Rules', 'HS Codes (GTİP)', 'Contracts'],
+        metric: 'End-to-end export plan built across 3 major cattle states.',
+        highlights: ['792', '076'],
+        center: [-16, 11],
+        scaleFactor: 0.34,
+        mobileScaleFactor: 0.32,
+        showCities: ['bursa', 'cuiaba', 'campoGrande', 'palmas'],
+        mobileCities: ['bursa', 'cuiaba', 'campoGrande', 'palmas'],
+        labelOverrides: {
+          bursa:       { dx: 0,  dy: -9,  anchor: 'middle' },
+          cuiaba:      { dx: -8, dy: -6,  anchor: 'end' },
+          campoGrande: { dx: 0,  dy: 14,  anchor: 'middle' },
+          palmas:      { dx: 8,  dy: -4,  anchor: 'start' }
         },
-        {
-          id: 'draft-practical-ai-vs-hype',
-          title: 'Practical AI in B2B export, minus the LinkedIn hype.',
-          category: 'AI Without Hype',
-          status: 'Editable draft',
-          deck: 'Where workflow automation genuinely saves hours across Apollo, Clay, Sales Navigator, Pipedrive, and Excel — and where human trade judgment still carries the deal.',
-          updatedAt: 'Starter draft',
-          body: [
-            'Open LinkedIn on any weekday and you would think an autonomous prompt chain can build a cross-border distributor network while you sleep. In real B2B export, especially in HoReCa, RTD coffee, and wholesale trade, that has not been my experience.',
-            'Where AI workflow automation genuinely earns its keep is preparation and hygiene. Pairing Apollo, Clay, Sales Navigator, and Pipedrive with lightweight automation clears out hours of repetitive enrichment, account sorting, follow-up tracking, and spreadsheet cleanup in Excel. That frees time to focus on actual buyer conversations instead of copy-pasting rows.',
-            'Where hype breaks down is everywhere trust, compliance, or timing matters. An automated email sequence does not close a skeptical Italian or Kazakhstani distributor at a trade expo. It does not negotiate 15–45 day credit terms, fix a delayed shipment, or take responsibility when a T1 or EUR.1 document is missing at a border.',
-            'My rule is simple: automate the clerical friction so a sharp operator can cover more ground. Keep judgment, pricing, relationship follow-through, and customs accountability firmly in human hands.'
-          ].join('\n\n')
-        }
-      ];
-
-      /* ----- State ----- */
-      let posts = loadPosts();
-      let activeCategory = 'All';
-      let activePostId = null;
-      let deleteArmedForId = null;
-      let toastTimer = null;
-
-      /* ----- DOM refs ----- */
-      const viewHome = document.getElementById('view-home');
-      const viewBlog = document.getElementById('view-blog');
-      const tabHome = document.getElementById('tab-home');
-      const tabBlog = document.getElementById('tab-blog');
-      const navPostCount = document.getElementById('nav-post-count');
-
-      const postListEl = document.getElementById('post-list');
-      const filterCountLabel = document.getElementById('filter-count-label');
-      const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
-
-      const readerOverlay = document.getElementById('reader-overlay');
-      const readerTitle = document.getElementById('reader-title');
-      const readerDeck = document.getElementById('reader-deck');
-      const readerBody = document.getElementById('reader-body');
-      const readerCategory = document.getElementById('reader-category');
-      const readerStatus = document.getElementById('reader-status');
-      const readerReadtime = document.getElementById('reader-readtime');
-      const btnCloseReader = document.getElementById('btn-close-reader');
-      const btnCopyLinkedin = document.getElementById('btn-copy-linkedin');
-      const btnEditPost = document.getElementById('btn-edit-post');
-      const btnDeletePost = document.getElementById('btn-delete-post');
-
-      const composerOverlay = document.getElementById('composer-overlay');
-      const composerHeading = document.getElementById('composer-heading');
-      const composerForm = document.getElementById('composer-form');
-      const postIdInput = document.getElementById('post-id-input');
-      const postTitleInput = document.getElementById('post-title-input');
-      const postCategoryInput = document.getElementById('post-category-input');
-      const postStatusInput = document.getElementById('post-status-input');
-      const postDeckInput = document.getElementById('post-deck-input');
-      const postBodyInput = document.getElementById('post-body-input');
-      const errTitle = document.getElementById('err-title');
-      const errBody = document.getElementById('err-body');
-      const btnNewPost = document.getElementById('btn-new-post');
-      const btnCloseComposer = document.getElementById('btn-close-composer');
-      const btnCancelComposer = document.getElementById('btn-cancel-composer');
-
-      const toastEl = document.getElementById('toast');
-
-      /* ----- Storage helpers ----- */
-      function loadPosts() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(STARTER_POSTS));
-            return STARTER_POSTS.map(p => ({ ...p }));
-          }
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed)) {
-            return parsed;
-          }
-        } catch (err) {
-          // Graceful fallback when storage is unavailable
-        }
-        return STARTER_POSTS.map(p => ({ ...p }));
+        tracks: [
+          { type: 'flight', delay: 150,  pts: ['bursa', 'cuiaba'], dur: 1150, tag: 'TR → BR', tagT: 0.48, tagOffset: [0, -14] },
+          { type: 'car',    delay: 1200, pts: ['cuiaba', 'campoGrande', 'palmas'], dur: 1350 }
+        ]
+      },
+      {
+        id: '02',
+        short: 'TR·IR',
+        years: '2018–2021 · Car + Flight + Trucks',
+        title: 'Fulara → Mersin Free Zone → Iran',
+        body: 'Started at Fulara in Bursa as a junior export specialist—opening 3 markets and working trade fairs. Then opened Anemos Ltd. and Edafos Ltd. in the Mersin Free Zone: driving Turkey to source produce for Poland, and traveling Tehran, Shiraz, Mashhad, and Tabriz to source offals through the Free Zone toward Bulgaria/EU.',
+        learned: 'Learn the ropes on someone else’s desk first, then control the field, the truck, and the customs paperwork together.',
+        skills: ['3 Markets Opened', 'Free Zone', 'Cross-Border Sourcing', 'T1 / EX1 / EUR.1'],
+        metric: '50+ international shipments & €1M Poland corridor in Year 1.',
+        highlights: ['792', '616', '364', '100'],
+        center: [36.5, 41.2],
+        scaleFactor: 0.62,
+        mobileScaleFactor: 0.50,
+        showCities: ['bursa', 'istanbul', 'ankara', 'antalya', 'mersin', 'tehran', 'shiraz', 'mashhad', 'tabriz', 'sofia', 'warsaw'],
+        mobileCities: ['bursa', 'mersin', 'tehran', 'shiraz', 'mashhad', 'sofia', 'warsaw'],
+        labelOverrides: {
+          warsaw:   { dx: 0,  dy: -9,  anchor: 'middle' },
+          sofia:    { dx: -8, dy: 4,   anchor: 'end' },
+          istanbul: { dx: 2,  dy: -11, anchor: 'middle' },
+          bursa:    { dx: -9, dy: 7,   anchor: 'end' },
+          ankara:   { dx: 7,  dy: -6,  anchor: 'start' },
+          antalya:  { dx: -7, dy: 13,  anchor: 'end' },
+          mersin:   { dx: 2,  dy: 14,  anchor: 'middle' },
+          tabriz:   { dx: -6, dy: -8,  anchor: 'end' },
+          tehran:   { dx: -6, dy: -9,  anchor: 'end' },
+          mashhad:  { dx: 0,  dy: -10, anchor: 'middle' },
+          shiraz:   { dx: 0,  dy: 13,  anchor: 'middle' }
+        },
+        tracks: [
+          { type: 'car',    delay: 120,  pts: ['bursa', 'yalova', 'istanbul', 'ankara', 'konya', 'antalya', 'mersin'], dur: 1500 },
+          { type: 'truck',  delay: 250,  pts: ['mersin', 'warsaw'], dur: 1600, tag: 'Produce → PL', tagT: 0.72, tagOffset: [46, -8], hideOnMobile: true },
+          { type: 'truck',  delay: 500,  pts: ['antalya', 'warsaw'], dur: 1550, tag: 'Citrus → PL', tagT: 0.78, tagOffset: [-52, -8], hideOnMobile: true },
+          { type: 'flight', delay: 700,  pts: ['mersin', 'tehran'], dur: 1000 },
+          { type: 'car',    delay: 1550, pts: ['tehran', 'shiraz', 'mashhad', 'tabriz'], dur: 1250 },
+          { type: 'truck',  delay: 950,  pts: ['mersin', 'sofia'], dur: 1250, tag: 'Offals → BG', tagT: 0.44, tagOffset: [-14, 48], hideOnMobile: true }
+        ]
+      },
+      {
+        id: '03',
+        short: '€0→3M',
+        years: '2022–2025 · 100+ Trucks',
+        title: 'Estella & EU Procedure 42',
+        body: 'Built Estella Sp. z o.o. in Warsaw from zero capital with Turkish supplier credit—moving over 100 trucks across TR→PL, ES→PL, GR→PL, and TR→GR. I drove Warsaw ↔ Katowice ↔ Wrocław managing Targban, Adra, and 30+ sales points.',
+        learned: 'Build from ground zero with founder urgency—and use EU Procedure 42 via Bulgaria to shave a day and €100 off every truck.',
+        skills: ['EU Procedure 42', '100+ Trucks', 'Supplier Credit', 'Crisis Rerouting'],
+        metric: '100+ trucks moved · €0 → €3M/yr at 15% margin · €200K–€300K/yr saved.',
+        highlights: ['616', '100', '300', '792', '724'],
+        center: [17.5, 45.8],
+        scaleFactor: 0.80,
+        mobileScaleFactor: 0.68,
+        showCities: ['warsaw', 'katowice', 'wroclaw', 'mersin', 'valencia', 'thessaloniki'],
+        mobileCities: ['warsaw', 'mersin', 'valencia', 'thessaloniki'],
+        labelOverrides: {
+          warsaw:       { dx: 0,   dy: -10, anchor: 'middle' },
+          wroclaw:      { dx: -10, dy: -2,  anchor: 'end' },
+          katowice:     { dx: 9,   dy: 10,  anchor: 'start' },
+          valencia:     { dx: 0,   dy: 14,  anchor: 'middle' },
+          thessaloniki: { dx: -4,  dy: 15,  anchor: 'end' },
+          mersin:       { dx: 8,   dy: 11,  anchor: 'start' }
+        },
+        tracks: [
+          { type: 'car',   delay: 150, pts: ['warsaw', 'katowice', 'wroclaw', 'warsaw'], dur: 1700 },
+          { type: 'truck', delay: 200, pts: ['mersin', 'warsaw'], dur: 1550, tag: 'TR→PL', tagT: 0.46, tagOffset: [32, -8], mobileTagT: 0.52, mobileTagOffset: [32, -10] },
+          { type: 'truck', delay: 400, pts: ['valencia', 'warsaw'], dur: 1550, tag: 'ES→PL', tagT: 0.44, tagOffset: [-18, -14], mobileTagT: 0.28, mobileTagOffset: [-18, -16] },
+          { type: 'truck', delay: 600, pts: ['thessaloniki', 'warsaw'], dur: 1400, tag: 'GR→PL', tagT: 0.56, tagOffset: [-28, 2], mobileTagT: 0.40, mobileTagOffset: [-24, 4] },
+          { type: 'truck', delay: 800, pts: ['mersin', 'thessaloniki'], dur: 1300, tag: 'TR→GR', tagT: 0.56, tagOffset: [-12, 22], mobileTagT: 0.60, mobileTagOffset: [-18, 22] }
+        ]
+      },
+      {
+        id: '04',
+        short: 'Cattle',
+        years: 'Ukraine → Iraq · Multimodal',
+        title: 'Izmail → Suez → Aqaba → Iraq',
+        body: 'When currency shifts squeezed the old market, I pitched a pivot myself: 500 live cattle from Ukraine to Iraq. Scouted 6 EU countries, spent 40 days across Kyiv, Odesa, Mykolaiv, and Izmail structuring documents and a Suez sea route to Aqaba Port, Jordan—then by truck to Iraq.',
+        learned: 'I didn’t book the ship—I lost 40 days because there was no deposit. Next time, never deploy field time without a down payment first.',
+        skills: ['Market Pivot', 'Gov. & Export Docs', 'Route Structuring', 'Deposit Discipline'],
+        metric: '500-head route fully scoped (never booked; stopped on payment terms).',
+        highlights: ['804', '642', '100', '300', '250', '276', '616', '703', '400', '368'],
+        center: [26.5, 40.2],
+        scaleFactor: 0.64,
+        mobileScaleFactor: 0.54,
+        showCities: ['kyiv', 'odesa', 'mykolaiv', 'izmail', 'wpSuez', 'aqaba', 'baghdad'],
+        mobileCities: ['kyiv', 'izmail', 'wpSuez', 'aqaba', 'baghdad'],
+        labelOverrides: {
+          kyiv:     { dx: 0,   dy: -10, anchor: 'middle' },
+          mykolaiv: { dx: 9,   dy: -7,  anchor: 'start' },
+          odesa:    { dx: 9,   dy: 9,   anchor: 'start' },
+          izmail:   { dx: -10, dy: 9,   anchor: 'end' },
+          wpSuez:   { dx: -9,  dy: 4,   anchor: 'end' },
+          aqaba:    { dx: -10, dy: 16,  anchor: 'end' },
+          baghdad:  { dx: 0,   dy: -10, anchor: 'middle' }
+        },
+        tracks: [
+          { type: 'car',   delay: 120,  pts: ['sofia', 'thessaloniki', 'paris', 'berlin', 'warsaw', 'bratislava', 'kyiv', 'odesa', 'mykolaiv', 'izmail'], dur: 1450 },
+          { type: 'sea',   delay: 700,  pts: ['izmail', 'wpBlackSea', 'wpBosphorus', 'wpAegean', 'wpEastMed', 'wpSuez', 'wpRedSeaN', 'aqaba'], dur: 1850, tag: '500 Cattle (Scoped)', tagT: 0.42, tagOffset: [-42, 4] },
+          { type: 'truck', delay: 2000, pts: ['aqaba', 'baghdad'], dur: 950, tag: '→ Iraq', tagT: 0.58, tagOffset: [6, -18], mobileTagT: 0.58, mobileTagOffset: [4, -18] }
+        ]
+      },
+      {
+        id: '05',
+        short: '2026',
+        years: '2026 · Remote PL → TR',
+        title: 'Hardtank & corporate structure',
+        body: 'While based in Poland, I joined Hardtank—a niche cold brew machine and RTD coffee company—in a remote full-time B2B contract. I learned the coffee industry and its dynamics alongside modern outbound tools across Italy, Kazakhstan, Turkey, and MENA. After the contract ended, I moved back to Turkey.',
+        learned: 'Founder field grit plus structured CRM, industry training, and outbound discipline turns hustle into repeatable sales.',
+        skills: ['Coffee & RTD', 'Apollo · Clay', 'Pipedrive CRM', '4 Languages'],
+        metric: '€20K+ paid B2B sales in Month 1. Open across major Turkish cities.',
+        highlights: ['616', '792'],
+        center: [25.5, 45.8],
+        scaleFactor: 1.18,
+        mobileScaleFactor: 0.96,
+        showCities: ['warsaw', 'istanbul', 'bursa', 'ankara'],
+        mobileCities: ['warsaw', 'bursa', 'ankara'],
+        labelOverrides: {
+          warsaw:   { dx: 0,  dy: -10, anchor: 'middle' },
+          istanbul: { dx: -8, dy: -8,  anchor: 'end' },
+          bursa:    { dx: -8, dy: 14,  anchor: 'end' },
+          ankara:   { dx: 9,  dy: 6,   anchor: 'start' }
+        },
+        tracks: [
+          { type: 'flight', delay: 180, pts: ['warsaw', 'bursa'], dur: 1200, tag: 'PL → TR (2026)', tagT: 0.48, tagOffset: [34, -8] }
+        ]
       }
+    ];
 
-      function savePosts() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
-        } catch (err) {
-          showToast('Browser storage unavailable — changes apply for this session.');
-        }
-        updateNavCount();
-      }
+    let activeIndex = 0;
+    let autoAdvance = false;
+    let autoTimer = null;
+    let activeTimeouts = [];
+    let worldData = null;
+    let projection = null;
+    let pathGen = null;
+    let lastMapWidth = 0;
+    let resizeDebounce = null;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      function updateNavCount() {
-        navPostCount.textContent = String(posts.length).padStart(2, '0');
-      }
+    const svg = d3.select('#mapSvg');
+    const gMap = svg.append('g');
+    const gGrat = gMap.append('g');
+    const gCountries = gMap.append('g');
+    const gGhosts = gMap.append('g');
+    const gRoutes = gMap.append('g');
+    const gCities = gMap.append('g');
+    const gMovers = gMap.append('g');
+    const gPills = gMap.append('g');
 
-      /* ----- Utility ----- */
-      function calcReadingTime(text) {
-        const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
-        const mins = Math.max(1, Math.round(words / 200));
-        return `${mins} min read`;
-      }
+    function clearAllTimers() {
+      activeTimeouts.forEach(id => clearTimeout(id));
+      activeTimeouts = [];
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+    function getDimensions() {
+      const wrap = document.getElementById('mapWrap');
+      return {
+        w: Math.max(300, wrap.clientWidth || 640),
+        h: Math.max(280, wrap.clientHeight || 400)
+      };
+    }
 
-      function showToast(message) {
-        toastEl.textContent = message;
-        toastEl.classList.add('is-visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.remove('is-visible');
-        }, 2600);
-      }
-
-      async function copyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-          try {
-            await navigator.clipboard.writeText(text);
-            return true;
-          } catch (_) {
-            // Fall through to execCommand fallback
-          }
-        }
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try {
-          ok = document.execCommand('copy');
-        } catch (_) {
-          ok = false;
-        }
-        document.body.removeChild(ta);
-        return ok;
-      }
-
-      /* ----- Navigation / Views ----- */
-      function setView(viewName, pushHash) {
-        const isBlog = viewName === 'blog';
-        viewHome.hidden = isBlog;
-        viewBlog.hidden = !isBlog;
-
-        if (isBlog) {
-          tabBlog.setAttribute('aria-current', 'page');
-          tabHome.removeAttribute('aria-current');
-          renderPosts();
-        } else {
-          tabHome.setAttribute('aria-current', 'page');
-          tabBlog.removeAttribute('aria-current');
-        }
-
-        if (pushHash) {
-          const targetHash = isBlog ? '#blog' : '#home';
-          if (window.location.hash !== targetHash) {
-            history.pushState(null, '', targetHash);
-          }
-        }
-
-        window.scrollTo({ top: 0, behavior: 'auto' });
-      }
-
-      document.querySelectorAll('[data-nav]').forEach(el => {
-        el.addEventListener('click', event => {
-          const target = el.getAttribute('data-nav');
-          event.preventDefault();
-          setView(target, true);
-        });
-      });
-
-      window.addEventListener('hashchange', () => {
-        const h = window.location.hash;
-        if (h === '#blog') {
-          setView('blog', false);
-        } else if (h === '#home' || h === '') {
-          setView('home', false);
-        }
-      });
-
-      /* ----- Track Record Accordion ----- */
-      document.querySelectorAll('[data-ledger-entry]').forEach(entry => {
-        const btn = entry.querySelector('.ledger-trigger');
+    function renderChapterTabs() {
+      const tabs = document.getElementById('chapterTabs');
+      tabs.innerHTML = CHAPTERS.map((ch, idx) => {
+        const active = idx === activeIndex;
+        const cls = active
+          ? 'min-h-[34px] lg:min-h-[28px] px-2.5 lg:px-2 py-1 rounded-full text-[10px] lg:text-[9.5px] font-mono bg-amber-500 text-stone-950 font-semibold whitespace-nowrap transition-colors'
+          : 'min-h-[34px] lg:min-h-[28px] px-2.5 lg:px-2 py-1 rounded-full text-[10px] lg:text-[9.5px] font-mono bg-white/5 text-stone-300 hover:text-white hover:bg-white/10 whitespace-nowrap transition-colors';
+        return `<button type="button" data-idx="${idx}" class="${cls}">${ch.id} ${ch.short}</button>`;
+      }).join('');
+      tabs.querySelectorAll('[data-idx]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const isOpen = entry.classList.contains('is-open');
-          entry.classList.toggle('is-open', !isOpen);
-          btn.setAttribute('aria-expanded', String(!isOpen));
+          activeIndex = Number(btn.getAttribute('data-idx'));
+          renderChapter(activeIndex);
         });
       });
+    }
 
-      /* ----- Copy Buttons (Footer Dossier) ----- */
-      document.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const value = btn.getAttribute('data-copy');
-          const label = btn.getAttribute('data-copy-label') || 'Value';
-          const ok = await copyText(value);
-          if (ok) {
-            const orig = btn.textContent;
-            btn.textContent = 'Copied';
-            btn.classList.add('is-copied');
-            showToast(`${label} copied: ${value}`);
-            setTimeout(() => {
-              btn.textContent = orig;
-              btn.classList.remove('is-copied');
-            }, 1800);
-          } else {
-            showToast(`Could not copy ${label.toLowerCase()} automatically.`);
-          }
-        });
-      });
+    function renderStoryPanel(ch) {
+      document.getElementById('storyYears').textContent = ch.years;
+      document.getElementById('storyTitle').textContent = ch.title;
+      document.getElementById('storyBody').textContent = ch.body;
+      document.getElementById('storyLearned').textContent = ch.learned;
+      document.getElementById('storyMetric').textContent = ch.metric;
+      document.getElementById('chapterCounter').textContent = `${ch.id} / 05`;
+      document.getElementById('progressBar').style.width = `${((activeIndex + 1) / CHAPTERS.length) * 100}%`;
+      document.getElementById('skillsList').innerHTML = ch.skills
+        .map(sk => `<span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[10px] font-mono text-amber-200">${sk}</span>`)
+        .join('');
+      document.getElementById('nextBtn').textContent = activeIndex === CHAPTERS.length - 1 ? 'Restart ↺' : 'Next →';
+    }
 
-      /* ----- Honest Blog Rendering & Filtering ----- */
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          activeCategory = btn.getAttribute('data-filter');
-          filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-          renderPosts();
-        });
-      });
-
-      function getFilteredPosts() {
-        if (activeCategory === 'All') return posts;
-        return posts.filter(p => p.category === activeCategory);
-      }
-
-      function renderPosts() {
-        const filtered = getFilteredPosts();
-        const noun = filtered.length === 1 ? 'post' : 'posts';
-        filterCountLabel.textContent = activeCategory === 'All'
-          ? `Showing ${filtered.length} ${noun}`
-          : `Showing ${filtered.length} ${noun} in ${activeCategory}`;
-
-        if (filtered.length === 0) {
-          const isCompletelyEmpty = posts.length === 0;
-          postListEl.innerHTML = `
-            <div class="empty-state">
-              <h2 class="empty-state-title">${isCompletelyEmpty ? 'No drafts yet.' : 'No entries in this category yet.'}</h2>
-              <p class="empty-state-text">
-                ${isCompletelyEmpty
-                  ? 'Start a new note from scratch, or restore the two editable starter drafts.'
-                  : `Nothing filed under "${escapeHtml(activeCategory)}" yet. Write a new note or switch back to All.`}
-              </p>
-              <div class="empty-state-actions">
-                <button type="button" class="btn-primary" id="empty-new-post">+ Write New Post</button>
-                ${isCompletelyEmpty
-                  ? '<button type="button" class="btn-secondary" id="btn-restore-starters">Restore starter drafts</button>'
-                  : '<button type="button" class="btn-secondary" id="btn-reset-filter">Show all categories</button>'}
-              </div>
-            </div>
-          `;
-
-          const emptyNewBtn = document.getElementById('empty-new-post');
-          if (emptyNewBtn) emptyNewBtn.addEventListener('click', () => openComposer(null));
-
-          const restoreBtn = document.getElementById('btn-restore-starters');
-          if (restoreBtn) {
-            restoreBtn.addEventListener('click', () => {
-              posts = STARTER_POSTS.map(p => ({ ...p }));
-              savePosts();
-              renderPosts();
-              showToast('Starter drafts restored.');
-            });
-          }
-
-          const resetFilterBtn = document.getElementById('btn-reset-filter');
-          if (resetFilterBtn) {
-            resetFilterBtn.addEventListener('click', () => {
-              activeCategory = 'All';
-              filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === 'All')));
-              renderPosts();
-            });
-          }
-          return;
-        }
-
-        postListEl.innerHTML = filtered.map((post, idx) => {
-          const num = String(idx + 1).padStart(2, '0');
-          const readTime = calcReadingTime(post.body);
-          const excerpt = post.deck || post.body.split('\n\n')[0].slice(0, 170) + (post.body.length > 170 ? '…' : '');
-          return `
-            <article class="post-row">
-              <span class="post-row-num">${num}</span>
-              <div>
-                <span class="post-row-cat">${escapeHtml(post.category)}</span>
-                <span class="post-row-status">${escapeHtml(post.status || 'Editable draft')}</span>
-              </div>
-              <div class="post-row-main">
-                <button type="button" class="post-row-title-btn" data-open-post="${escapeHtml(post.id)}">
-                  <h2 class="post-row-title">${escapeHtml(post.title)}</h2>
-                </button>
-                <p class="post-row-excerpt">${escapeHtml(excerpt)}</p>
-              </div>
-              <div class="post-row-meta">
-                <span>${readTime}</span>
-                <button type="button" class="post-row-read-trigger" data-open-post="${escapeHtml(post.id)}">Read note</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        postListEl.querySelectorAll('[data-open-post]').forEach(trigger => {
-          trigger.addEventListener('click', () => {
-            openReader(trigger.getAttribute('data-open-post'));
-          });
-        });
-      }
-
-      /* ----- Reading Drawer ----- */
-      function openReader(id) {
-        const post = posts.find(p => p.id === id);
-        if (!post) return;
-        activePostId = post.id;
-        deleteArmedForId = null;
-        btnDeletePost.textContent = 'Delete';
-
-        readerCategory.textContent = post.category;
-        readerStatus.textContent = post.status || 'Editable draft';
-        readerReadtime.textContent = calcReadingTime(post.body);
-        readerTitle.textContent = post.title;
-        readerDeck.textContent = post.deck || '';
-        readerDeck.style.display = post.deck ? 'block' : 'none';
-
-        const paragraphs = post.body
-          .split(/\n{2,}/)
-          .map(p => p.trim())
-          .filter(Boolean);
-        readerBody.innerHTML = paragraphs.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br/>')}</p>`).join('');
-
-        readerOverlay.classList.add('is-open');
-        readerOverlay.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-        btnCloseReader.focus();
-      }
-
-      function closeReader() {
-        readerOverlay.classList.remove('is-open');
-        readerOverlay.setAttribute('aria-hidden', 'true');
-        deleteArmedForId = null;
-        btnDeletePost.textContent = 'Delete';
-        if (!composerOverlay.classList.contains('is-open')) {
-          document.body.classList.remove('modal-open');
-        }
-      }
-
-      btnCloseReader.addEventListener('click', closeReader);
-      readerOverlay.addEventListener('click', e => {
-        if (e.target === readerOverlay) closeReader();
-      });
-
-      btnCopyLinkedin.addEventListener('click', async () => {
-        const post = posts.find(p => p.id === activePostId);
-        if (!post) return;
-        const formatted = [post.title, '', post.body.trim()].join('\n');
-        const ok = await copyText(formatted);
-        showToast(ok ? 'Formatted post copied for LinkedIn.' : 'Could not copy post automatically.');
-      });
-
-      btnEditPost.addEventListener('click', () => {
-        const post = posts.find(p => p.id === activePostId);
-        if (!post) return;
-        closeReader();
-        openComposer(post);
-      });
-
-      btnDeletePost.addEventListener('click', () => {
-        if (!activePostId) return;
-        if (deleteArmedForId !== activePostId) {
-          deleteArmedForId = activePostId;
-          btnDeletePost.textContent = 'Confirm delete';
-          showToast('Click "Confirm delete" again to remove this post.');
-          return;
-        }
-        posts = posts.filter(p => p.id !== activePostId);
-        savePosts();
-        activePostId = null;
-        deleteArmedForId = null;
-        closeReader();
-        renderPosts();
-        showToast('Post deleted from local storage.');
-      });
-
-      /* ----- Composer Modal ----- */
-      function openComposer(post) {
-        errTitle.classList.remove('is-visible');
-        errBody.classList.remove('is-visible');
-
-        if (post) {
-          composerHeading.textContent = 'Edit post';
-          postIdInput.value = post.id;
-          postTitleInput.value = post.title;
-          postCategoryInput.value = post.category;
-          postStatusInput.value = post.status || 'Editable draft';
-          postDeckInput.value = post.deck || '';
-          postBodyInput.value = post.body;
-        } else {
-          composerHeading.textContent = 'Write new post';
-          postIdInput.value = '';
-          postTitleInput.value = '';
-          postCategoryInput.value = activeCategory !== 'All' ? activeCategory : 'Sales & Export';
-          postStatusInput.value = 'Editable draft';
-          postDeckInput.value = '';
-          postBodyInput.value = '';
-        }
-
-        composerOverlay.classList.add('is-open');
-        composerOverlay.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
-        postTitleInput.focus();
-      }
-
-      function closeComposer() {
-        composerOverlay.classList.remove('is-open');
-        composerOverlay.setAttribute('aria-hidden', 'true');
-        if (!readerOverlay.classList.contains('is-open')) {
-          document.body.classList.remove('modal-open');
-        }
-      }
-
-      btnNewPost.addEventListener('click', () => openComposer(null));
-      btnCloseComposer.addEventListener('click', closeComposer);
-      btnCancelComposer.addEventListener('click', closeComposer);
-      composerOverlay.addEventListener('click', e => {
-        if (e.target === composerOverlay) closeComposer();
-      });
-
-      composerForm.addEventListener('submit', event => {
-        event.preventDefault();
-        const title = postTitleInput.value.trim();
-        const body = postBodyInput.value.trim();
-        const deck = postDeckInput.value.trim();
-        const category = postCategoryInput.value;
-        const status = postStatusInput.value;
-        const existingId = postIdInput.value;
-
-        let valid = true;
-        if (!title) {
-          errTitle.classList.add('is-visible');
-          valid = false;
-        } else {
-          errTitle.classList.remove('is-visible');
-        }
-
-        if (!body) {
-          errBody.classList.add('is-visible');
-          valid = false;
-        } else {
-          errBody.classList.remove('is-visible');
-        }
-
-        if (!valid) return;
-
-        const nowLabel = new Date().toLocaleDateString('en-GB', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric'
-        });
-
-        if (existingId) {
-          posts = posts.map(p => p.id === existingId
-            ? { ...p, title, body, deck, category, status, updatedAt: nowLabel }
-            : p
-          );
-          savePosts();
-          closeComposer();
-          renderPosts();
-          showToast('Post updated in local storage.');
-          openReader(existingId);
-        } else {
-          const newId = 'post-' + Date.now();
-          posts.unshift({
-            id: newId,
-            title,
-            body,
-            deck,
-            category,
-            status,
-            updatedAt: nowLabel
-          });
-          savePosts();
-          closeComposer();
-          if (activeCategory !== 'All' && activeCategory !== category) {
-            activeCategory = 'All';
-            filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === 'All')));
-          }
-          renderPosts();
-          showToast('New post saved to local storage.');
-          openReader(newId);
-        }
-      });
-
-      /* ----- Keyboard Escape ----- */
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') {
-          if (composerOverlay.classList.contains('is-open')) {
-            closeComposer();
-          } else if (readerOverlay.classList.contains('is-open')) {
-            closeReader();
-          }
-        }
-      });
-
-      /* ----- Init ----- */
-      updateNavCount();
-      if (window.location.hash === '#blog') {
-        setView('blog', false);
+    // Compact, crisp vehicle glyphs (never oversized relative to countries)
+    function appendVehicle(parentG, type, scale) {
+      const inner = parentG.append('g').attr('transform', `scale(${scale})`);
+      if (type === 'flight') {
+        inner.append('path')
+          .attr('d', 'M0,-8 L2.1,-1.8 L7.8,2 L7.8,3.4 L2.1,2.1 L1.7,6 L4,7.6 L4,8.6 L0,7.4 L-4,8.6 L-4,7.6 L-1.7,6 L-2.1,2.1 L-7.8,3.4 L-7.8,2 L-2.1,-1.8 Z')
+          .attr('fill', '#F5F2EB').attr('stroke', '#0F1114').attr('stroke-width', '0.9');
+      } else if (type === 'car') {
+        inner.append('rect').attr('x', -5.5).attr('y', -3).attr('width', 11).attr('height', 6).attr('rx', 2).attr('fill', '#34D399').attr('stroke', '#0F1114').attr('stroke-width', '0.9');
+        inner.append('rect').attr('x', -2.2).attr('y', -1.8).attr('width', 4.6).attr('height', 3.6).attr('rx', 0.9).attr('fill', '#064E3B');
+      } else if (type === 'sea') {
+        inner.append('path')
+          .attr('d', 'M-10,-3.4 L5.5,-3.4 L11.5,0 L5.5,3.4 L-10,3.4 Z')
+          .attr('fill', '#38BDF8').attr('stroke', '#0F1114').attr('stroke-width', '0.9');
+        inner.append('rect').attr('x', -7).attr('y', -2).attr('width', 4).attr('height', 4).attr('fill', '#F5F2EB').attr('rx', 0.4);
+        inner.append('rect').attr('x', -1.8).attr('y', -2).attr('width', 4.4).attr('height', 4).attr('fill', '#F59E0B').attr('rx', 0.4);
       } else {
-        setView('home', false);
+        inner.append('rect').attr('x', -11).attr('y', -3.4).attr('width', 13.5).attr('height', 6.8).attr('rx', 1).attr('fill', '#F5F2EB').attr('stroke', '#0F1114').attr('stroke-width', '0.9');
+        inner.append('line').attr('x1', -6).attr('y1', -3).attr('x2', -6).attr('y2', 3).attr('stroke', '#A8A29E').attr('stroke-width', '0.7');
+        inner.append('rect').attr('x', 2.5).attr('y', -1.1).attr('width', 1.8).attr('height', 2.2).attr('fill', '#78716C');
+        inner.append('path').attr('d', 'M4.3,-2.7 L8.2,-2.7 L10,-1.6 L10,1.6 L8.2,2.7 L4.3,2.7 Z').attr('fill', '#F59E0B').attr('stroke', '#0F1114').attr('stroke-width', '0.8');
       }
-      renderPosts();
-    })();
+    }
+
+    // Upright, non-rotating pill badges anchored along route midpoints (never upside down)
+    function appendUprightPill(node, totalLen, track, isCompact, w, h) {
+      if (!track.tag || !node || totalLen === 0) return;
+      if (isCompact && track.hideOnMobile) return;
+      const tPos = isCompact && typeof track.mobileTagT === 'number'
+        ? track.mobileTagT
+        : (typeof track.tagT === 'number' ? track.tagT : 0.5);
+      const pt = node.getPointAtLength(tPos * totalLen);
+      const off = (isCompact && track.mobileTagOffset) ? track.mobileTagOffset : (track.tagOffset || [0, -14]);
+      const px = Math.min(w - 44, Math.max(44, pt.x + off[0]));
+      const py = Math.min(h - 14, Math.max(14, pt.y + off[1]));
+
+      const isSea = track.type === 'sea';
+      const pg = gPills.append('g').attr('transform', `translate(${px}, ${py})`).style('opacity', 0);
+      const label = pg.append('text')
+        .attr('class', isSea ? 'cargo-pill-text cargo-pill-text--sea' : 'cargo-pill-text')
+        .attr('text-anchor', 'middle')
+        .attr('dominant-baseline', 'central')
+        .text(isCompact && track.tag.length > 14 ? track.tag.replace(' (Scoped)', '') : track.tag);
+
+      const bbox = label.node().getBBox();
+      pg.insert('rect', 'text')
+        .attr('class', isSea ? 'cargo-pill-bg cargo-pill-bg--sea' : 'cargo-pill-bg')
+        .attr('x', bbox.x - 5)
+        .attr('y', bbox.y - 2.5)
+        .attr('width', bbox.width + 10)
+        .attr('height', bbox.height + 5)
+        .attr('rx', 3);
+
+      pg.transition().duration(prefersReducedMotion ? 0 : 280).delay(prefersReducedMotion ? 0 : 220).style('opacity', 1);
+    }
+
+    function renderChapter(idx) {
+      clearAllTimers();
+      const ch = CHAPTERS[idx];
+      renderChapterTabs();
+      renderStoryPanel(ch);
+      if (!worldData) return;
+
+      const { w, h } = getDimensions();
+      lastMapWidth = w;
+      const isCompact = w < 480;
+      const vehScale = isCompact ? 0.60 : 0.72;
+      svg.attr('viewBox', `0 0 ${w} ${h}`);
+
+      const baseScale = Math.min(w, h) * 0.42;
+      const sf = isCompact && ch.mobileScaleFactor ? ch.mobileScaleFactor : ch.scaleFactor;
+      projection = d3.geoNaturalEarth1()
+        .center(ch.center)
+        .scale(baseScale * sf * 2.15)
+        .translate([w / 2, h / 2]);
+      pathGen = d3.geoPath(projection);
+
+      const mapDur = prefersReducedMotion ? 0 : 520;
+      gGrat.select('path').transition().duration(mapDur).ease(d3.easeCubicInOut).attr('d', pathGen);
+      gCountries.selectAll('path.country')
+        .classed('highlight', d => ch.highlights.includes(String(d.id).padStart(3, '0')))
+        .transition().duration(mapDur).ease(d3.easeCubicInOut)
+        .attr('d', pathGen);
+
+      gGhosts.selectAll('*').remove();
+      gRoutes.selectAll('*').remove();
+      gCities.selectAll('*').remove();
+      gMovers.selectAll('*').interrupt().remove();
+      gPills.selectAll('*').interrupt().remove();
+
+      let maxEndMs = 0;
+      ch.tracks.forEach(track => {
+        const delay = prefersReducedMotion ? 0 : track.delay;
+        const dur = prefersReducedMotion ? 0 : track.dur;
+        const endMs = delay + dur;
+        if (endMs > maxEndMs) maxEndMs = endMs;
+
+        const coords = track.pts.map(k => PTS[k].coords);
+        const feature = { type: 'Feature', geometry: { type: 'LineString', coordinates: coords } };
+        const cls = track.type === 'flight' ? 'route-flight' : track.type === 'car' ? 'route-car' : track.type === 'sea' ? 'route-sea' : 'route-truck';
+
+        // 1. Always render faint full-route corridor immediately so no chapter ever looks disconnected
+        gGhosts.append('path')
+          .datum(feature)
+          .attr('class', `route-ghost ghost-${track.type}`)
+          .attr('d', pathGen);
+
+        // 2. Render active animated route stroke
+        const routeEl = gRoutes.append('path')
+          .datum(feature)
+          .attr('class', cls)
+          .attr('d', pathGen);
+
+        const node = routeEl.node();
+        const totalLen = node ? node.getTotalLength() : 0;
+
+        if (prefersReducedMotion || totalLen === 0) {
+          routeEl.style('opacity', 0.92);
+          appendUprightPill(node, totalLen, track, isCompact, w, h);
+          return;
+        }
+
+        if (track.type === 'truck') {
+          routeEl
+            .attr('stroke-dasharray', `${totalLen} ${totalLen}`)
+            .attr('stroke-dashoffset', totalLen)
+            .style('opacity', 0.95)
+            .transition().delay(delay).duration(dur).ease(d3.easeCubicInOut)
+            .attr('stroke-dashoffset', 0);
+        } else {
+          routeEl
+            .style('opacity', 0.15)
+            .transition().delay(delay).duration(Math.min(dur, 900)).style('opacity', 0.92);
+        }
+
+        appendUprightPill(node, totalLen, track, isCompact, w, h);
+
+        const tId = setTimeout(() => {
+          if (activeIndex !== idx || !node || totalLen === 0) return;
+          const moverG = gMovers.append('g');
+          appendVehicle(moverG, track.type, vehScale);
+
+          moverG.transition()
+            .duration(dur)
+            .ease(d3.easeCubicInOut)
+            .attrTween('transform', function () {
+              return function (t) {
+                const p = node.getPointAtLength(t * totalLen);
+                const p2 = node.getPointAtLength(Math.min(totalLen, t * totalLen + 2));
+                const angle = Math.atan2(p2.y - p.y, p2.x - p.x) * (180 / Math.PI) + (track.type === 'flight' ? 90 : 0);
+                return `translate(${p.x}, ${p.y}) rotate(${angle})`;
+              };
+            });
+        }, delay);
+        activeTimeouts.push(tId);
+      });
+
+      const cityList = isCompact && ch.mobileCities ? ch.mobileCities : ch.showCities;
+      const drawCities = () => {
+        if (activeIndex !== idx) return;
+        cityList.forEach((key, i) => {
+          const ptInfo = PTS[key];
+          if (!ptInfo || !ptInfo.name) return;
+          const pt = projection(ptInfo.coords);
+          if (!pt) return;
+          const cg = gCities.append('g').attr('transform', `translate(${pt[0]}, ${pt[1]})`);
+          if (i === cityList.length - 1) {
+            cg.append('circle').attr('class', 'pulse-ring').attr('r', 3.5);
+          }
+          cg.append('circle').attr('r', isCompact ? 2.6 : 3.2).attr('fill', '#F5F2EB').attr('stroke', '#0F1114').attr('stroke-width', 1.2);
+
+          const ov = (ch.labelOverrides && ch.labelOverrides[key]) || LABEL_DEFAULTS[key] || { dx: 0, dy: -9, anchor: 'middle' };
+          const lx = Math.max(8 - pt[0], Math.min(w - 8 - pt[0], ov.dx));
+          const ly = Math.max(12 - pt[1], Math.min(h - 6 - pt[1], ov.dy));
+          cg.append('text')
+            .attr('class', isCompact ? 'city-label city-label--compact' : 'city-label')
+            .attr('x', lx)
+            .attr('y', ly)
+            .attr('text-anchor', ov.anchor)
+            .text(ptInfo.name);
+        });
+      };
+
+      if (prefersReducedMotion) {
+        drawCities();
+      } else {
+        const labelTimer = setTimeout(drawCities, 180);
+        activeTimeouts.push(labelTimer);
+      }
+
+      if (autoAdvance) {
+        autoTimer = setTimeout(() => {
+          if (!autoAdvance) return;
+          activeIndex = (activeIndex + 1) % CHAPTERS.length;
+          renderChapter(activeIndex);
+        }, Math.max(maxEndMs, 1800) + 3200);
+      }
+    }
+
+    function initWorldMap() {
+      const status = document.getElementById('mapStatus');
+      status.classList.remove('hidden');
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+        .then(res => {
+          if (!res.ok) throw new Error('Network failed');
+          return res.json();
+        })
+        .then(topology => {
+          worldData = topojson.feature(topology, topology.objects.countries);
+          status.classList.add('hidden');
+          gGrat.append('path').datum(d3.geoGraticule10()).attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.04)').attr('stroke-width', 0.6);
+          gCountries.selectAll('path.country').data(worldData.features).enter().append('path').attr('class', 'country');
+          renderChapter(activeIndex);
+        })
+        .catch(() => {
+          status.textContent = 'Could not load map data right now. Check internet connection and reload.';
+        });
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => {
+      activeIndex = (activeIndex - 1 + CHAPTERS.length) % CHAPTERS.length;
+      renderChapter(activeIndex);
+    });
+    document.getElementById('nextBtn').addEventListener('click', () => {
+      activeIndex = (activeIndex + 1) % CHAPTERS.length;
+      renderChapter(activeIndex);
+    });
+    document.getElementById('replayBtn').addEventListener('click', () => {
+      renderChapter(activeIndex);
+    });
+    document.getElementById('autoToggleBtn').addEventListener('click', () => {
+      autoAdvance = !autoAdvance;
+      const btn = document.getElementById('autoToggleBtn');
+      btn.textContent = autoAdvance ? 'Auto: On' : 'Auto: Off';
+      btn.className = autoAdvance
+        ? 'px-2.5 py-1 rounded border border-amber-500 bg-amber-500/15 text-[11px] font-mono text-amber-300 transition-colors'
+        : 'px-2.5 py-1 rounded border border-white/15 text-[11px] font-mono text-stone-300 hover:border-amber-500 hover:text-white transition-colors';
+      document.getElementById('statusHint').textContent = autoAdvance ? 'Advances after animation + 3.5s' : 'Manual reading mode';
+      renderChapter(activeIndex);
+    });
+
+    // ==================== HONEST NOTES / BLOG ====================
+    const STORAGE_KEY = 'yigithan_honest_blog_v1';
+    const CATEGORIES = ['All', 'Sales & Export', 'Rebuilding', 'AI Without Hype'];
+
+    const DEFAULT_POSTS = [
+      {
+        id: 'post-starter-1',
+        title: 'What Scaling €0 to €3M Taught Me (and Why It Ended)',
+        category: 'Rebuilding',
+        date: 'Dec 26, 2026',
+        excerpt: 'Most people online only post the revenue screenshot. Here is the plain truth about margins, credit terms, and what happens when a low-margin trade lane turns.',
+        body: [
+          'Between 2022 and 2025, I built a Turkey–Poland import and distribution business from zero to €3M in annual revenue at 15% margins. We moved over 100 trucks, worked with Poland’s largest wholesalers, built a commission network of 30+ sales points, and solved more border delays and supplier failures than I can count.',
+          'The part nobody puts on LinkedIn: high revenue in low-margin physical trade leaves zero room for macro shocks. When freight, currency, and credit terms squeeze at the same time, volume turns from leverage into stress.',
+          'What I kept: the ability to open markets cold, negotiate 15–45 day terms without flinching, and read a buyer’s real bottleneck quickly. Now I bring that ownership into companies that want someone solid when conditions turn.'
+        ].join('\n\n')
+      },
+      {
+        id: 'post-starter-2',
+        title: 'No Deposit, No Field Trip: My 40-Day Cattle Lesson',
+        category: 'Sales & Export',
+        date: 'Dec 26, 2026',
+        excerpt: 'I pitched a 500-head Ukraine-to-Iraq pivot myself, spent 40 days structuring docs and routes, and never booked the ship. Next time, financing comes first.',
+        body: [
+          'When currency shifts squeezed the old market, I pitched a pivot myself: 500 live cattle from Ukraine to Iraq.',
+          'I scouted six European countries, spent 40 days across Kyiv, Odesa, Mykolaiv, and Izmail structuring export paperwork and a sea route through the Suez Canal to Aqaba Port, Jordan—then by truck into Iraq.',
+          'It stopped strictly on payment terms. I didn’t book the ship—I just lost 40 days of field time because there was no down payment. That mistake taught me a rule I won’t break again: never deploy real field time without committed money on the table.'
+        ].join('\n\n')
+      }
+    ];
+
+    let posts = loadPosts();
+    let activeCategory = 'All';
+    let currentPostId = null;
+    let editingPostId = null;
+    let toastTimer = null;
+
+    function loadPosts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_POSTS.slice();
+    }
+
+    function savePosts() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); } catch (e) {}
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch (e) { showToast('Could not copy automatically'); }
+      document.body.removeChild(ta);
+    }
+
+    function estimateReadTime(text) {
+      const words = (text || '').trim().split(/\s+/).filter(Boolean).length;
+      return Math.max(1, Math.round(words / 200)) + ' min read';
+    }
+
+    function makeExcerpt(body) {
+      const first = (body || '').split(/\n\n+/)[0] || '';
+      return first.length > 155 ? first.slice(0, 152).trim() + '...' : first;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function switchTab(tab, scrollToId) {
+      const homeEl = document.getElementById('viewHome');
+      const blogEl = document.getElementById('viewBlog');
+      const navHome = document.getElementById('navHomeBtn');
+      const navBlog = document.getElementById('navBlogBtn');
+
+      if (tab === 'home') {
+        homeEl.classList.remove('hidden');
+        blogEl.classList.add('hidden');
+        navHome.className = 'tab-active h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        navBlog.className = 'tab-idle h-14 sm:h-16 inline-flex items-center gap-1 sm:gap-1.5 text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        if (scrollToId) {
+          setTimeout(() => {
+            const target = document.getElementById(scrollToId);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+            if (scrollToId === 'storyMapSection' && worldData) renderChapter(activeIndex);
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } else {
+        homeEl.classList.add('hidden');
+        blogEl.classList.remove('hidden');
+        navHome.className = 'tab-idle h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        navBlog.className = 'tab-active h-14 sm:h-16 inline-flex items-center gap-1 sm:gap-1.5 text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      renderAll();
+    }
+
+    function renderHomePreview() {
+      const container = document.getElementById('homeBlogPreview');
+      const latest = posts.slice(0, 2);
+      if (latest.length === 0) {
+        container.innerHTML = '<div class="col-span-full text-sm text-muted border border-dashed border-line rounded-2xl p-6">No posts yet.</div>';
+        return;
+      }
+      container.innerHTML = latest.map(post => `
+        <article data-read-id="${escapeHtml(post.id)}" class="cursor-pointer group bg-white border border-line rounded-2xl p-6 flex flex-col justify-between hover:border-stone-400 transition-colors">
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs text-muted mb-3">
+              <span class="font-medium text-accentDark">${escapeHtml(post.category)}</span>
+              <span>${escapeHtml(post.date)}</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl text-ink leading-snug mb-2 group-hover:text-accent transition-colors">${escapeHtml(post.title)}</h3>
+            <p class="text-sm text-muted leading-relaxed">${escapeHtml(post.excerpt || makeExcerpt(post.body))}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-line flex items-center justify-between text-xs font-medium text-ink">
+            <span>${estimateReadTime(post.body)}</span>
+            <span class="group-hover:translate-x-0.5 transition-transform">Read &rarr;</span>
+          </div>
+        </article>
+      `).join('');
+      container.querySelectorAll('[data-read-id]').forEach(card => {
+        card.addEventListener('click', () => openReader(card.getAttribute('data-read-id')));
+      });
+    }
+
+    function renderFilters() {
+      const bar = document.getElementById('categoryFilterBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === activeCategory;
+        const cls = isActive
+          ? 'px-4 py-1.5 rounded-full text-xs font-medium bg-ink text-paper transition-colors'
+          : 'px-4 py-1.5 rounded-full text-xs font-medium bg-white border border-stone-300 text-muted hover:text-ink hover:border-ink transition-colors';
+        return `<button type="button" data-cat="${escapeHtml(cat)}" class="${cls}">${escapeHtml(cat)}</button>`;
+      }).join('');
+      bar.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderFilters();
+          renderBlogList();
+        });
+      });
+    }
+
+    function renderBlogList() {
+      const container = document.getElementById('blogListContainer');
+      const filtered = activeCategory === 'All' ? posts : posts.filter(p => p.category === activeCategory);
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white border border-dashed border-stone-300 rounded-2xl p-10 text-center"><p class="text-sm text-muted mb-4">No posts in <strong>${escapeHtml(activeCategory)}</strong> yet.</p><button type="button" id="emptyWriteBtn" class="px-4 py-2 rounded-full bg-ink text-paper text-xs font-medium hover:bg-stone-800 transition-colors">Write the first one</button></div>`;
+        const btn = document.getElementById('emptyWriteBtn');
+        if (btn) btn.addEventListener('click', () => openEditor(null));
+        return;
+      }
+      container.innerHTML = filtered.map(post => `
+        <article data-read-id="${escapeHtml(post.id)}" class="cursor-pointer group bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-400 transition-colors">
+          <div class="flex flex-wrap items-center gap-3 text-xs text-muted mb-3">
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-accentDark border border-amber-200/70 font-medium">${escapeHtml(post.category)}</span>
+            <span>${escapeHtml(post.date)}</span><span>·</span><span>${estimateReadTime(post.body)}</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">${escapeHtml(post.title)}</h2>
+          <p class="text-sm sm:text-base text-muted leading-relaxed mb-4 max-w-3xl">${escapeHtml(post.excerpt || makeExcerpt(post.body))}</p>
+          <span class="inline-flex items-center gap-1 text-xs font-semibold text-ink group-hover:text-accent transition-colors">Read note <span class="group-hover:translate-x-0.5 transition-transform">&rarr;</span></span>
+        </article>
+      `).join('');
+      container.querySelectorAll('[data-read-id]').forEach(card => {
+        card.addEventListener('click', () => openReader(card.getAttribute('data-read-id')));
+      });
+    }
+
+    function openReader(postId) {
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+      currentPostId = post.id;
+      document.getElementById('readerCategory').textContent = post.category;
+      document.getElementById('readerMeta').textContent = `${post.date} · ${estimateReadTime(post.body)}`;
+      document.getElementById('readerTitle').textContent = post.title;
+      document.getElementById('readerBody').innerHTML = (post.body || '').split(/\n\n+/).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('');
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeReader() {
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      currentPostId = null;
+    }
+
+    function openEditor(postId) {
+      editingPostId = postId;
+      const heading = document.getElementById('editorHeading');
+      const titleInput = document.getElementById('postTitleInput');
+      const catInput = document.getElementById('postCategoryInput');
+      const dateInput = document.getElementById('postDateInput');
+      const bodyInput = document.getElementById('postBodyInput');
+
+      if (postId) {
+        const post = posts.find(p => p.id === postId);
+        if (!post) return;
+        heading.textContent = 'Edit Post';
+        titleInput.value = post.title;
+        catInput.value = post.category;
+        dateInput.value = post.date;
+        bodyInput.value = post.body;
+      } else {
+        heading.textContent = 'Write a New Honest Post';
+        titleInput.value = '';
+        catInput.value = activeCategory !== 'All' ? activeCategory : 'Sales & Export';
+        dateInput.value = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        bodyInput.value = '';
+      }
+      closeReader();
+      document.getElementById('editorModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      titleInput.focus();
+    }
+
+    function closeEditor() {
+      document.getElementById('editorModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      editingPostId = null;
+    }
+
+    function renderAll() {
+      document.getElementById('postCountBadge').textContent = String(posts.length);
+      renderHomePreview();
+      renderFilters();
+      renderBlogList();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.getElementById('brandBtn').addEventListener('click', () => switchTab('home'));
+    document.getElementById('navHomeBtn').addEventListener('click', () => switchTab('home'));
+    document.getElementById('navStoryBtn').addEventListener('click', () => switchTab('home', 'storyMapSection'));
+    document.getElementById('navBlogBtn').addEventListener('click', () => switchTab('blog'));
+    document.getElementById('navContactBtn').addEventListener('click', () => switchTab('home', 'contactSection'));
+    document.getElementById('heroMapBtn').addEventListener('click', () => switchTab('home', 'storyMapSection'));
+    document.getElementById('heroContactBtn').addEventListener('click', () => switchTab('home', 'contactSection'));
+    document.getElementById('homeViewAllPostsBtn').addEventListener('click', () => switchTab('blog'));
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => copyText('yigithankanlidere@gmail.com', 'Email copied'));
+    document.getElementById('copyPhoneBtn').addEventListener('click', () => copyText('+90 546 933 97 00', 'Phone number copied'));
+
+    document.getElementById('openNewPostBtn').addEventListener('click', () => openEditor(null));
+    document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+    document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
+    document.getElementById('cancelEditorBtn').addEventListener('click', closeEditor);
+    document.getElementById('readerModal').addEventListener('click', (e) => { if (e.target.id === 'readerModal') closeReader(); });
+    document.getElementById('editorModal').addEventListener('click', (e) => { if (e.target.id === 'editorModal') closeEditor(); });
+
+    document.getElementById('readerCopyLinkedInBtn').addEventListener('click', () => {
+      const post = posts.find(p => p.id === currentPostId);
+      if (post) copyText(`${post.title}\n\n${post.body}`, 'Copied as LinkedIn post');
+    });
+    document.getElementById('readerEditBtn').addEventListener('click', () => { if (currentPostId) openEditor(currentPostId); });
+    document.getElementById('readerDeleteBtn').addEventListener('click', () => {
+      if (!currentPostId) return;
+      posts = posts.filter(p => p.id !== currentPostId);
+      savePosts();
+      closeReader();
+      renderAll();
+      showToast('Post deleted');
+    });
+
+    document.getElementById('postForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategoryInput').value;
+      const date = document.getElementById('postDateInput').value.trim();
+      const body = document.getElementById('postBodyInput').value.trim();
+      if (!title || !body) return;
+
+      if (editingPostId) {
+        posts = posts.map(p => p.id === editingPostId ? { ...p, title, category, date, body, excerpt: makeExcerpt(body) } : p);
+        showToast('Post updated');
+      } else {
+        posts.unshift({ id: 'post-' + Date.now(), title, category, date, body, excerpt: makeExcerpt(body) });
+        showToast('Post published');
+      }
+      savePosts();
+      closeEditor();
+      activeCategory = 'All';
+      switchTab('blog');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeReader(); closeEditor(); }
+      const modalOpen = !document.getElementById('readerModal').classList.contains('hidden') || !document.getElementById('editorModal').classList.contains('hidden');
+      const onHome = !document.getElementById('viewHome').classList.contains('hidden');
+      if (!modalOpen && onHome) {
+        if (e.key === 'ArrowRight') { activeIndex = (activeIndex + 1) % CHAPTERS.length; renderChapter(activeIndex); }
+        else if (e.key === 'ArrowLeft') { activeIndex = (activeIndex - 1 + CHAPTERS.length) % CHAPTERS.length; renderChapter(activeIndex); }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeDebounce);
+      resizeDebounce = setTimeout(() => {
+        if (!worldData || document.getElementById('viewHome').classList.contains('hidden')) return;
+        const { w } = getDimensions();
+        if (Math.abs(w - lastMapWidth) > 12) {
+          renderChapter(activeIndex);
+        }
+      }, 150);
+    });
+
+    renderAll();
+    renderChapterTabs();
+    renderStoryPanel(CHAPTERS[0]);
+    initWorldMap();
   </script>
 </body>
 </html>

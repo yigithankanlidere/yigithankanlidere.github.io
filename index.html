@@ -103,17 +103,30 @@
     .cargo-pill-text--sea { fill: #BAE6FD; }
     @keyframes pulseRing { 0% { r: 3.5; opacity: 0.95; } 100% { r: 12; opacity: 0; } }
     .pulse-ring { fill: none; stroke: #F59E0B; stroke-width: 1.2px; animation: pulseRing 1.8s ease-out infinite; }
+    #mapWrap { touch-action: pan-y; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 70;
+      background: #141413; color: #FAFAF8; padding: 0.65rem 1rem;
+      font-size: 0.875rem; font-weight: 500;
+    }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; border-radius: 6px; }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .pulse-ring { animation: none; opacity: 0.45; }
     }
+    @media print {
+      header, .toast, #readerModal, #editorModal, #replayBtn, #autoToggleBtn, #prevBtn, #nextBtn { display: none !important; }
+      body { background: #fff !important; color: #141413 !important; }
+      .shadow-xl, .shadow-2xl, .shadow-lg { box-shadow: none !important; }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-amber-100 selection:text-stone-900">
+  <a href="#mainContent" class="skip-link">Skip to content</a>
 
   <!-- Sticky Single-Line Navigation -->
   <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
-    <div class="max-w-5xl mx-auto px-4 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
       <button id="brandBtn" type="button" class="text-left font-semibold tracking-tight text-ink text-sm sm:text-base whitespace-nowrap shrink-0 hover:text-accent transition-colors py-1">
         Yigithan Kanlıdere
       </button>
@@ -138,7 +151,7 @@
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-5 sm:px-8">
+  <main id="mainContent" class="max-w-5xl mx-auto px-5 sm:px-8">
 
     <!-- ==================== VIEW 1: STORY-FIRST BIZDEV HOME ==================== -->
     <section id="viewHome" class="py-12 sm:py-20">
@@ -174,34 +187,34 @@
       </div>
 
       <!-- Proof Strip -->
-      <div class="mt-14 sm:mt-16 pt-10 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-8">
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">€0 &rarr; €3M</div>
-          <div class="text-sm text-muted mt-1">Built from zero at 15% margin · €6M+ career total</div>
+      <div class="mt-14 sm:mt-16 pt-10 border-t border-line grid grid-cols-2 sm:grid-cols-4 gap-y-8 gap-x-6 sm:gap-0 sm:divide-x sm:divide-line">
+        <div class="sm:pr-6">
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums leading-none tracking-tight">€0 &rarr; €3M</div>
+          <div class="text-sm text-muted mt-2 leading-snug">Built from zero at 15% margin · €6M+ career total</div>
         </div>
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">100+</div>
-          <div class="text-sm text-muted mt-1">Cross-border trucks · 300+ moved across my career</div>
+        <div class="sm:px-6">
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums leading-none tracking-tight">100+</div>
+          <div class="text-sm text-muted mt-2 leading-snug">Cross-border trucks · 300+ moved across my career</div>
         </div>
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">€200K+</div>
-          <div class="text-sm text-muted mt-1">Saved yearly across 20+ disruptions</div>
+        <div class="sm:px-6">
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums leading-none tracking-tight">€200K+</div>
+          <div class="text-sm text-muted mt-2 leading-snug">Saved yearly across 20+ disruptions</div>
         </div>
-        <div>
-          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums">4</div>
-          <div class="text-sm text-muted mt-1">Languages: TR · EN · GR · PL</div>
+        <div class="sm:pl-6">
+          <div class="font-serif text-3xl sm:text-4xl text-ink tabular-nums leading-none tracking-tight">4</div>
+          <div class="text-sm text-muted mt-2 leading-snug">Languages: TR · EN · GR · PL</div>
         </div>
       </div>
 
-      <!-- What You Actually Get (4 Pillars — replaces CV) -->
-      <div class="mt-20 sm:mt-24 pt-12 border-t border-line">
+      <!-- What You Actually Get (4 Pillars — hairline editorial ledger) -->
+      <div class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t border-line">
         <div class="max-w-2xl mb-10">
           <p class="text-xs font-medium uppercase tracking-widest text-accent mb-2">What Working With Me Looks Like</p>
           <h2 class="font-serif text-3xl sm:text-4xl text-ink leading-tight">Four jobs under one roof—built on the ground, not in slides.</h2>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+          <article class="border-t border-line pt-6">
             <div class="text-xs font-mono text-accent mb-3">01 · BIZ DEV</div>
             <h3 class="font-serif text-2xl text-ink mb-2">Opening markets that don’t exist yet</h3>
             <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -209,7 +222,7 @@
             </p>
           </article>
 
-          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+          <article class="border-t border-line pt-6">
             <div class="text-xs font-mono text-accent mb-3">02 · GROUND-UP OPS</div>
             <h3 class="font-serif text-2xl text-ink mb-2">Blank sheet to working company</h3>
             <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -217,7 +230,7 @@
             </p>
           </article>
 
-          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+          <article class="border-t border-line pt-6">
             <div class="text-xs font-mono text-accent mb-3">03 · CUSTOMS &amp; LOGISTICS</div>
             <h3 class="font-serif text-2xl text-ink mb-2">Moving physical cargo without losing margin</h3>
             <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -225,7 +238,7 @@
             </p>
           </article>
 
-          <article class="bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-300 transition-colors">
+          <article class="border-t border-line pt-6">
             <div class="text-xs font-mono text-accent mb-3">04 · FULL P&amp;L &amp; OWNERSHIP</div>
             <h3 class="font-serif text-2xl text-ink mb-2">Rock solid when conditions turn</h3>
             <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
@@ -236,7 +249,7 @@
       </div>
 
       <!-- Interactive Story Map Section -->
-      <div id="storyMapSection" class="mt-20 sm:mt-24 pt-12 border-t border-line">
+      <div id="storyMapSection" class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t border-line">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <p class="text-xs font-medium uppercase tracking-widest text-accent mb-2">The Story Instead of a CV</p>
@@ -318,8 +331,9 @@
                 </div>
               </div>
 
-              <div class="mt-4 pt-2.5 border-t border-white/10 text-[10px] font-mono text-stone-500 flex items-center justify-between gap-2">
-                <span>&larr; / &rarr; arrow keys</span>
+              <div class="mt-4 pt-2.5 border-t border-white/10 text-[10px] font-mono text-stone-400 flex items-center justify-between gap-2">
+                <span class="hidden sm:inline">&larr; / &rarr; arrow keys</span>
+                <span class="sm:hidden">Swipe map to switch</span>
                 <span>5 real chapters</span>
               </div>
             </aside>
@@ -328,21 +342,21 @@
       </div>
 
       <!-- How I Help When Times Are Rough -->
-      <div class="mt-20 pt-12 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t border-line grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">If You’re Growing</p>
+          <h3 class="text-sm font-semibold text-ink mb-2">If You’re Growing</h3>
           <p class="text-sm text-stone-700 leading-relaxed">
             Entering a new country or stuck waiting on distributors? I’ll map the real market, call the buyers myself, structure the terms, and build a repeatable outbound pipeline.
           </p>
         </div>
         <div>
-          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">If Margins Are Leaking</p>
+          <h3 class="text-sm font-semibold text-ink mb-2">If Margins Are Leaking</h3>
           <p class="text-sm text-stone-700 leading-relaxed">
             Freight, customs delays, or loose credit quietly eat 5–10% of revenue. I look at the whole chain—supplier pricing, customs routing, and cash collection—and cut the bleed.
           </p>
         </div>
         <div>
-          <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">Where I’m Based</p>
+          <h3 class="text-sm font-semibold text-ink mb-2">Where I’m Based</h3>
           <p class="text-sm text-stone-700 leading-relaxed">
             Back in Turkey after 6 years abroad. Open to full-time leadership, international BizDev, Export, or turnaround roles in major Turkish cities (Istanbul, Bursa, Ankara) or remote global teams.
           </p>
@@ -350,7 +364,7 @@
       </div>
 
       <!-- Latest Honest Notes Teaser -->
-      <div class="mt-20 pt-12 border-t border-line">
+      <div class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t border-line">
         <div class="flex items-end justify-between gap-4 mb-8">
           <div>
             <p class="text-xs font-medium uppercase tracking-widest text-muted mb-2">Honest Notes</p>
@@ -365,8 +379,8 @@
       </div>
 
       <!-- Contact Section -->
-      <div id="contactSection" class="mt-20 pt-12 border-t border-line">
-        <div class="bg-ink text-paper rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
+      <div id="contactSection" class="mt-16 sm:mt-24 pt-10 sm:pt-12 border-t border-line">
+        <div class="bg-ink text-paper border border-stone-800 rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
           <div class="max-w-xl">
             <h2 class="font-serif text-3xl sm:text-4xl mb-3">Bring me the real bottleneck.</h2>
             <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
@@ -374,14 +388,19 @@
             </p>
           </div>
           <div class="flex flex-col gap-3 shrink-0">
-            <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-paper text-ink text-sm font-semibold hover:bg-stone-200 transition-colors">
+            <button id="copyEmailBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-paper text-ink text-sm font-semibold hover:bg-amber-100 transition-colors">
               <i data-lucide="copy" class="w-4 h-4"></i>
               yigithankanlidere@gmail.com
             </button>
-            <button id="copyPhoneBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-stone-600 text-stone-200 text-sm font-medium hover:border-paper hover:text-paper transition-colors">
-              <i data-lucide="phone" class="w-4 h-4"></i>
-              +90 546 933 97 00
-            </button>
+            <div class="flex items-center gap-2">
+              <button id="copyPhoneBtn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/25 text-stone-100 text-sm font-medium hover:border-amber-400 hover:text-white transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                +90 546 933 97 00
+              </button>
+              <a href="tel:+905469339700" class="inline-flex items-center justify-center min-w-[42px] min-h-[42px] rounded-full border border-white/25 text-stone-100 hover:border-amber-400 hover:text-white transition-colors" aria-label="Call +90 546 933 97 00">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -428,7 +447,7 @@
           <span id="readerCategory" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-accentDark border border-amber-200/70 whitespace-nowrap"></span>
           <span id="readerMeta" class="text-xs text-muted truncate"></span>
         </div>
-        <button id="closeReaderBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-stone-100 transition-colors" aria-label="Close reader">
+        <button id="closeReaderBtn" type="button" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-stone-100 transition-colors" aria-label="Close reader">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -460,7 +479,7 @@
     <form id="postForm" class="bg-paper border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-white">
         <h3 id="editorHeading" class="font-semibold text-base text-ink">Write a New Honest Post</h3>
-        <button id="closeEditorBtn" type="button" class="p-1.5 rounded-lg text-muted hover:text-ink hover:bg-stone-100 transition-colors" aria-label="Close editor">
+        <button id="closeEditorBtn" type="button" class="min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-lg text-muted hover:text-ink hover:bg-stone-100 transition-colors" aria-label="Close editor">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -727,6 +746,8 @@
     let projection = null;
     let pathGen = null;
     let lastMapWidth = 0;
+    let lastMapHeight = 0;
+    let hasDrawnMap = false;
     let resizeDebounce = null;
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -780,7 +801,7 @@
       document.getElementById('chapterCounter').textContent = `${ch.id} / 05`;
       document.getElementById('progressBar').style.width = `${((activeIndex + 1) / CHAPTERS.length) * 100}%`;
       document.getElementById('skillsList').innerHTML = ch.skills
-        .map(sk => `<span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[10px] font-mono text-amber-200">${sk}</span>`)
+        .map(sk => `<span class="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/25 text-[10px] font-mono text-amber-200">${escapeHtml(sk)}</span>`)
         .join('');
       document.getElementById('nextBtn').textContent = activeIndex === CHAPTERS.length - 1 ? 'Restart ↺' : 'Next →';
     }
@@ -809,8 +830,8 @@
       }
     }
 
-    // Upright, non-rotating pill badges anchored along route midpoints (never upside down)
-    function appendUprightPill(node, totalLen, track, isCompact, w, h) {
+    // Upright, non-rotating pill badges: measure text first so wide tags never clip at edges, and reveal in sync with their route
+    function appendUprightPill(node, totalLen, track, isCompact, w, h, pillDelay) {
       if (!track.tag || !node || totalLen === 0) return;
       if (isCompact && track.hideOnMobile) return;
       const tPos = isCompact && typeof track.mobileTagT === 'number'
@@ -818,11 +839,9 @@
         : (typeof track.tagT === 'number' ? track.tagT : 0.5);
       const pt = node.getPointAtLength(tPos * totalLen);
       const off = (isCompact && track.mobileTagOffset) ? track.mobileTagOffset : (track.tagOffset || [0, -14]);
-      const px = Math.min(w - 44, Math.max(44, pt.x + off[0]));
-      const py = Math.min(h - 14, Math.max(14, pt.y + off[1]));
 
       const isSea = track.type === 'sea';
-      const pg = gPills.append('g').attr('transform', `translate(${px}, ${py})`).style('opacity', 0);
+      const pg = gPills.append('g').style('opacity', 0);
       const label = pg.append('text')
         .attr('class', isSea ? 'cargo-pill-text cargo-pill-text--sea' : 'cargo-pill-text')
         .attr('text-anchor', 'middle')
@@ -830,15 +849,23 @@
         .text(isCompact && track.tag.length > 14 ? track.tag.replace(' (Scoped)', '') : track.tag);
 
       const bbox = label.node().getBBox();
+      const padX = 5, padY = 2.5;
+      const halfW = bbox.width / 2 + padX + 3;
+      const halfH = bbox.height / 2 + padY + 3;
+      const px = Math.min(w - halfW, Math.max(halfW, pt.x + off[0]));
+      const py = Math.min(h - halfH, Math.max(halfH, pt.y + off[1]));
+
       pg.insert('rect', 'text')
         .attr('class', isSea ? 'cargo-pill-bg cargo-pill-bg--sea' : 'cargo-pill-bg')
-        .attr('x', bbox.x - 5)
-        .attr('y', bbox.y - 2.5)
-        .attr('width', bbox.width + 10)
-        .attr('height', bbox.height + 5)
+        .attr('x', bbox.x - padX)
+        .attr('y', bbox.y - padY)
+        .attr('width', bbox.width + padX * 2)
+        .attr('height', bbox.height + padY * 2)
         .attr('rx', 3);
 
-      pg.transition().duration(prefersReducedMotion ? 0 : 280).delay(prefersReducedMotion ? 0 : 220).style('opacity', 1);
+      pg.attr('transform', `translate(${px}, ${py})`);
+      const revealDelay = prefersReducedMotion ? 0 : Math.max(120, pillDelay);
+      pg.transition().duration(prefersReducedMotion ? 0 : 280).delay(revealDelay).style('opacity', 1);
     }
 
     function renderChapter(idx) {
@@ -850,6 +877,7 @@
 
       const { w, h } = getDimensions();
       lastMapWidth = w;
+      lastMapHeight = h;
       const isCompact = w < 480;
       const vehScale = isCompact ? 0.60 : 0.72;
       svg.attr('viewBox', `0 0 ${w} ${h}`);
@@ -862,7 +890,8 @@
         .translate([w / 2, h / 2]);
       pathGen = d3.geoPath(projection);
 
-      const mapDur = prefersReducedMotion ? 0 : 520;
+      const mapDur = (prefersReducedMotion || !hasDrawnMap) ? 0 : 520;
+      hasDrawnMap = true;
       gGrat.select('path').transition().duration(mapDur).ease(d3.easeCubicInOut).attr('d', pathGen);
       gCountries.selectAll('path.country')
         .classed('highlight', d => ch.highlights.includes(String(d.id).padStart(3, '0')))
@@ -903,7 +932,7 @@
 
         if (prefersReducedMotion || totalLen === 0) {
           routeEl.style('opacity', 0.92);
-          appendUprightPill(node, totalLen, track, isCompact, w, h);
+          appendUprightPill(node, totalLen, track, isCompact, w, h, 0);
           return;
         }
 
@@ -920,7 +949,7 @@
             .transition().delay(delay).duration(Math.min(dur, 900)).style('opacity', 0.92);
         }
 
-        appendUprightPill(node, totalLen, track, isCompact, w, h);
+        appendUprightPill(node, totalLen, track, isCompact, w, h, delay);
 
         const tId = setTimeout(() => {
           if (activeIndex !== idx || !node || totalLen === 0) return;
@@ -932,10 +961,18 @@
             .ease(d3.easeCubicInOut)
             .attrTween('transform', function () {
               return function (t) {
-                const p = node.getPointAtLength(t * totalLen);
-                const p2 = node.getPointAtLength(Math.min(totalLen, t * totalLen + 2));
-                const angle = Math.atan2(p2.y - p.y, p2.x - p.x) * (180 / Math.PI) + (track.type === 'flight' ? 90 : 0);
-                return `translate(${p.x}, ${p.y}) rotate(${angle})`;
+                const dist = t * totalLen;
+                const d0 = Math.max(0, dist - 2);
+                const d1 = Math.min(totalLen, d0 + 2);
+                const p = node.getPointAtLength(dist);
+                const pA = node.getPointAtLength(d0);
+                const pB = node.getPointAtLength(d1);
+                const rawAngle = Math.atan2(pB.y - pA.y, pB.x - pA.x) * (180 / Math.PI);
+                if (track.type === 'flight') {
+                  return `translate(${p.x}, ${p.y}) rotate(${rawAngle + 90})`;
+                }
+                const flip = Math.abs(rawAngle) > 90 ? ' scale(1, -1)' : '';
+                return `translate(${p.x}, ${p.y}) rotate(${rawAngle})${flip}`;
               };
             });
         }, delay);
@@ -1000,7 +1037,9 @@
           renderChapter(activeIndex);
         })
         .catch(() => {
-          status.textContent = 'Could not load map data right now. Check internet connection and reload.';
+          status.innerHTML = '<div class="flex flex-col items-center gap-3"><span>Could not load map data right now.</span><button type="button" id="mapRetryBtn" class="px-3.5 py-1.5 rounded-full border border-white/25 text-xs text-stone-100 hover:border-amber-400 transition-colors">Retry</button></div>';
+          const retryBtn = document.getElementById('mapRetryBtn');
+          if (retryBtn) retryBtn.addEventListener('click', () => initWorldMap());
         });
     }
 
@@ -1019,10 +1058,13 @@
       autoAdvance = !autoAdvance;
       const btn = document.getElementById('autoToggleBtn');
       btn.textContent = autoAdvance ? 'Auto: On' : 'Auto: Off';
-      btn.className = autoAdvance
-        ? 'px-2.5 py-1 rounded border border-amber-500 bg-amber-500/15 text-[11px] font-mono text-amber-300 transition-colors'
-        : 'px-2.5 py-1 rounded border border-white/15 text-[11px] font-mono text-stone-300 hover:border-amber-500 hover:text-white transition-colors';
-      document.getElementById('statusHint').textContent = autoAdvance ? 'Advances after animation + 3.5s' : 'Manual reading mode';
+      btn.setAttribute('aria-pressed', String(autoAdvance));
+      btn.classList.toggle('border-amber-500', autoAdvance);
+      btn.classList.toggle('bg-amber-500/15', autoAdvance);
+      btn.classList.toggle('text-amber-300', autoAdvance);
+      btn.classList.toggle('border-white/15', !autoAdvance);
+      btn.classList.toggle('text-stone-200', !autoAdvance);
+      document.getElementById('statusHint').textContent = autoAdvance ? 'Advances after animation + 3.2s' : 'Manual reading mode';
       renderChapter(activeIndex);
     });
 
@@ -1076,7 +1118,7 @@
     }
 
     function savePosts() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(posts)); return true; } catch (e) { return false; }
     }
 
     function showToast(message) {
@@ -1149,11 +1191,22 @@
         if (scrollToId) {
           setTimeout(() => {
             const target = document.getElementById(scrollToId);
-            if (target) target.scrollIntoView({ behavior: 'smooth' });
-            if (scrollToId === 'storyMapSection' && worldData) renderChapter(activeIndex);
+            if (target) target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+            if (worldData) {
+              const { w, h } = getDimensions();
+              if (scrollToId === 'storyMapSection' || Math.abs(w - lastMapWidth) > 12 || Math.abs(h - lastMapHeight) > 12) {
+                renderChapter(activeIndex);
+              }
+            }
           }, 40);
         } else {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          if (worldData) {
+            setTimeout(() => {
+              const { w, h } = getDimensions();
+              if (Math.abs(w - lastMapWidth) > 12 || Math.abs(h - lastMapHeight) > 12) renderChapter(activeIndex);
+            }, 40);
+          }
         }
       } else {
         homeEl.classList.add('hidden');
@@ -1167,7 +1220,7 @@
         if (updateHash && window.location.hash !== '#notes') {
           history.replaceState(null, '', '#notes');
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
       }
       renderAll();
     }
@@ -1180,7 +1233,7 @@
         return;
       }
       container.innerHTML = latest.map(post => `
-        <article data-read-id="${escapeHtml(post.id)}" class="cursor-pointer group bg-white border border-line rounded-2xl p-6 flex flex-col justify-between hover:border-stone-400 transition-colors">
+        <article data-read-id="${escapeHtml(post.id)}" role="button" tabindex="0" class="cursor-pointer group bg-white border border-line rounded-2xl p-6 flex flex-col justify-between hover:border-stone-400 hover:shadow-sm transition-[border-color,box-shadow]">
           <div>
             <div class="flex items-center justify-between gap-2 text-xs text-muted mb-3">
               <span class="font-medium text-accentDark">${escapeHtml(post.category)}</span>
@@ -1197,6 +1250,9 @@
       `).join('');
       container.querySelectorAll('[data-read-id]').forEach(card => {
         card.addEventListener('click', () => openReader(card.getAttribute('data-read-id')));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReader(card.getAttribute('data-read-id')); }
+        });
       });
     }
 
@@ -1238,9 +1294,9 @@
         return;
       }
       container.innerHTML = filtered.map(post => `
-        <article data-read-id="${escapeHtml(post.id)}" class="cursor-pointer group bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-400 transition-colors">
+        <article data-read-id="${escapeHtml(post.id)}" role="button" tabindex="0" class="cursor-pointer group bg-white border border-line rounded-2xl p-6 sm:p-8 hover:border-stone-400 hover:shadow-sm transition-[border-color,box-shadow]">
           <div class="flex flex-wrap items-center gap-3 text-xs text-muted mb-3">
-            <span class="px-2.5 py-0.5 rounded-full bg-amber-50 text-accentDark border border-amber-200/70 font-medium">${escapeHtml(post.category)}</span>
+            <span class="font-medium text-accentDark">${escapeHtml(post.category)}</span>
             <span>${escapeHtml(post.date)}</span><span>·</span><span>${estimateReadTime(post.body)}</span>
           </div>
           <h2 class="font-serif text-2xl sm:text-3xl text-ink leading-snug mb-3 group-hover:text-accent transition-colors">${escapeHtml(post.title)}</h2>
@@ -1250,6 +1306,9 @@
       `).join('');
       container.querySelectorAll('[data-read-id]').forEach(card => {
         card.addEventListener('click', () => openReader(card.getAttribute('data-read-id')));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openReader(card.getAttribute('data-read-id')); }
+        });
       });
     }
 
@@ -1399,28 +1458,86 @@
         posts.unshift({ id: 'post-' + Date.now(), title, category, date, body, excerpt: makeExcerpt(body) });
         showToast('Post published');
       }
-      savePosts();
+      if (!savePosts()) {
+        showToast('Saved for this session only (storage unavailable)');
+      }
       closeEditor();
       activeCategory = 'All';
       switchTab('blog');
     });
 
+    function trapModalFocus(e, modalEl) {
+      const focusable = Array.from(modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(el => el.offsetParent !== null);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
+
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeReader(); closeEditor(); }
-      const modalOpen = !document.getElementById('readerModal').classList.contains('hidden') || !document.getElementById('editorModal').classList.contains('hidden');
+      const readerEl = document.getElementById('readerModal');
+      const editorEl = document.getElementById('editorModal');
+      const readerOpen = !readerEl.classList.contains('hidden');
+      const editorOpen = !editorEl.classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (editorOpen) closeEditor();
+        else if (readerOpen) closeReader();
+        return;
+      }
+
+      if (e.key === 'Tab') {
+        if (editorOpen) trapModalFocus(e, editorEl);
+        else if (readerOpen) trapModalFocus(e, readerEl);
+        return;
+      }
+
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
       const onHome = !document.getElementById('viewHome').classList.contains('hidden');
-      if (!modalOpen && onHome) {
+      if (!readerOpen && !editorOpen && onHome) {
+        const mapSec = document.getElementById('storyMapSection');
+        const rect = mapSec ? mapSec.getBoundingClientRect() : null;
+        const mapInView = rect && rect.bottom > 80 && rect.top < window.innerHeight - 80;
+        if (!mapInView) return;
         if (e.key === 'ArrowRight') { activeIndex = (activeIndex + 1) % CHAPTERS.length; renderChapter(activeIndex); }
         else if (e.key === 'ArrowLeft') { activeIndex = (activeIndex - 1 + CHAPTERS.length) % CHAPTERS.length; renderChapter(activeIndex); }
       }
     });
 
+    // Touch swipe on mobile Story Map
+    (function setupMapSwipe() {
+      const wrap = document.getElementById('mapWrap');
+      let startX = null, startY = null;
+      wrap.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      wrap.addEventListener('touchend', (e) => {
+        if (startX === null || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        startX = null; startY = null;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          activeIndex = dx < 0
+            ? (activeIndex + 1) % CHAPTERS.length
+            : (activeIndex - 1 + CHAPTERS.length) % CHAPTERS.length;
+          renderChapter(activeIndex);
+        }
+      }, { passive: true });
+    })();
+
     window.addEventListener('resize', () => {
       clearTimeout(resizeDebounce);
       resizeDebounce = setTimeout(() => {
         if (!worldData || document.getElementById('viewHome').classList.contains('hidden')) return;
-        const { w } = getDimensions();
-        if (Math.abs(w - lastMapWidth) > 12) {
+        const { w, h } = getDimensions();
+        if (Math.abs(w - lastMapWidth) > 12 || Math.abs(h - lastMapHeight) > 12) {
           renderChapter(activeIndex);
         }
       }, 150);

@@ -1,11 +1,21 @@
-# Yigithan Kanlıdere — Personal Site & Honest Blog
+# Yigithan Kanlıdere — Cross-Border BizDev, Operations & Story
 
-Single-file editorial personal website and **Honest Blog** built with zero frameworks, no build step, and pure HTML/CSS/JS.
+Single-file personal website hosted on GitHub Pages at **https://yigithankanlidere.github.io/**.
 
-## Overview
+## What's Inside
 
-- **Home**: Asymmetric 12-column Swiss editorial dossier presenting the Turkey–EU B2B commercial corridor (`BURSA, TÜRKİYE · 40.18°N / WARSAW, PL · 52.23°N`), a geometric SVG corridor route schematic, an expandable commercial track record ledger (`Estella Sp. z o.o.`, `Hardtank`, `Anemos Ltd.`), capabilities & education strip, and a dark contact dossier footer with one-click copy buttons.
-- **Honest Blog**: Magazine-index view with category filters (`All`, `Sales & Export`, `Rebuilding`, `AI Without Hype`), two editable starter drafts persisted in `localStorage`, a slide-over reading drawer with reading time, `Copy for LinkedIn`, `Edit`, and two-step `Delete`, plus a `+ Write New Post` composer modal.
+- **Story-First Home:** Generalist positioning, proof strip (`€0 → €3M` / `€6M+` career total, `300+` trucks, `€200K+` saved yearly, `TR · EN · GR · PL`), four capability pillars, and dark contact card with one-click copy buttons.
+- **Interactive 5-Chapter D3 Story Map:** Natural Earth map tracing real routes from 2018–2026 (Brazil, Fulara → Mersin Free Zone → Iran, Estella & EU Procedure 42, 500 live cattle Izmail → Suez → Aqaba → Iraq, and Hardtank 2026) with docked legend, upright route pills, reduced-motion support, and mobile-optimized touch targets.
+- **Honest Notes:** Category-filtered journal stored in `localStorage` (`yigithan_honest_blog_v1`) with hash routing (`#home`, `#story`, `#notes`), accessible reading/editor modals, `Copy for LinkedIn`, empty-state persistence + starter draft restore, and two-step `Delete` → `Confirm delete`.
+- **SEO & Social Previews:** Canonical URL, meta description, Open Graph & Twitter Card tags, inline SVG favicon, and `Person` JSON-LD schema.
+
+## Automated Daily QA Monitor
+
+[`.github/workflows/site-qa.yml`](.github/workflows/site-qa.yml) runs automatically on every push to `main` and daily at `07:00 UTC` (08:00 CET / 09:00 CEST in Poland):
+
+- Validates SEO metadata, accessibility dialog attributes, `prefers-reduced-motion`, and Honest Notes persistence/deletion safeguards.
+- Guards key copy and contact details against accidental regressions.
+- Verifies HTTP health of `https://yigithankanlidere.github.io/` and all external map/UI CDN assets.
 
 ## Run Locally
 
@@ -14,9 +24,3 @@ python3 -m http.server 8080
 ```
 
 Then open `http://localhost:8080`.
-
-## Notes
-
-- All blog posts and edits are stored locally in the browser under `localStorage` key `yk_honest_blog_posts_v1`.
-- LinkedIn links currently point to a LinkedIn people search URL for Yigithan Kanlıdere; replace with your exact `/in/...` profile URL before publishing if preferred.
-- Fonts (`Instrument Serif`, `Inter`, `JetBrains Mono`) load from Google Fonts with clean local fallbacks.

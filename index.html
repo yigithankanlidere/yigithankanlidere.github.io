@@ -4,6 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Yigithan Kanlıdere — Cross-Border BizDev, Operations &amp; Story</title>
+  <meta name="description" content="Generalist in cross-border BizDev, ground-up operations, customs, and P&L. €0 to €3M built from zero (€6M+ career total), 300+ trucks moved, TR/EN/GR/PL." />
+  <link rel="canonical" href="https://yigithankanlidere.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yigithan Kanlıdere" />
+  <meta property="og:title" content="Yigithan Kanlıdere — Cross-Border BizDev, Operations &amp; Story" />
+  <meta property="og:description" content="Generalist in cross-border BizDev, ground-up operations, customs, and P&L. Interactive 5-chapter freight story map and Honest Notes." />
+  <meta property="og:url" content="https://yigithankanlidere.github.io/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Yigithan Kanlıdere — Cross-Border BizDev, Operations &amp; Story" />
+  <meta name="twitter:description" content="€0 to €3M built from zero (€6M+ career total), 300+ trucks moved, TR/EN/GR/PL. Interactive 5-chapter freight story map." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Yigithan Kanlıdere",
+    "url": "https://yigithankanlidere.github.io/",
+    "email": "mailto:yigithankanlidere@gmail.com",
+    "telephone": "+90 546 933 97 00",
+    "sameAs": ["https://www.linkedin.com/in/yigithan-kanlidere"],
+    "knowsLanguage": ["tr", "en", "el", "pl"],
+    "jobTitle": "Cross-Border Business Development & Operations"
+  }
+  </script>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
@@ -390,7 +413,7 @@
   </main>
 
   <footer class="max-w-5xl mx-auto px-5 sm:px-8 py-10 mt-10 border-t border-line flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-muted">
-    <span>© 2026 Yigithan Kanlıdere · Türkiye</span>
+    <span>© <span id="footerYear">2027</span> Yigithan Kanlıdere · Türkiye</span>
     <div class="flex items-center gap-5">
       <a href="https://www.linkedin.com/in/yigithan-kanlidere" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
       <a href="mailto:yigithankanlidere@gmail.com" class="hover:text-ink transition-colors">Email</a>
@@ -398,7 +421,7 @@
   </footer>
 
   <!-- ==================== ARTICLE READER MODAL ==================== -->
-  <div id="readerModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
+  <div id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
     <div class="bg-paper border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-line flex items-center justify-between gap-4 bg-white">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -433,7 +456,7 @@
   </div>
 
   <!-- ==================== POST COMPOSER MODAL ==================== -->
-  <div id="editorModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
+  <div id="editorModal" role="dialog" aria-modal="true" aria-labelledby="editorHeading" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-[2px] flex items-center justify-center p-4 sm:p-6">
     <form id="postForm" class="bg-paper border border-line rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-line flex items-center justify-between bg-white">
         <h3 id="editorHeading" class="font-semibold text-base text-ink">Write a New Honest Post</h3>
@@ -1039,14 +1062,15 @@
     let currentPostId = null;
     let editingPostId = null;
     let toastTimer = null;
+    let deleteArmedForId = null;
+    let lastFocusedEl = null;
 
     function loadPosts() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
+        if (raw === null) return DEFAULT_POSTS.slice();
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
       } catch (e) {}
       return DEFAULT_POSTS.slice();
     }
@@ -1096,17 +1120,32 @@
       return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
-    function switchTab(tab, scrollToId) {
+    function switchTab(tab, scrollToId, updateHash = true) {
       const homeEl = document.getElementById('viewHome');
       const blogEl = document.getElementById('viewBlog');
       const navHome = document.getElementById('navHomeBtn');
+      const navStory = document.getElementById('navStoryBtn');
       const navBlog = document.getElementById('navBlogBtn');
 
       if (tab === 'home') {
         homeEl.classList.remove('hidden');
         blogEl.classList.add('hidden');
-        navHome.className = 'tab-active h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        const isStory = scrollToId === 'storyMapSection';
+        navHome.className = (isStory ? 'tab-idle' : 'tab-active') + ' h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        navStory.className = (isStory ? 'tab-active' : 'tab-idle') + ' h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
         navBlog.className = 'tab-idle h-14 sm:h-16 inline-flex items-center gap-1 sm:gap-1.5 text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        if (isStory) {
+          navStory.setAttribute('aria-current', 'page');
+          navHome.removeAttribute('aria-current');
+        } else {
+          navHome.setAttribute('aria-current', 'page');
+          navStory.removeAttribute('aria-current');
+        }
+        navBlog.removeAttribute('aria-current');
+        if (updateHash) {
+          const targetHash = scrollToId === 'storyMapSection' ? '#story' : (scrollToId === 'contactSection' ? '#contact' : '#home');
+          if (window.location.hash !== targetHash) history.replaceState(null, '', targetHash);
+        }
         if (scrollToId) {
           setTimeout(() => {
             const target = document.getElementById(scrollToId);
@@ -1120,7 +1159,14 @@
         homeEl.classList.add('hidden');
         blogEl.classList.remove('hidden');
         navHome.className = 'tab-idle h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        navStory.className = 'tab-idle h-14 sm:h-16 inline-flex items-center text-[13px] sm:text-sm whitespace-nowrap transition-colors';
         navBlog.className = 'tab-active h-14 sm:h-16 inline-flex items-center gap-1 sm:gap-1.5 text-[13px] sm:text-sm whitespace-nowrap transition-colors';
+        navBlog.setAttribute('aria-current', 'page');
+        navHome.removeAttribute('aria-current');
+        navStory.removeAttribute('aria-current');
+        if (updateHash && window.location.hash !== '#notes') {
+          history.replaceState(null, '', '#notes');
+        }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
       renderAll();
@@ -1176,9 +1222,19 @@
       const container = document.getElementById('blogListContainer');
       const filtered = activeCategory === 'All' ? posts : posts.filter(p => p.category === activeCategory);
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white border border-dashed border-stone-300 rounded-2xl p-10 text-center"><p class="text-sm text-muted mb-4">No posts in <strong>${escapeHtml(activeCategory)}</strong> yet.</p><button type="button" id="emptyWriteBtn" class="px-4 py-2 rounded-full bg-ink text-paper text-xs font-medium hover:bg-stone-800 transition-colors">Write the first one</button></div>`;
+        const allEmpty = posts.length === 0;
+        container.innerHTML = `<div class="bg-white border border-dashed border-stone-300 rounded-2xl p-10 text-center"><p class="text-sm text-muted mb-4">${allEmpty ? 'No posts saved yet.' : `No posts in <strong>${escapeHtml(activeCategory)}</strong> yet.`}</p><div class="flex flex-wrap items-center justify-center gap-2"><button type="button" id="emptyWriteBtn" class="px-4 py-2 rounded-full bg-ink text-paper text-xs font-medium hover:bg-stone-800 transition-colors">Write the first one</button>${allEmpty ? '<button type="button" id="restoreStartersBtn" class="px-4 py-2 rounded-full border border-stone-300 bg-white text-ink text-xs font-medium hover:border-ink transition-colors">Restore starter drafts</button>' : ''}</div></div>`;
         const btn = document.getElementById('emptyWriteBtn');
         if (btn) btn.addEventListener('click', () => openEditor(null));
+        const restoreBtn = document.getElementById('restoreStartersBtn');
+        if (restoreBtn) {
+          restoreBtn.addEventListener('click', () => {
+            posts = DEFAULT_POSTS.slice();
+            savePosts();
+            renderAll();
+            showToast('Starter drafts restored');
+          });
+        }
         return;
       }
       container.innerHTML = filtered.map(post => `
@@ -1197,26 +1253,45 @@
       });
     }
 
+    function resetDeleteBtn() {
+      deleteArmedForId = null;
+      const delBtn = document.getElementById('readerDeleteBtn');
+      delBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium text-red-700 hover:bg-red-50 transition-colors';
+      delBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete';
+      if (window.lucide) lucide.createIcons();
+    }
+
     function openReader(postId) {
       const post = posts.find(p => p.id === postId);
       if (!post) return;
+      lastFocusedEl = document.activeElement;
       currentPostId = post.id;
       document.getElementById('readerCategory').textContent = post.category;
       document.getElementById('readerMeta').textContent = `${post.date} · ${estimateReadTime(post.body)}`;
       document.getElementById('readerTitle').textContent = post.title;
       document.getElementById('readerBody').innerHTML = (post.body || '').split(/\n\n+/).map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('');
-      document.getElementById('readerModal').classList.remove('hidden');
+      const modal = document.getElementById('readerModal');
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
-      if (window.lucide) lucide.createIcons();
+      resetDeleteBtn();
+      document.getElementById('closeReaderBtn').focus();
     }
 
-    function closeReader() {
-      document.getElementById('readerModal').classList.add('hidden');
+    function closeReader(restoreFocus = true) {
+      const modal = document.getElementById('readerModal');
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       currentPostId = null;
+      deleteArmedForId = null;
+      if (restoreFocus && lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
     }
 
     function openEditor(postId) {
+      const prevFocus = lastFocusedEl;
       editingPostId = postId;
       const heading = document.getElementById('editorHeading');
       const titleInput = document.getElementById('postTitleInput');
@@ -1239,16 +1314,24 @@
         dateInput.value = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
         bodyInput.value = '';
       }
-      closeReader();
-      document.getElementById('editorModal').classList.remove('hidden');
+      closeReader(false);
+      lastFocusedEl = prevFocus || document.activeElement;
+      const modal = document.getElementById('editorModal');
+      modal.classList.remove('hidden');
+      modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
       titleInput.focus();
     }
 
     function closeEditor() {
-      document.getElementById('editorModal').classList.add('hidden');
+      const modal = document.getElementById('editorModal');
+      modal.classList.add('hidden');
+      modal.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
       editingPostId = null;
+      if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+        lastFocusedEl.focus();
+      }
     }
 
     function renderAll() {
@@ -1285,6 +1368,15 @@
     document.getElementById('readerEditBtn').addEventListener('click', () => { if (currentPostId) openEditor(currentPostId); });
     document.getElementById('readerDeleteBtn').addEventListener('click', () => {
       if (!currentPostId) return;
+      if (deleteArmedForId !== currentPostId) {
+        deleteArmedForId = currentPostId;
+        const delBtn = document.getElementById('readerDeleteBtn');
+        delBtn.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-700 text-white hover:bg-red-800 transition-colors';
+        delBtn.innerHTML = '<i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Confirm delete';
+        if (window.lucide) lucide.createIcons();
+        showToast('Click "Confirm delete" again to remove');
+        return;
+      }
       posts = posts.filter(p => p.id !== currentPostId);
       savePosts();
       closeReader();
@@ -1334,7 +1426,27 @@
       }, 150);
     });
 
-    renderAll();
+    const footerYearEl = document.getElementById('footerYear');
+    if (footerYearEl) footerYearEl.textContent = String(new Date().getFullYear());
+
+    function syncFromHash() {
+      const h = window.location.hash;
+      if (h === '#notes' || h === '#blog') switchTab('blog', null, false);
+      else if (h === '#story') switchTab('home', 'storyMapSection', false);
+      else if (h === '#contact') switchTab('home', 'contactSection', false);
+      else switchTab('home', null, false);
+    }
+
+    window.addEventListener('hashchange', syncFromHash);
+    if (window.location.hash === '#notes' || window.location.hash === '#blog') {
+      switchTab('blog', null, false);
+    } else if (window.location.hash === '#story') {
+      switchTab('home', 'storyMapSection', false);
+    } else if (window.location.hash === '#contact') {
+      switchTab('home', 'contactSection', false);
+    } else {
+      renderAll();
+    }
     renderChapterTabs();
     renderStoryPanel(CHAPTERS[0]);
     initWorldMap();

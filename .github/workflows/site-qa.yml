@@ -1,0 +1,106 @@
+name: Daily Site QA & Guardrails
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Runs daily at 07:00 UTC (08:00 CET / 09:00 CEST in Poland)
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa-and-guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML, SEO, accessibility, and content guardrails
+        run: |
+          python3 - <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          html = Path('index.html').read_text(encoding='utf-8')
+          failures = []
+
+          def require(pattern, label, is_regex=False):
+              ok = bool(re.search(pattern, html)) if is_regex else (pattern in html)
+              if not ok:
+                  failures.append(f"MISSING: {label}")
+
+          def forbid(substring, label):
+              if substring in html:
+                  failures.append(f"REGRESSION: {label}")
+
+          # SEO & social link previews
+          require('name="description"', 'meta description')
+          require('rel="canonical"', 'canonical link')
+          require('property="og:title"', 'Open Graph title')
+          require('property="og:description"', 'Open Graph description')
+          require('property="og:url"', 'Open Graph URL')
+          require('name="twitter:card"', 'Twitter card')
+          require('application/ld+json', 'Person JSON-LD structured data')
+          require('rel="icon"', 'inline favicon')
+
+          # Accessibility & UX safeguards
+          require('role="dialog"', 'dialog role on modals')
+          require('aria-modal="true"', 'aria-modal on modals')
+          require('prefers-reduced-motion', 'reduced-motion support')
+          require('Confirm delete', 'two-step delete confirmation')
+          require('raw === null', 'localStorage empty-state persistence fix')
+
+          # Locked content guardrails (prevent accidental copy loss)
+          require('I’m a generalist. Software, food, real estate, medical, logistics—the product changes, but the basics stay the same.', 'hero paragraph')
+          require('Built from zero at 15% margin · €6M+ career total', 'proof strip €6M+ label')
+          require('Cross-border trucks · 300+ moved across my career', 'proof strip 300+ trucks label')
+          require('Languages: TR · EN · GR · PL', 'proof strip languages label')
+          require('yigithankanlidere@gmail.com', 'contact email')
+          require('+90 546 933 97 00', 'contact phone')
+          require('https://www.linkedin.com/in/yigithan-kanlidere', 'LinkedIn URL')
+
+          # Removed copy must not reappear
+          forbid('Step through at your own pace. Never skips while you read.', 'deleted Story Map helper text')
+          forbid('Languages: TR · EN · GR · PL (B1)', 'removed (B1) language tag')
+
+          # Ensure balanced inline <script> count and basic JS check
+          if html.count('<script') != html.count('</script>'):
+              failures.append('UNBALANCED: <script> tags')
+
+          summary_path = Path(__import__('os').environ.get('GITHUB_STEP_SUMMARY', '/tmp/qa_summary.md'))
+          with summary_path.open('a', encoding='utf-8') as f:
+              f.write('## Daily Site QA & Guardrails\n\n')
+              if failures:
+                  f.write('\n'.join(f'- :x: {err}' for err in failures) + '\n')
+              else:
+                  f.write('- :white_check_mark: All HTML, SEO, accessibility, and content guardrail checks passed.\n')
+
+          if failures:
+              print('\n'.join(failures))
+              sys.exit(1)
+          print('All static QA & guardrail checks passed.')
+          PY
+
+      - name: Check external dependencies & live site health
+        run: |
+          set -e
+          URLS=(
+            "https://yigithankanlidere.github.io/"
+            "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
+            "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"
+            "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"
+            "https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"
+          )
+          for url in "${URLS[@]}"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$url")
+            echo "$code  $url"
+            if [ "$code" -lt 200 ] || [ "$code" -ge 400 ]; then
+              echo "::error::Health check failed ($code) for $url"
+              exit 1
+            fi
+          done
+          echo "- :white_check_mark: Live site and all map/UI CDN assets returned HTTP 2xx/3xx." >> "$GITHUB_STEP_SUMMARY"
